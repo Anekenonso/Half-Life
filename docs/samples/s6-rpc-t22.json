@@ -1,0 +1,80 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "slot": 477033550,
+      "apiVersion": "4.3.2"
+    },
+    "value": [
+      {
+        "pubkey": "Jt5EAq8F8pwFFvCoZjZHTCtP1yizhoGn6DTukr2anP4",
+        "account": {
+          "lamports": 1513840,
+          "data": {
+            "program": "spl-token-2022",
+            "parsed": {
+              "info": {
+                "extensions": [
+                  {
+                    "extension": "immutableOwner"
+                  }
+                ],
+                "isNative": false,
+                "mint": "8emAgueknqP3f4pT7yVDToLDKG4MY1uvoMeEWnsh97JZ",
+                "owner": "7CdsA7LRfTZ7SdUezifZBgei1Vv2yR8KTcZqMdi2rEYW",
+                "state": "initialized",
+                "tokenAmount": {
+                  "amount": "4274234229934",
+                  "decimals": 6,
+                  "uiAmount": 4274234.229934,
+                  "uiAmountString": "4274234.229934"
+                }
+              },
+              "type": "account"
+            },
+            "space": 170
+          },
+          "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "executable": false,
+          "rentEpoch": 18446744073709552000,
+          "space": 170
+        }
+      },
+      {
+        "pubkey": "rgfWrkcfSe5Tcuig1KzvVfXKuJbtHy91zk36TV6iEYt",
+        "account": {
+          "lamports": 1513840,
+          "data": {
+            "program": "spl-token-2022",
+            "parsed": {
+              "info": {
+                "extensions": [
+                  {
+                    "extension": "immutableOwner"
+                  }
+                ],
+                "isNative": false,
+                "mint": "Erm384jfasSykJ73uNg2nvoaitvKUU7VvSJNPXujR1KD",
+                "owner": "7CdsA7LRfTZ7SdUezifZBgei1Vv2yR8KTcZqMdi2rEYW",
+                "state": "initialized",
+                "tokenAmount": {
+                  "amount": "16374035549442",
+                  "decimals": 6,
+                  "uiAmount": 16374035.549442,
+                  "uiAmountString": "16374035.549442"
+                }
+              },
+              "type": "account"
+            },
+            "space": 170
+          },
+          "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "executable": false,
+          "rentEpoch": 18446744073709552000,
+          "space": 170
+        }
+      }
+    ]
+  },
+  "id": 1
+}

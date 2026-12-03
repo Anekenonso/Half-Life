@@ -1,0 +1,113 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {
+  ALIVE_PRESETS,
+  COLLECTOR_DEFAULTS,
+  type AlivePreset,
+  type PresetKey,
+} from './config';
+import type { StrikeState } from './alive';
+
+export interface TokenRecord {
+  mint: string;
+  sym: string | null;
+  dex: string;
+  pool: string;
+  born: number;
+  seen: number;
+  m0: {
+    res: number | null;
+    tx1h: number | null;
+    vol1h: number | null;
+  };
+  grad: number | null;
+  chk: number;
+  last: {
+    res: number | null;
+    vol24: number | null;
+  };
+  d: Record<PresetKey, StrikeState>;
+}
+
+export interface Registry {
+  v: 1;
+  started: number;
+  updated: number;
+  runs: number;
+  cfg: {
+    alive: Record<PresetKey, AlivePreset>;
+    maxFollowDays: 14;
+    entryMaxAgeMin: 60;
+    samplePerRunPerDex: number;
+  };
+  launchpads: string[];
+  tokens: Record<string, TokenRecord>;
+}
+
+export interface CandidatePool {
+  mint: string;
+  bornSec: number;
+}
+
+/**
+ * Entry rule: enter only if not already registered and age at sight <= 60 minutes.
+ * No selection on liquidity, volume, or any outcome-related field.
+ */
+export function shouldEnter(
+  pool: CandidatePool,
+  nowSec: number,
+  existingTokens: Record<string, TokenRecord>,
+  entryMaxAgeMin: number = COLLECTOR_DEFAULTS.entryMaxAgeMin
+): boolean {
+  if (!pool.mint || existingTokens[pool.mint]) {
+    return false;
+  }
+  const ageSec = nowSec - pool.bornSec;
+  return ageSec >= 0 && ageSec <= entryMaxAgeMin * 60;
+}
+
+export function createEmptyRegistry(nowSec: number, launchpads: string[]): Registry {
+  return {
+    v: 1,
+    started: nowSec,
+    updated: nowSec,
+    runs: 0,
+    cfg: {
+      alive: ALIVE_PRESETS,
+      maxFollowDays: COLLECTOR_DEFAULTS.maxFollowDays,
+      entryMaxAgeMin: COLLECTOR_DEFAULTS.entryMaxAgeMin,
+      samplePerRunPerDex: COLLECTOR_DEFAULTS.samplePerRunPerDex,
+    },
+    launchpads: [...launchpads],
+    tokens: {},
+  };
+}
+
+export async function loadRegistryFromFile(
+  filePath: string,
+  launchpads: string[],
+  nowSec: number = Math.floor(Date.now() / 1000)
+): Promise<Registry> {
+  try {
+    const raw = await fs.readFile(filePath, 'utf8');
+    return JSON.parse(raw) as Registry;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      return createEmptyRegistry(nowSec, launchpads);
+    }
+    throw err;
+  }
+}
+
+export async function saveRegistryToFile(filePath: string, registry: Registry): Promise<void> {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  const sortedTokens: Record<string, TokenRecord> = {};
+  for (const mint of Object.keys(registry.tokens).sort()) {
+    sortedTokens[mint] = registry.tokens[mint];
+  }
+  const normalized: Registry = {
+    ...registry,
+    tokens: sortedTokens,
+  };
+  await fs.writeFile(filePath, JSON.stringify(normalized, null, 2) + '\n', 'utf8');
+}
