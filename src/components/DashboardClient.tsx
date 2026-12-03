@@ -1,16 +1,22 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import type { PresetKey } from '@/lib/config';
-import type { StatsResponse } from '@/lib/stats';
+import type { CompareRow, StatsResponse, SurvivorsResponse, SurvivorSortKey } from '@/lib/stats';
 import type { WindowStat } from '@/lib/survival';
+import { LaunchpadTable } from './LaunchpadTable';
 import { StatCard } from './StatCard';
 import { SurvivalChart } from './SurvivalChart';
+import { SurvivorsTable } from './SurvivorsTable';
+import { TokenDrawer } from './TokenDrawer';
 
 type WindowKey = '24h' | '72h' | '7d';
 
 interface DashboardClientProps {
   initialStats: StatsResponse;
+  initialCompare: CompareRow[];
+  initialSurvivors: SurvivorsResponse;
   dataSource: 'remote' | 'seed' | 'fallback-seed';
 }
 
@@ -60,30 +66,83 @@ function formatWindowCard(stat: WindowStat | null): { value: string; subtext: st
   };
 }
 
-export function DashboardClient({ initialStats, dataSource }: DashboardClientProps) {
+export function DashboardClient({
+  initialStats,
+  initialCompare,
+  initialSurvivors,
+  dataSource,
+}: DashboardClientProps) {
   const [stats, setStats] = useState<StatsResponse>(initialStats);
+  const [compareRows, setCompareRows] = useState<CompareRow[]>(initialCompare);
+  const [survivors, setSurvivors] = useState<SurvivorsResponse>(initialSurvivors);
   const [lp, setLp] = useState<string>(initialStats.lp);
   const [preset, setPreset] = useState<PresetKey>(initialStats.preset);
+  const [sort, setSort] = useState<SurvivorSortKey>(initialSurvivors.sort);
   const [windowKey, setWindowKey] = useState<WindowKey>('24h');
+  const [selectedMint, setSelectedMint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function refreshStats(nextLp: string, nextPreset: PresetKey) {
+  async function refreshDashboard(
+    nextLp: string,
+    nextPreset: PresetKey,
+    nextSort: SurvivorSortKey = sort
+  ) {
+    const presetChanged = nextPreset !== preset;
     setLp(nextLp);
     setPreset(nextPreset);
+    setSort(nextSort);
+    setLoading(true);
+    setError(null);
+    try {
+      const requests: Promise<Response>[] = [
+        fetch(`/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`),
+        fetch(
+          `/api/survivors?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
+            nextPreset
+          )}&sort=${encodeURIComponent(nextSort)}&limit=50`
+        ),
+      ];
+      if (presetChanged) {
+        requests.push(fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`));
+      }
+
+      const responses = await Promise.all(requests);
+      if (responses.some((r) => !r.ok)) {
+        throw new Error('Could not load cohort statistics');
+      }
+
+      const statsJson = (await responses[0].json()) as StatsResponse;
+      const survivorsJson = (await responses[1].json()) as SurvivorsResponse;
+      setStats(statsJson);
+      setSurvivors(survivorsJson);
+
+      if (presetChanged && responses[2]) {
+        const compareJson = (await responses[2].json()) as { rows: CompareRow[] };
+        setCompareRows(compareJson.rows);
+      }
+    } catch {
+      setError('Unable to update stats right now. Showing last loaded view.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function refreshSurvivorsSort(nextSort: SurvivorSortKey) {
+    setSort(nextSort);
     setLoading(true);
     setError(null);
     try {
       const res = await fetch(
-        `/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`
+        `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
+          preset
+        )}&sort=${encodeURIComponent(nextSort)}&limit=50`
       );
-      if (!res.ok) {
-        throw new Error('Could not load cohort statistics');
-      }
-      const json = (await res.json()) as StatsResponse;
-      setStats(json);
+      if (!res.ok) throw new Error('Could not sort survivors');
+      const json = (await res.json()) as SurvivorsResponse;
+      setSurvivors(json);
     } catch {
-      setError('Unable to update stats right now. Showing last loaded view.');
+      setError('Unable to update survivors list right now.');
     } finally {
       setLoading(false);
     }
@@ -121,13 +180,21 @@ export function DashboardClient({ initialStats, dataSource }: DashboardClientPro
       )}
 
       {/* Headline */}
-      <section className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
-          Followed-from-birth cohort
-        </p>
-        <h1 className="text-xl font-semibold leading-snug text-zinc-100 sm:text-2xl">
-          {headlineSentence}
-        </h1>
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+            Followed-from-birth cohort
+          </p>
+          <h1 className="text-xl font-semibold leading-snug text-zinc-100 sm:text-2xl">
+            {headlineSentence}
+          </h1>
+        </div>
+        <Link
+          href={`/share/${encodeURIComponent(lp)}/${windowKey}?preset=${preset}`}
+          className="shrink-0 self-start rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-500 hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        >
+          Share {windowKey} Card
+        </Link>
       </section>
 
       {/* Controls */}
@@ -141,7 +208,7 @@ export function DashboardClient({ initialStats, dataSource }: DashboardClientPro
             <select
               value={lp}
               disabled={loading}
-              onChange={(e) => refreshStats(e.target.value, preset)}
+              onChange={(e) => refreshDashboard(e.target.value, preset)}
               className="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             >
               <option value="all">All launchpads</option>
@@ -194,7 +261,7 @@ export function DashboardClient({ initialStats, dataSource }: DashboardClientPro
                   key={key}
                   type="button"
                   disabled={loading}
-                  onClick={() => refreshStats(lp, key)}
+                  onClick={() => refreshDashboard(lp, key)}
                   aria-pressed={active}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                     active
@@ -242,11 +309,37 @@ export function DashboardClient({ initialStats, dataSource }: DashboardClientPro
         />
       </section>
 
+      {/* Launchpad Comparison Table */}
+      <LaunchpadTable
+        rows={compareRows}
+        selectedLp={lp}
+        preset={preset}
+        windowKey={windowKey}
+        onSelectLp={(nextLp) => refreshDashboard(nextLp, preset)}
+      />
+
+      {/* Survivors Table */}
+      <SurvivorsTable
+        items={survivors.items}
+        total={survivors.total}
+        sort={sort}
+        loading={loading}
+        onSortChange={refreshSurvivorsSort}
+        onSelectToken={(mint) => setSelectedMint(mint)}
+      />
+
       {/* Data freshness line */}
       <p className="text-xs text-zinc-400">
         Registry updated {formatTimeAgo(stats.updatedAt)}; {stats.n} tokens followed since{' '}
         {sinceDate}; sampled {stats.samplePerRunPerDex} launches per hour per launchpad.
       </p>
+
+      {/* Token Detail Drawer */}
+      <TokenDrawer
+        mint={selectedMint}
+        preset={preset}
+        onClose={() => setSelectedMint(null)}
+      />
     </div>
   );
 }

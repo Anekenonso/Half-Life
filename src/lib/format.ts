@@ -1,0 +1,22 @@
+export function formatUsd(val: number | null): string {
+  if (val === null || !Number.isFinite(val)) return '—';
+  if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(2)}M`;
+  if (val >= 1_000) return `$${(val / 1_000).toFixed(1)}K`;
+  if (val >= 1) return `$${val.toFixed(0)}`;
+  return `$${val.toFixed(2)}`;
+}
+
+export function formatAgeHours(hours: number): string {
+  if (!Number.isFinite(hours) || hours < 0) return '—';
+  if (hours < 1) {
+    const mins = Math.max(1, Math.round(hours * 60));
+    return `${mins}m`;
+  }
+  if (hours < 48) return `${hours.toFixed(1)}h`;
+  return `${(hours / 24).toFixed(1)}d`;
+}
+
+export function truncateMint(mint: string): string {
+  if (mint.length <= 12) return mint;
+  return `${mint.slice(0, 4)}…${mint.slice(-4)}`;
+}

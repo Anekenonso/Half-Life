@@ -3,7 +3,7 @@
 Last updated: 2026-12-03
 
 ## Current Phase
-**Phase 1: Survival core and dashboard** — COMPLETE. `npm run verify` (`tsc --noEmit`, `eslint`, `vitest`, `next build`) passes.
+**Phase 2: Survivors, drawer, comparison, share cards** — COMPLETE. `npm run verify` (`tsc --noEmit`, `eslint`, `vitest`, `next build`) passes.
 
 ## Done
 - **Phase 0:** Spikes S0–S7 (`GO-A`), Next.js 16.5.0 scaffold, collector (`scripts/collect.ts`, `.github/workflows/collect.yml`), seed snapshot (`data/registry.seed.json`, 60 tokens).
@@ -12,9 +12,14 @@ Last updated: 2026-12-03
   - Unit tests: 8 files, 19 tests passing (`survival.km.test.ts` reproduces Test Vector 1, `survival.truncate.test.ts`, `survival.conditional.test.ts`, `survival.terciles.test.ts`, `alive.preset.test.ts`, `alive.strikes.test.ts`, `registry.entry.test.ts`, `coingecko.parse.test.ts`).
   - API routes: `GET /api/stats`, `GET /api/stats/compare` (zod-validated, server-side only).
   - UI: Dashboard (`/`), Methodology (`/methodology` with all 8 limits), `SiteHeader`, `AttributionFooter` ("Data by CoinGecko API"), `SurvivalChart` (Recharts `stepAfter` + 95% CI band + accessible table toggle), `DashboardClient` (launchpad selector, window chips, Strict/Default/Loose toggle).
+- **Phase 2:**
+  - `src/lib/stats.ts` + `src/tests/stats.phase2.test.ts` (9 files, 22 tests total): `computeSurvivors`, `computeTokenDetail`, and `computeCompare`.
+  - API routes: `GET /api/survivors` (launchpad, preset, sort, pagination) and `GET /api/token/[mint]` (birth vs latest metrics, 3-preset strike breakdown, conditional 24h odds).
+  - UI: `LaunchpadTable` (filterable comparison + OG card links), `SurvivorsTable` (sortable by reserve, 24h volume, age), `TokenDrawer` (accessible slide-over detail view), wired into `DashboardClient` and `src/app/page.tsx`.
+  - Shareable OG cards: `/share/[lp]/[window]` with `generateMetadata` and `opengraph-image.tsx` (1200×630 PNG via `next/og`).
 
 ## Pending Ken Action
 1. Push `master` from your terminal (`git push -u origin master`) and trigger the **collect** GitHub Action once by hand to create the `data` branch.
 
-## Next (Phase 2: Survivors, drawer, comparison, share cards)
-- `GET /api/survivors`, `GET /api/token/[mint]`, `LaunchpadTable`, `SurvivorsTable`, `TokenDrawer`, and `/share/[lp]/[window]` with `opengraph-image.tsx`.
+## Next (Phase 3: Wallet Survival Check & Polish)
+- `POST /api/wallet-check`, Solana wallet adapter integration on `/wallet`, and end-to-end polish.

@@ -3,15 +3,30 @@ import { connection } from 'next/server';
 import { DashboardClient } from '@/components/DashboardClient';
 import { getServerConfig } from '@/lib/config';
 import { loadAppRegistry } from '@/lib/registry';
-import { computeStats } from '@/lib/stats';
+import { computeCompare, computeStats, computeSurvivors } from '@/lib/stats';
 
 async function DashboardLoader() {
   await connection();
   const cfg = getServerConfig();
   const { registry, source } = await loadAppRegistry(cfg.dataSource, cfg.registryRemoteUrl);
   const initialStats = computeStats(registry, 'all', 'default');
+  const initialCompare = computeCompare(registry, 'default');
+  const initialSurvivors = computeSurvivors(registry, {
+    lp: 'all',
+    preset: 'default',
+    sort: 'res',
+    limit: 50,
+    offset: 0,
+  });
 
-  return <DashboardClient initialStats={initialStats} dataSource={source} />;
+  return (
+    <DashboardClient
+      initialStats={initialStats}
+      initialCompare={initialCompare}
+      initialSurvivors={initialSurvivors}
+      dataSource={source}
+    />
+  );
 }
 
 export default function HomePage() {
