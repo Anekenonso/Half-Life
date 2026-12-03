@@ -111,3 +111,42 @@ export async function saveRegistryToFile(filePath: string, registry: Registry): 
   };
   await fs.writeFile(filePath, JSON.stringify(normalized, null, 2) + '\n', 'utf8');
 }
+
+export interface LoadedRegistry {
+  registry: Registry;
+  source: 'remote' | 'seed' | 'fallback-seed';
+}
+
+/**
+ * Load the registry for the web app (server-side).
+ * DATA_SOURCE=remote fetches REGISTRY_REMOTE_URL (revalidate 300s) and falls back to data/registry.seed.json.
+ * DATA_SOURCE=local reads data/registry.seed.json.
+ */
+export async function loadAppRegistry(
+  dataSource: 'local' | 'remote',
+  remoteUrl: string
+): Promise<LoadedRegistry> {
+  const seedPath = path.resolve(process.cwd(), 'data/registry.seed.json');
+
+  if (dataSource === 'remote' && remoteUrl) {
+    try {
+      const res = await fetch(remoteUrl, {
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as Registry;
+        if (json && json.v === 1 && json.tokens) {
+          return { registry: json, source: 'remote' };
+        }
+      }
+    } catch {
+      // Fall back to seed snapshot
+    }
+    const raw = await fs.readFile(seedPath, 'utf8');
+    return { registry: JSON.parse(raw) as Registry, source: 'fallback-seed' };
+  }
+
+  const raw = await fs.readFile(seedPath, 'utf8');
+  return { registry: JSON.parse(raw) as Registry, source: 'seed' };
+}
