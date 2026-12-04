@@ -3,7 +3,10 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { AttributionFooter } from '@/components/AttributionFooter';
 import './globals.css';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: 'Half-Life | Solana Launchpad Token Survival Analytics',
   description:
     'Kaplan-Meier survival analytics for Solana launchpad tokens followed from birth, with 95% confidence intervals and wallet survival checks.',

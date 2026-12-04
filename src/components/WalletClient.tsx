@@ -20,6 +20,7 @@ interface WalletApiResponse {
   preset: PresetKey;
   summary: WalletCheckSummary;
   items: WalletTokenResult[];
+  notes?: string[];
   dataSource: 'remote' | 'seed' | 'fallback-seed';
   checkedAt: number;
 }
@@ -216,6 +217,15 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
 
       {result && (
         <>
+          {result.notes && result.notes.length > 0 && (
+            <div
+              role="status"
+              className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2 text-xs text-amber-200"
+            >
+              {result.notes.join(' ')}
+            </div>
+          )}
+
           {/* Summary */}
           <section aria-label="Wallet summary" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <StatCard
@@ -248,7 +258,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                   Launchpad Holdings ({result.items.filter((i) => i.isLaunchpadToken).length})
                 </h2>
                 <p className="text-xs text-zinc-400">
-                  Followed cohort tokens include conditional 24h survival odds when &ge; 30 cohort tokens are at risk at that age.
+                  Launchpad tokens include conditional 24h survival odds when &ge; 30 cohort tokens are at risk at that age.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">

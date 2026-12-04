@@ -82,6 +82,7 @@ describe('evaluateWalletHoldings', () => {
           reserveUsd: 12000,
           volume24hUsd: 8500,
           graduatedAtSec: 1_700_010_000,
+          earliestPoolCreatedAtSec: 1_700_000_000,
           topPoolDexIds: ['pumpswap'],
           hasLaunchpadDetails: true,
         },
@@ -95,6 +96,7 @@ describe('evaluateWalletHoldings', () => {
           reserveUsd: 25,
           volume24hUsd: 0,
           graduatedAtSec: null,
+          earliestPoolCreatedAtSec: null,
           topPoolDexIds: ['raydium'],
           hasLaunchpadDetails: false,
         },
@@ -143,5 +145,51 @@ describe('evaluateWalletHoldings', () => {
 
     expect(result.items[4].mint).toBe('unknownMint');
     expect(result.items[4].status).toBe('unknown');
+  });
+
+  it('computes ageHours and conditional24hOdds for live-looked-up launchpad tokens when cohort is mature', () => {
+    const born = 1_700_000_000;
+    const cohortTokens: TokenRecord[] = [];
+    for (let i = 0; i < 35; i++) {
+      cohortTokens.push(
+        makeToken({
+          mint: `cohort-${i}`,
+          dex: 'pump-fun',
+          born,
+          chk: born + 48 * 3600,
+        })
+      );
+    }
+    const reg = makeRegistry(cohortTokens);
+    const nowSec = born + 10 * 3600;
+
+    const external = new Map<string, ParsedTokenMetrics>([
+      [
+        'extLiveLaunchpad',
+        {
+          mint: 'extLiveLaunchpad',
+          symbol: 'LIVE',
+          imageUrl: null,
+          reserveUsd: 5000,
+          volume24hUsd: 2000,
+          graduatedAtSec: null,
+          earliestPoolCreatedAtSec: born + 2 * 3600,
+          topPoolDexIds: ['pump-fun'],
+          hasLaunchpadDetails: true,
+        },
+      ],
+    ]);
+
+    const result = evaluateWalletHoldings(
+      [{ mint: 'extLiveLaunchpad', uiAmount: 100, program: 'token-2022' }],
+      reg,
+      'default',
+      external,
+      nowSec
+    );
+
+    expect(result.items[0].ageHours).toBeCloseTo(8, 4);
+    expect(result.items[0].conditional24hOdds).toBe(1);
+    expect(result.items[0].conditionalCohort).toBe('pump-fun');
   });
 });

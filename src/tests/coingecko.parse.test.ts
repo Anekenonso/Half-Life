@@ -31,6 +31,7 @@ describe('coingecko response parsers against recorded spike fixtures', () => {
     // so parser must fall back to included top_pools[0].
     expect(tokens[0].reserveUsd).not.toBeNull();
     expect(tokens[0].volume24hUsd).not.toBeNull();
+    expect(tokens[0].earliestPoolCreatedAtSec).not.toBeNull();
   });
 
   it('parses recorded pools/multi response with launchpad_details', () => {
@@ -62,6 +63,7 @@ describe('coingecko response parsers against recorded spike fixtures', () => {
       reserveUsd: null,
       volume24hUsd: null,
       graduatedAtSec: null,
+      earliestPoolCreatedAtSec: null,
     });
     expect(normalizeImageUrl('missing.png')).toBeNull();
     expect(normalizeImageUrl('https://assets.geckoterminal.com/abc')).toBe(

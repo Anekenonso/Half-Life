@@ -9,6 +9,17 @@ import {
   isValidSolanaAddress,
 } from '@/lib/wallet';
 
+const MAX_WALLET_MINTS = 200;
+const CACHE_TTL_MS = 60_000;
+const MAX_CACHE_ENTRIES = 200;
+
+interface CachedWalletPayload {
+  expiresAt: number;
+  payload: Record<string, unknown>;
+}
+
+const walletCache = new Map<string, CachedWalletPayload>();
+
 const BodySchema = z.object({
   address: z.string().trim().min(32).max(64),
   preset: z.enum(['strict', 'default', 'loose']).default('default'),
@@ -42,40 +53,65 @@ export async function POST(req: NextRequest) {
   }
 
   const { address, preset } = parsed.data;
+  const cacheKey = `${address}:${preset}`;
+  const nowMs = Date.now();
+  const cached = walletCache.get(cacheKey);
+  if (cached && cached.expiresAt > nowMs) {
+    return NextResponse.json(cached.payload);
+  }
 
+  let holdings: Awaited<ReturnType<typeof fetchWalletTokenHoldings>>;
+  let loaded: Awaited<ReturnType<typeof loadAppRegistry>>;
   try {
-    const [holdings, loaded] = await Promise.all([
+    [holdings, loaded] = await Promise.all([
       fetchWalletTokenHoldings(address, cfg.solanaRpcUrl),
       loadAppRegistry(cfg.dataSource, cfg.registryRemoteUrl),
     ]);
-
-    const { registry, source } = loaded;
-    const untrackedMints = holdings
-      .map((h) => h.mint)
-      .filter((mint) => !registry.tokens[mint]);
-
-    let externalMetrics = new Map<string, ParsedTokenMetrics>();
-    if (untrackedMints.length > 0 && cfg.coingeckoApiKey) {
-      try {
-        const cg = new CoinGeckoClient(cfg.coingeckoApiKey, cfg.coingeckoApiBase);
-        externalMetrics = await cg.fetchTokensMulti(untrackedMints.slice(0, 100));
-      } catch {
-        // Non-fatal: still return RPC holdings and cohort matches
-      }
-    }
-
-    const result = evaluateWalletHoldings(holdings, registry, preset, externalMetrics);
-    return NextResponse.json({
-      address,
-      preset,
-      ...result,
-      dataSource: source,
-      checkedAt: Math.floor(Date.now() / 1000),
-    });
   } catch {
     return NextResponse.json(
-      { error: 'Failed to inspect wallet holdings right now', code: 'wallet_check_failed' },
+      { error: 'Solana RPC unavailable, please try again', code: 'rpc_unavailable' },
       { status: 502 }
     );
   }
+
+  const notes: string[] = [];
+  if (holdings.length > MAX_WALLET_MINTS) {
+    notes.push(`Wallet holds ${holdings.length} token mints; showing the first ${MAX_WALLET_MINTS}.`);
+    holdings = holdings.slice(0, MAX_WALLET_MINTS);
+  }
+
+  const { registry, source } = loaded;
+  const untrackedMints = holdings
+    .map((h) => h.mint)
+    .filter((mint) => !registry.tokens[mint]);
+
+  let externalMetrics = new Map<string, ParsedTokenMetrics>();
+  if (untrackedMints.length > 0 && cfg.coingeckoApiKey) {
+    try {
+      const cg = new CoinGeckoClient(cfg.coingeckoApiKey, cfg.coingeckoApiBase);
+      externalMetrics = await cg.fetchTokensMulti(untrackedMints);
+    } catch {
+      notes.push('Live CoinGecko lookup failed; showing followed cohort matches only.');
+    }
+  } else if (untrackedMints.length > 0 && !cfg.coingeckoApiKey) {
+    notes.push('CoinGecko API key not configured; showing followed cohort matches only.');
+  }
+
+  const result = evaluateWalletHoldings(holdings, registry, preset, externalMetrics);
+  const payload = {
+    address,
+    preset,
+    ...result,
+    notes,
+    dataSource: source,
+    checkedAt: Math.floor(nowMs / 1000),
+  };
+
+  if (walletCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = walletCache.keys().next().value;
+    if (oldestKey !== undefined) walletCache.delete(oldestKey);
+  }
+  walletCache.set(cacheKey, { expiresAt: nowMs + CACHE_TTL_MS, payload });
+
+  return NextResponse.json(payload);
 }

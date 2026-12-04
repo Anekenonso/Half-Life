@@ -122,7 +122,8 @@ export function evaluateWalletHoldings(
   holdings: WalletHolding[],
   registry: Registry,
   preset: PresetKey,
-  externalMetrics: Map<string, ParsedTokenMetrics> = new Map()
+  externalMetrics: Map<string, ParsedTokenMetrics> = new Map(),
+  nowSec: number = Math.floor(Date.now() / 1000)
 ): WalletCheckResult {
   const launchpadSet = new Set(registry.launchpads);
 
@@ -142,6 +143,25 @@ export function evaluateWalletHoldings(
     return { obs, km };
   };
 
+  const resolveConditionalOdds = (dex: string | null, ageHours: number | null) => {
+    if (ageHours === null) {
+      return { conditional24hOdds: null, conditionalCohort: null };
+    }
+    if (dex && launchpadSet.has(dex)) {
+      const dexData = getObsAndKm(dex);
+      const dexOdds = computeConditionalOdds(dexData.obs, dexData.km, ageHours, MIN_AT_RISK);
+      if (dexOdds !== null) {
+        return { conditional24hOdds: dexOdds, conditionalCohort: dex };
+      }
+    }
+    const allData = getObsAndKm('all');
+    const allOdds = computeConditionalOdds(allData.obs, allData.km, ageHours, MIN_AT_RISK);
+    if (allOdds !== null) {
+      return { conditional24hOdds: allOdds, conditionalCohort: 'all' };
+    }
+    return { conditional24hOdds: null, conditionalCohort: null };
+  };
+
   const items: WalletTokenResult[] = holdings.map((h) => {
     const tok = registry.tokens[h.mint];
     if (tok) {
@@ -149,24 +169,10 @@ export function evaluateWalletHoldings(
       const endSec = dState.dead ?? tok.chk;
       const ageHours = Math.max(0, (endSec - tok.born) / 3600);
       const status: 'alive' | 'dead' = dState.dead === null ? 'alive' : 'dead';
-
-      let conditional24hOdds: number | null = null;
-      let conditionalCohort: string | null = null;
-      if (status === 'alive') {
-        const dexData = getObsAndKm(tok.dex);
-        const dexOdds = computeConditionalOdds(dexData.obs, dexData.km, ageHours, MIN_AT_RISK);
-        if (dexOdds !== null) {
-          conditional24hOdds = dexOdds;
-          conditionalCohort = tok.dex;
-        } else {
-          const allData = getObsAndKm('all');
-          const allOdds = computeConditionalOdds(allData.obs, allData.km, ageHours, MIN_AT_RISK);
-          if (allOdds !== null) {
-            conditional24hOdds = allOdds;
-            conditionalCohort = 'all';
-          }
-        }
-      }
+      const { conditional24hOdds, conditionalCohort } =
+        status === 'alive'
+          ? resolveConditionalOdds(tok.dex, ageHours)
+          : { conditional24hOdds: null, conditionalCohort: null };
 
       return {
         mint: h.mint,
@@ -203,6 +209,16 @@ export function evaluateWalletHoldings(
       const isLaunchpadToken =
         ext.hasLaunchpadDetails ||
         ext.topPoolDexIds.some((d) => launchpadSet.has(d) || GRADUATED_AMM_DEXES.has(d));
+      const status: 'alive' | 'dead' | 'unknown' =
+        evalResult === true ? 'alive' : evalResult === false ? 'dead' : 'unknown';
+      const ageHours =
+        ext.earliestPoolCreatedAtSec !== null
+          ? Math.max(0, (nowSec - ext.earliestPoolCreatedAtSec) / 3600)
+          : null;
+      const { conditional24hOdds, conditionalCohort } =
+        isLaunchpadToken && status === 'alive'
+          ? resolveConditionalOdds(matchedDex, ageHours)
+          : { conditional24hOdds: null, conditionalCohort: null };
 
       return {
         mint: h.mint,
@@ -213,14 +229,14 @@ export function evaluateWalletHoldings(
         dex: matchedDex,
         inCohort: false,
         isLaunchpadToken,
-        status: evalResult === true ? 'alive' : evalResult === false ? 'dead' : 'unknown',
-        ageHours: null,
+        status,
+        ageHours,
         res: ext.reserveUsd,
         vol24: ext.volume24hUsd,
         graduated: ext.graduatedAtSec !== null || hasGraduatedAmm,
         strikes: null,
-        conditional24hOdds: null,
-        conditionalCohort: null,
+        conditional24hOdds,
+        conditionalCohort,
       };
     }
 

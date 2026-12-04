@@ -180,6 +180,7 @@ export interface ParsedTokenMetrics {
   reserveUsd: number | null;
   volume24hUsd: number | null;
   graduatedAtSec: number | null;
+  earliestPoolCreatedAtSec: number | null;
   topPoolDexIds: string[];
   hasLaunchpadDetails: boolean;
 }
@@ -443,7 +444,7 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
   const parsed = TokensMultiResponseSchema.parse(raw);
   const includedPools = new Map<
     string,
-    { reserveUsd: number | null; vol24Usd: number | null; dexId: string | null }
+    { reserveUsd: number | null; vol24Usd: number | null; dexId: string | null; createdAtSec: number | null }
   >();
 
   for (const inc of parsed.included ?? []) {
@@ -459,9 +460,13 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
         volRaw !== null && volRaw !== undefined && volRaw !== '' && Number.isFinite(Number(volRaw))
           ? Number(volRaw)
           : null;
+      const createdAtSec =
+        typeof inc.attributes.pool_created_at === 'string'
+          ? parseIsoSec(inc.attributes.pool_created_at)
+          : null;
       const rel = inc.relationships as Record<string, { data?: { id?: string } }> | undefined;
       const dexId = rel?.dex?.data?.id ?? null;
-      includedPools.set(inc.id, { reserveUsd: resNum, vol24Usd: volNum, dexId });
+      includedPools.set(inc.id, { reserveUsd: resNum, vol24Usd: volNum, dexId, createdAtSec });
     }
   }
 
@@ -479,6 +484,10 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
 
     const lp = tok.attributes.launchpad_details;
     const graduatedAtSec = lp?.completed ? parseIsoSec(lp.completed_at) : null;
+    const createdTimes = topPools
+      .map((p) => p.createdAtSec)
+      .filter((t): t is number => t !== null);
+    const earliestPoolCreatedAtSec = createdTimes.length > 0 ? Math.min(...createdTimes) : null;
 
     return {
       mint: tok.attributes.address,
@@ -487,6 +496,7 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
       reserveUsd,
       volume24hUsd,
       graduatedAtSec,
+      earliestPoolCreatedAtSec,
       topPoolDexIds: topPools.map((p) => p.dexId).filter((d): d is string => Boolean(d)),
       hasLaunchpadDetails: Boolean(lp),
     };
