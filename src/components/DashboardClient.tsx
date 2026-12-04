@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { PresetKey } from '@/lib/config';
 import type { CompareRow, StatsResponse, SurvivorsResponse, SurvivorSortKey } from '@/lib/stats';
-import type { WindowStat } from '@/lib/survival';
+import type { EarlySignalResult, WindowStat } from '@/lib/survival';
+import { EarlySignalPanel } from './EarlySignalPanel';
 import { LaunchpadTable } from './LaunchpadTable';
 import { StatCard } from './StatCard';
 import { SurvivalChart } from './SurvivalChart';
@@ -16,6 +17,7 @@ type WindowKey = '24h' | '72h' | '7d';
 interface DashboardClientProps {
   initialStats: StatsResponse;
   initialCompare: CompareRow[];
+  initialEarlySignal: EarlySignalResult;
   initialSurvivors: SurvivorsResponse;
   dataSource: 'remote' | 'seed' | 'fallback-seed';
 }
@@ -69,11 +71,13 @@ function formatWindowCard(stat: WindowStat | null): { value: string; subtext: st
 export function DashboardClient({
   initialStats,
   initialCompare,
+  initialEarlySignal,
   initialSurvivors,
   dataSource,
 }: DashboardClientProps) {
   const [stats, setStats] = useState<StatsResponse>(initialStats);
   const [compareRows, setCompareRows] = useState<CompareRow[]>(initialCompare);
+  const [earlySignal, setEarlySignal] = useState<EarlySignalResult>(initialEarlySignal);
   const [survivors, setSurvivors] = useState<SurvivorsResponse>(initialSurvivors);
   const [lp, setLp] = useState<string>(initialStats.lp);
   const [preset, setPreset] = useState<PresetKey>(initialStats.preset);
@@ -102,6 +106,11 @@ export function DashboardClient({
             nextPreset
           )}&sort=${encodeURIComponent(nextSort)}&limit=50`
         ),
+        fetch(
+          `/api/stats/early-signal?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
+            nextPreset
+          )}`
+        ),
       ];
       if (presetChanged) {
         requests.push(fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`));
@@ -114,11 +123,13 @@ export function DashboardClient({
 
       const statsJson = (await responses[0].json()) as StatsResponse;
       const survivorsJson = (await responses[1].json()) as SurvivorsResponse;
+      const earlyJson = (await responses[2].json()) as EarlySignalResult;
       setStats(statsJson);
       setSurvivors(survivorsJson);
+      setEarlySignal(earlyJson);
 
-      if (presetChanged && responses[2]) {
-        const compareJson = (await responses[2].json()) as { rows: CompareRow[] };
+      if (presetChanged && responses[3]) {
+        const compareJson = (await responses[3].json()) as { rows: CompareRow[] };
         setCompareRows(compareJson.rows);
       }
     } catch {
@@ -317,6 +328,9 @@ export function DashboardClient({
         windowKey={windowKey}
         onSelectLp={(nextLp) => refreshDashboard(nextLp, preset)}
       />
+
+      {/* Early-Signal Panel */}
+      <EarlySignalPanel data={earlySignal} loading={loading} />
 
       {/* Survivors Table */}
       <SurvivorsTable

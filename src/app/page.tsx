@@ -4,6 +4,7 @@ import { DashboardClient } from '@/components/DashboardClient';
 import { getServerConfig } from '@/lib/config';
 import { loadAppRegistry } from '@/lib/registry';
 import { computeCompare, computeStats, computeSurvivors } from '@/lib/stats';
+import { computeEarlySignal } from '@/lib/survival';
 
 async function DashboardLoader() {
   await connection();
@@ -11,6 +12,7 @@ async function DashboardLoader() {
   const { registry, source } = await loadAppRegistry(cfg.dataSource, cfg.registryRemoteUrl);
   const initialStats = computeStats(registry, 'all', 'default');
   const initialCompare = computeCompare(registry, 'default');
+  const initialEarlySignal = computeEarlySignal(registry, 'default', 'all');
   const initialSurvivors = computeSurvivors(registry, {
     lp: 'all',
     preset: 'default',
@@ -23,6 +25,7 @@ async function DashboardLoader() {
     <DashboardClient
       initialStats={initialStats}
       initialCompare={initialCompare}
+      initialEarlySignal={initialEarlySignal}
       initialSurvivors={initialSurvivors}
       dataSource={source}
     />
