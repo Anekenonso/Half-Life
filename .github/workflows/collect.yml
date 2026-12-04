@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - name: Install collector dependencies
+        run: npm install --no-save --no-package-lock tsx@^4.23.15 zod@^4.6.7
       - name: Pull current registry from data branch
         run: |
           mkdir -p data
