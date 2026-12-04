@@ -23,6 +23,7 @@ Last updated: 2026-12-04
   - Accessibility & mobile audit: all 5 data tables wrapped in `overflow-x-auto`, `prefers-reduced-motion` in `globals.css`, chart table-view fallbacks on `SurvivalChart` and `EarlySignalPanel`.
 
 ## Remaining (waiting on 24h maturity & final ops)
-1. **Verify hourly cron:** Confirm `collect` Action runs automatically on `cron: "7 * * * *"` (`workflow_runs` currently shows only the initial `workflow_dispatch` at `01:58Z`; monitor next hourly trigger).
-2. **After 24h+ maturity:** Refresh `data/registry.seed.json` from the `data` branch, capture 2–4 screenshots under `docs/img/`, add live Vercel URL + demo video URL to `README.md`, run clean-clone test, and run Lighthouse on `/`.
-3. **Phase 5:** Red-team check (13 Dec), record ≤ 3:00 demo video, and submit on Superteam Earn by 14 Dec evening WAT.
+1. **Verify hourly cron:** GitHub Actions `schedule` only fired once (`09:37Z` after `01:58Z` manual run). Use the external `cron-job.org` → `workflow_dispatch` setup in `docs/CRON-SETUP.md` so `collect.yml` runs reliably every hour.
+2. **Push latest features (`aaa8c36`):** Token logos (`TokenAvatar` + `img` in collector/API/UI), live security signals & CoinGecko/Solscan links in `TokenDrawer`, and sorting + collapsible "Other tokens" on `/wallet`.
+3. **After 24h+ maturity:** Refresh `data/registry.seed.json` from the `data` branch, capture 2–4 screenshots under `docs/img/`, add live Vercel URL + demo video URL to `README.md`, run clean-clone test, and run Lighthouse on `/`.
+4. **Phase 5:** Red-team check (13 Dec), record ≤ 3:00 demo video, and submit on Superteam Earn by 14 Dec evening WAT.
