@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "started": 1796317239,
-  "updated": 1796317239,
-  "runs": 1,
+  "started": 1796349570,
+  "updated": 1796394220,
+  "runs": 4,
   "cfg": {
     "alive": {
       "strict": {
@@ -30,254 +30,24 @@
     "stonkfun"
   ],
   "tokens": {
-    "28RKy9u67DRgS4dMyrggyLusZKboYhfCHRDyfksXpump": {
-      "mint": "28RKy9u67DRgS4dMyrggyLusZKboYhfCHRDyfksXpump",
-      "sym": "qSHIT",
-      "dex": "pump-fun",
-      "pool": "4NyYCLo1h1gpjhD7XZMMDSAbnZK3QYPJgajpGMCazS31",
-      "born": 1796317213,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 4,
-        "vol1h": 40.4855888917
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 40.4855888917
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "2mXywkuoZxq15LnSvTqMzskfmoLL8HnZb5ZgBUxUC1Hp": {
-      "mint": "2mXywkuoZxq15LnSvTqMzskfmoLL8HnZb5ZgBUxUC1Hp",
-      "sym": "SQL",
-      "dex": "raydium-launchlab",
-      "pool": "9Ji6FUreyyXNDz76P56FZzNKwoA97wBKn19fvdVUGEPb",
-      "born": 1796316242,
-      "seen": 1796317239,
-      "m0": {
-        "res": 13404.3075,
-        "tx1h": 7,
-        "vol1h": 282.4147394043
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 13404.3075,
-        "vol24": 282.4147394043
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3K26oPRNRAwkHjpBUuDafwaGQDf1QQ9YKqf9ySs9GsX9": {
-      "mint": "3K26oPRNRAwkHjpBUuDafwaGQDf1QQ9YKqf9ySs9GsX9",
-      "sym": "RAYGUN",
-      "dex": "raydium-launchlab",
-      "pool": "6M7TF4rexxTb8wryp4xMh1Qs1ytfru1d5Vw5LE47WHfA",
-      "born": 1796314887,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2065.6768,
-        "tx1h": 2,
-        "vol1h": 272.0105292312
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2065.6768,
-        "vol24": 272.0105292312
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3Msft7dKwHYfJd8LCiU8udAnhAPnimA1gM1RcKg3XjBH": {
-      "mint": "3Msft7dKwHYfJd8LCiU8udAnhAPnimA1gM1RcKg3XjBH",
-      "sym": "PUMPDOG",
-      "dex": "pump-fun",
-      "pool": "3FKGZga115bXpPxrdGGkMb5HqG9RRmzwr8pV2MC9KWgQ",
-      "born": 1796317217,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 4,
-        "vol1h": 672.8918436373
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 672.8918436373
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3SjRYMPaTD1fEWemw6cyT1c7yfEGPtYpMVoyr66umC3X": {
-      "mint": "3SjRYMPaTD1fEWemw6cyT1c7yfEGPtYpMVoyr66umC3X",
-      "sym": "PRINT",
-      "dex": "stonkfun",
-      "pool": "FR2tmwijoS4w1h6QWpn1xbqM2DkgzCFBdM8Qqp1Fc7jg",
-      "born": 1796316865,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2069.6956,
-        "tx1h": 2,
-        "vol1h": 335.3758762737
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2069.6956,
-        "vol24": 335.3758762737
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3WvBBjBNBt9agScg7PqQsT4gYcp2jH4eCx4vhG7LRVrX": {
-      "mint": "3WvBBjBNBt9agScg7PqQsT4gYcp2jH4eCx4vhG7LRVrX",
-      "sym": "QR",
-      "dex": "pump-fun",
-      "pool": "2oSuCjC6kEuM45sm9MV7siXM2rkikfQj9dt12UQmkyiw",
-      "born": 1796317214,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 6,
-        "vol1h": 746.2054054119
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 746.2054054119
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3dVS2mqpBCzfPPR5b67YHtEvnMm5Ua4iEbRYF6Ue4cob": {
-      "mint": "3dVS2mqpBCzfPPR5b67YHtEvnMm5Ua4iEbRYF6Ue4cob",
-      "sym": "RAYGUN",
-      "dex": "raydium-launchlab",
-      "pool": "A1bWifs1cxeTkZc7MbHgeKPvjL1pmuwzwSmTVia9f2dU",
-      "born": 1796314891,
-      "seen": 1796317239,
-      "m0": {
-        "res": 3102.4369,
-        "tx1h": 14,
-        "vol1h": 693.656127892
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 3102.4369,
-        "vol24": 693.656127892
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3uQHYq5gCy3SEWuBGc9T2KsSkFfhCQLXvp3jE59Mkyyt": {
-      "mint": "3uQHYq5gCy3SEWuBGc9T2KsSkFfhCQLXvp3jE59Mkyyt",
-      "sym": "ARTISAN",
+    "24EqmmrMv3ozSAn9u2WhwcmWHw44LSuMtEC2gtCuV444": {
+      "mint": "24EqmmrMv3ozSAn9u2WhwcmWHw44LSuMtEC2gtCuV444",
+      "sym": "DICKDOG",
+      "img": "https://assets.geckoterminal.com/pwyc8m6gydrwh3z5we03p6jm6c0w",
       "dex": "meteora-dbc",
-      "pool": "G8XkH2opGvzBXc928FM8pVsSbamMLrfvWx6BJz1oLxKU",
-      "born": 1796316395,
-      "seen": 1796317239,
+      "pool": "3a59RKm4Y1pg4gFMPmyWxJXbGR662nz4tReNaar8HFs3",
+      "born": 1796393907,
+      "seen": 1796394220,
       "m0": {
         "res": 0,
-        "tx1h": 105,
-        "vol1h": 874.7962078969
+        "tx1h": 147,
+        "vol1h": 866.857336969
       },
-      "grad": 1796316491,
-      "chk": 1796317239,
+      "grad": 1796394021,
+      "chk": 1796394220,
       "last": {
         "res": 0,
-        "vol24": 874.7962078969
+        "vol24": 866.857336969
       },
       "d": {
         "strict": {
@@ -294,518 +64,92 @@
         }
       }
     },
-    "3z5DAoaqmUoYjPwdq2zm4GVmCTZwdGRT649xBevNX8o6": {
-      "mint": "3z5DAoaqmUoYjPwdq2zm4GVmCTZwdGRT649xBevNX8o6",
-      "sym": "SQLANA",
-      "dex": "stonkfun",
-      "pool": "bj1KmahBSoXqZbxrmMaaWBuNu4PVxinn1X92B6R7y2Y",
-      "born": 1796316279,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1918.9807,
-        "tx1h": 6,
-        "vol1h": 129.5076371075
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1918.9807,
-        "vol24": 129.5076371075
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "3zvmiVXRGchwd63YM98soJuc7YMdyoU6eCmVzeW1cJZ2": {
-      "mint": "3zvmiVXRGchwd63YM98soJuc7YMdyoU6eCmVzeW1cJZ2",
-      "sym": "DEFISH",
-      "dex": "raydium-launchlab",
-      "pool": "FQJbktXP2i17FgFDvPVom5gSTEbd3nBJnUwgLdHjzpp1",
-      "born": 1796314454,
-      "seen": 1796317239,
-      "m0": {
-        "res": 614.8573,
-        "tx1h": 92,
-        "vol1h": 931.9053416177
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 614.8573,
-        "vol24": 931.9053416177
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "48GjfJnEqHrwCHL6yDFGqEZoFvcGmnCZGbx6tHNpSTNK": {
-      "mint": "48GjfJnEqHrwCHL6yDFGqEZoFvcGmnCZGbx6tHNpSTNK",
-      "sym": "X",
-      "dex": "stonkfun",
-      "pool": "CXtKFFQvSjWwaMUFFFV3xqxH3yWoRaBYdCDNwTavESU4",
-      "born": 1796317054,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1927.5845,
-        "tx1h": 39,
-        "vol1h": 2233.0591539017
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1927.5845,
-        "vol24": 2233.0591539017
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "4MEudt4p4xkWYH2dDUjS5qu355wsGYMzMMcUgJXNtTCK": {
-      "mint": "4MEudt4p4xkWYH2dDUjS5qu355wsGYMzMMcUgJXNtTCK",
-      "sym": "Q*bert",
-      "dex": "stonkfun",
-      "pool": "9ADSbvMz1bTGRPNZURHD5UoMNGyHm8o9euXoBA7pFzrr",
-      "born": 1796316645,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1952.6744,
-        "tx1h": 103,
-        "vol1h": 5234.7660324226
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1952.6744,
-        "vol24": 5234.7660324226
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5CRRd6Nc7p6oCUNWWNEMjmQX4fMc4ARdFsM2WNoimcE2": {
-      "mint": "5CRRd6Nc7p6oCUNWWNEMjmQX4fMc4ARdFsM2WNoimcE2",
-      "sym": "DUG",
+    "2CLznP7jVLgRCpzEHR7E1xRQVNAWUNC5HYZWysw5pump": {
+      "mint": "2CLznP7jVLgRCpzEHR7E1xRQVNAWUNC5HYZWysw5pump",
+      "sym": "$MFRG",
       "dex": "pump-fun",
-      "pool": "By4Aie4vPtK1BfHsdhuLaUxb1GusHCLsGd5rm2jHjhEt",
-      "born": 1796317218,
-      "seen": 1796317239,
+      "pool": "CZ5HybJ2Cx4hHkZgBpjr9xf75sFCcuKZL8RcHARsnMfu",
+      "born": 1796349502,
+      "seen": 1796349570,
       "m0": {
-        "res": null,
-        "tx1h": 19,
-        "vol1h": 2672.5712805512
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 2672.5712805512
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5GFHPxTGgZ8CYqjEbrMvNtPGEfjXuCnF4SSRB8tLquS1": {
-      "mint": "5GFHPxTGgZ8CYqjEbrMvNtPGEfjXuCnF4SSRB8tLquS1",
-      "sym": "TB",
-      "dex": "raydium-launchlab",
-      "pool": "7HR4BqoAJvefAXYUQRwENrfnStHZHUPaZcts8En85uaX",
-      "born": 1796315015,
-      "seen": 1796317239,
-      "m0": {
-        "res": 739.3823,
-        "tx1h": 95,
-        "vol1h": 938.0030817422
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 739.3823,
-        "vol24": 938.0030817422
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5NDta8hWPeL2Ue7ZY3TUDwpCkAHmkycMyWPhpr11HdbG": {
-      "mint": "5NDta8hWPeL2Ue7ZY3TUDwpCkAHmkycMyWPhpr11HdbG",
-      "sym": "QUANTONK",
-      "dex": "stonkfun",
-      "pool": "rY734f2ffwutoFYtibMCgxeFSrPNE4dmUHM7xrmZwDm",
-      "born": 1796316285,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1949.5548,
-        "tx1h": 38,
-        "vol1h": 2335.6800384474
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1949.5548,
-        "vol24": 2335.6800384474
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5NFKLbKUoRCxL7A5PjgoR56LNprkURKVz3PWnMBr1vvt": {
-      "mint": "5NFKLbKUoRCxL7A5PjgoR56LNprkURKVz3PWnMBr1vvt",
-      "sym": "QR",
-      "dex": "pump-fun",
-      "pool": "4rQSkv4iWnCkbXWzv5XB5A4G8bW3J3i9JC35aM6wb9Ny",
-      "born": 1796317214,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
+        "res": 2115.4964,
         "tx1h": 3,
-        "vol1h": 418.1556922225
+        "vol1h": 6.3431405475
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": null,
-        "vol24": 418.1556922225
+        "res": 151.16669657495927,
+        "vol24": 188.0748319256
       },
       "d": {
         "strict": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "default": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "loose": {
           "k": 0,
           "dead": null
         }
-      }
+      },
+      "img": "https://assets.geckoterminal.com/rs16bw50y4aaqj5cdqrsjr9wc5f4"
     },
-    "5QJrrAUND6D2EjwS7XYLKs4FfBPgFsAWxx2B4QJxvHUo": {
-      "mint": "5QJrrAUND6D2EjwS7XYLKs4FfBPgFsAWxx2B4QJxvHUo",
-      "sym": "AURA",
-      "dex": "stonkfun",
-      "pool": "EkQUpForttRB2DXeWNJxcMA3wevyhtr6mbLXJZ3Whddd",
-      "born": 1796316620,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2029.1645,
-        "tx1h": 587,
-        "vol1h": 27049.1981456224
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2029.1645,
-        "vol24": 27049.1981456224
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5mbXfpoMghVzpSiKdv6rztbpViKxc6oic7bymKNZxyNX": {
-      "mint": "5mbXfpoMghVzpSiKdv6rztbpViKxc6oic7bymKNZxyNX",
-      "sym": "LMEOW",
-      "dex": "meteora-dbc",
-      "pool": "3UKTGoJwrNAP3BKjQJYhYqyo6pXbSCuZckPoBRbCxiY1",
-      "born": 1796316280,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 280,
-        "vol1h": 5076.3875296089
-      },
-      "grad": 1796316506,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 5076.3875296089
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "5oBErxaVypYB4SR2SfFkcueL3J7uKeCvmugnuWY1u69m": {
-      "mint": "5oBErxaVypYB4SR2SfFkcueL3J7uKeCvmugnuWY1u69m",
-      "sym": "God Of Son",
-      "dex": "raydium-launchlab",
-      "pool": "CbsDDmsrr1ZMpJX31Gp3ESh1HdRf5NwAayv6ypeyhZkN",
-      "born": 1796315330,
-      "seen": 1796317239,
-      "m0": {
-        "res": 610.7505,
-        "tx1h": 84,
-        "vol1h": 272.6025428301
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 610.7505,
-        "vol24": 272.6025428301
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "6GGumpSAdcou6ZbRc1gNemcNqTrbmV6ML9M3xRt9TSbB": {
-      "mint": "6GGumpSAdcou6ZbRc1gNemcNqTrbmV6ML9M3xRt9TSbB",
-      "sym": "SHIFT",
-      "dex": "raydium-launchlab",
-      "pool": "CfzZ1hUvtUxrgx53upwRkHEedDePFk531Hcvka4qX8c3",
-      "born": 1796314943,
-      "seen": 1796317239,
-      "m0": {
-        "res": 3540.3415,
-        "tx1h": 25,
-        "vol1h": 2008.6951944723
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 3540.3415,
-        "vol24": 2008.6951944723
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "6QWfyrbZEr5CbeLexXzG9ZVp6zZ4Q2LN1BGtoGSooWiW": {
-      "mint": "6QWfyrbZEr5CbeLexXzG9ZVp6zZ4Q2LN1BGtoGSooWiW",
-      "sym": "$MEOW",
-      "dex": "raydium-launchlab",
-      "pool": "AUvzM1mgMip22nphep18SBhTULUSqF8sv3R3RxTzEyaL",
-      "born": 1796314765,
-      "seen": 1796317239,
-      "m0": {
-        "res": 612.0394,
-        "tx1h": 91,
-        "vol1h": 810.3205853236
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 612.0394,
-        "vol24": 810.3205853236
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "6aJzwomcoxRcptHj1sjW6F1Jq4i158pAdff9u54ifUyD": {
-      "mint": "6aJzwomcoxRcptHj1sjW6F1Jq4i158pAdff9u54ifUyD",
-      "sym": "Phish",
+    "2NnjjDZDyfVn9RhfBJ1xnGt7XJhVb8PorqQTHqpSpump": {
+      "mint": "2NnjjDZDyfVn9RhfBJ1xnGt7XJhVb8PorqQTHqpSpump",
+      "sym": "$MFRG",
       "dex": "pump-fun",
-      "pool": "By4kerCDmD7ZKpfiFx94n4hWRVGsws64zryGQoTRRHx5",
-      "born": 1796317206,
-      "seen": 1796317239,
+      "pool": "388f3ffqdNZgV7d78YJc3RDhLKH9SX7DzZTXg818h3hB",
+      "born": 1796349466,
+      "seen": 1796349570,
       "m0": {
-        "res": 1660.09694426007,
-        "tx1h": 70,
-        "vol1h": 3014.2768608506
+        "res": 353.5204,
+        "tx1h": 24,
+        "vol1h": 75.3280019607
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": 1660.09694426007,
-        "vol24": 3014.2768608506
+        "res": 353.51716092594984,
+        "vol24": 75.3280019607
       },
       "d": {
         "strict": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "default": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "loose": {
           "k": 0,
           "dead": null
         }
-      }
-    },
-    "6xjuRdM5EfdKzYFg4WxZ6xy3CA56eXEjfxrapLj6JS8V": {
-      "mint": "6xjuRdM5EfdKzYFg4WxZ6xy3CA56eXEjfxrapLj6JS8V",
-      "sym": "GAENICH",
-      "dex": "meteora-dbc",
-      "pool": "GYG7ZmwA1NzNotYk8kf15tmJRERquLSx5wm3LC1wX6zS",
-      "born": 1796317172,
-      "seen": 1796317239,
-      "m0": {
-        "res": 4602.432,
-        "tx1h": 71,
-        "vol1h": 3179.2831593208
       },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 4602.432,
-        "vol24": 3179.2831593208
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
+      "img": "https://assets.geckoterminal.com/70uarf7psd2hb8xslvq4ebvpaidh"
     },
-    "7dorfccvGAsUyk8YZaAuUWT9az9uR5DjHXCBErytffmk": {
-      "mint": "7dorfccvGAsUyk8YZaAuUWT9az9uR5DjHXCBErytffmk",
-      "sym": "QUARSY",
+    "2TVcMM4USQjmwCzBnNUbxWrcrtEpEymHdcGiBkwVjD8o": {
+      "mint": "2TVcMM4USQjmwCzBnNUbxWrcrtEpEymHdcGiBkwVjD8o",
+      "sym": "SUPERCOIN",
+      "img": null,
       "dex": "raydium-launchlab",
-      "pool": "3n2FvzVoYhMPGEoskLcZcYEbsAyR3beL7dnDRVaQEh3F",
-      "born": 1796316638,
-      "seen": 1796317239,
+      "pool": "5NdXJevYmytjVhwJ2RspPSEZ8AtYgzGe1e8ZG4mPV55R",
+      "born": 1796394144,
+      "seen": 1796394220,
       "m0": {
-        "res": 1882.6978,
-        "tx1h": 23,
-        "vol1h": 964.88148233
+        "res": 1213.8356,
+        "tx1h": 26,
+        "vol1h": 313.6396243439
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": 1882.6978,
-        "vol24": 964.88148233
+        "res": 1213.8356,
+        "vol24": 313.6396243439
       },
       "d": {
         "strict": {
@@ -822,89 +166,24 @@
         }
       }
     },
-    "7m3irerdeotFrdJvQXyPBX27e8kGeZnfyrvrppuEogyG": {
-      "mint": "7m3irerdeotFrdJvQXyPBX27e8kGeZnfyrvrppuEogyG",
-      "sym": "QAL",
-      "dex": "stonkfun",
-      "pool": "8nehxkZT5s5yGSTTBPJuPVbh3pq2N4LAZwAWcQuzqkTW",
-      "born": 1796316263,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1916.8885,
-        "tx1h": 21,
-        "vol1h": 1062.4567307906
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1916.8885,
-        "vol24": 1062.4567307906
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "87bvL12KMDzCi3G8PNwJXB2oo3GVxAyJByr6bn34hqZQ": {
-      "mint": "87bvL12KMDzCi3G8PNwJXB2oo3GVxAyJByr6bn34hqZQ",
-      "sym": "LEAGUE",
-      "dex": "raydium-launchlab",
-      "pool": "2dqj8mMwvxUczb9vMnbfmAg5TNurAqzURyVe2Zz2PX7w",
-      "born": 1796315248,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1897.9798,
-        "tx1h": 14,
-        "vol1h": 707.0667104754
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1897.9798,
-        "vol24": 707.0667104754
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "8vdEbu8PyvuLEGT142EUQBMWtdFVFuZijPPd9H9ypump": {
-      "mint": "8vdEbu8PyvuLEGT142EUQBMWtdFVFuZijPPd9H9ypump",
-      "sym": "SPYLOVE",
+    "2VkwGipfPmuijpu2dYULKcGJRMLtg3JXhdSPA6sapump": {
+      "mint": "2VkwGipfPmuijpu2dYULKcGJRMLtg3JXhdSPA6sapump",
+      "sym": "INCOGNITO",
+      "img": "https://assets.geckoterminal.com/t7xfg33c86hgardr9p0xhecpn8yw",
       "dex": "pump-fun",
-      "pool": "DmTuCj9Cu296EYPbe7DCPoZQf8Xb53BooUgn9XGdPCLp",
-      "born": 1796317214,
-      "seen": 1796317239,
+      "pool": "FFF8rg6fMXqnXoRr98QfaVHmAhaH4fe6QnEB4ppAt7uA",
+      "born": 1796394170,
+      "seen": 1796394220,
       "m0": {
-        "res": null,
-        "tx1h": 5,
-        "vol1h": 10.8235997159
+        "res": 371.5807,
+        "tx1h": 28,
+        "vol1h": 176.1707687313
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": null,
-        "vol24": 10.8235997159
+        "res": 371.5807,
+        "vol24": 176.1707687313
       },
       "d": {
         "strict": {
@@ -921,716 +200,24 @@
         }
       }
     },
-    "8ynFhmoUXqMZv6gbezegmD3WmymEDEkH7Qy2ajpFKSzR": {
-      "mint": "8ynFhmoUXqMZv6gbezegmD3WmymEDEkH7Qy2ajpFKSzR",
-      "sym": "QCM",
-      "dex": "stonkfun",
-      "pool": "C9rDysDRmjsSv1wb3XQgjaXr4un1oU3yDrYKu4SiEEfR",
-      "born": 1796316269,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1975.6358,
-        "tx1h": 4,
-        "vol1h": 261.308290672
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1975.6358,
-        "vol24": 261.308290672
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "9fbC8TtFcxJAdwUqk6i9tPDceb88bmMqgiKXSkHj899": {
-      "mint": "9fbC8TtFcxJAdwUqk6i9tPDceb88bmMqgiKXSkHj899",
-      "sym": "UNCRUSTABL",
+    "2aUREsWjAq5X2meXGzCKZZW6ZraqprHqWN7jFu1sDF6n": {
+      "mint": "2aUREsWjAq5X2meXGzCKZZW6ZraqprHqWN7jFu1sDF6n",
+      "sym": "ape",
+      "img": null,
       "dex": "meteora-dbc",
-      "pool": "6nMyGB2HB4f8nUmB1QWpioPpJCpvgCoTxUDzXE37zUPi",
-      "born": 1796316755,
-      "seen": 1796317239,
+      "pool": "HfHTansh6gDCMMbF2yD3S5yYWSnJCnoYXu84JGjzLbvy",
+      "born": 1796393830,
+      "seen": 1796394220,
       "m0": {
         "res": 0,
-        "tx1h": 291,
-        "vol1h": 1546.9387796552
-      },
-      "grad": 1796316840,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 1546.9387796552
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "9iWFTmLF7SoKAZN4dP7VUxK36j1rvdGX5DVG4EcZw9uG": {
-      "mint": "9iWFTmLF7SoKAZN4dP7VUxK36j1rvdGX5DVG4EcZw9uG",
-      "sym": "zCATS",
-      "dex": "stonkfun",
-      "pool": "8AvDtWuKfznqPmV1biy4zZ1JQhAonghkxqFpj1Fgm4yc",
-      "born": 1796316811,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1946.8014,
-        "tx1h": 228,
-        "vol1h": 8685.4824700513
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1946.8014,
-        "vol24": 8685.4824700513
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "ARBGb66gLmxeP6L8zCCEzjrLbzD3fwWqtYLEv3eEATST": {
-      "mint": "ARBGb66gLmxeP6L8zCCEzjrLbzD3fwWqtYLEv3eEATST",
-      "sym": "ATST",
-      "dex": "raydium-launchlab",
-      "pool": "5SUgK6FtisQd3283VNkunWmi9LiYFFXxaP1Jds9MNQVS",
-      "born": 1796314718,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2071.9158,
-        "tx1h": 12,
-        "vol1h": 1599.877288531
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2071.9158,
-        "vol24": 1599.877288531
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "AgExs5kpBSDTeHx69JpE2E36QroTZJ2VsExrbhMFbjw": {
-      "mint": "AgExs5kpBSDTeHx69JpE2E36QroTZJ2VsExrbhMFbjw",
-      "sym": "BRINKA",
-      "dex": "raydium-launchlab",
-      "pool": "CLdwP7Ro6c5CKuhL2bi6dd4Dv7QpyUavG4htnw3zERrQ",
-      "born": 1796317020,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2002.1793,
-        "tx1h": 20,
-        "vol1h": 900.0244123549
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2002.1793,
-        "vol24": 900.0244123549
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "B7xwUVD2Xky8aVAYrwddAZ3bs2j1SH2U9M9s4mDPj62N": {
-      "mint": "B7xwUVD2Xky8aVAYrwddAZ3bs2j1SH2U9M9s4mDPj62N",
-      "sym": "DATACENTER",
-      "dex": "stonkfun",
-      "pool": "2X7xDiTnRec5GT8CbBzDP6H9b8EJfUHMM1KxZiAbDp2S",
-      "born": 1796317033,
-      "seen": 1796317239,
-      "m0": {
-        "res": 2405.7262,
-        "tx1h": 8,
-        "vol1h": 281.7477823657
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 2405.7262,
-        "vol24": 281.7477823657
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "BDRPWLfV1rgYpq7vF4NLSpWLfNv49TjkDiFhcAPqq963": {
-      "mint": "BDRPWLfV1rgYpq7vF4NLSpWLfNv49TjkDiFhcAPqq963",
-      "sym": "SQL",
-      "dex": "meteora-dbc",
-      "pool": "76qmdMRqwmNbvDxEVyQQvtNaUPe58rdtUjPfhkLBYMkZ",
-      "born": 1796316382,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 114,
-        "vol1h": 838.1191348495
-      },
-      "grad": 1796316464,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 838.1191348495
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "BfCjFMMjn9P2kMWgDMCTHkkx1UjEuV2EMUXr9bjCpump": {
-      "mint": "BfCjFMMjn9P2kMWgDMCTHkkx1UjEuV2EMUXr9bjCpump",
-      "sym": "QR",
-      "dex": "pump-fun",
-      "pool": "F6Q5pjmbMtvocFby8Eu9ZKotqhUtgNaDc4wWugPFMquQ",
-      "born": 1796317214,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 6,
-        "vol1h": 875.0556307203
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 875.0556307203
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "ByikvJkwDWJb6JL8vs6Np4VJhDYA6KpDonkzG9Z3zYr9": {
-      "mint": "ByikvJkwDWJb6JL8vs6Np4VJhDYA6KpDonkzG9Z3zYr9",
-      "sym": "QUANTLANA",
-      "dex": "stonkfun",
-      "pool": "68CmuW6AdGCivnCRWqwYY1MWoUqLPVK41CVouSq57iMC",
-      "born": 1796316256,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1999.7137,
-        "tx1h": 10,
-        "vol1h": 236.7825516391
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1999.7137,
-        "vol24": 236.7825516391
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "CFSL2yfVayqGCpv6h7Ebp6Ue8PgHxgcp5hwZrEtxpump": {
-      "mint": "CFSL2yfVayqGCpv6h7Ebp6Ue8PgHxgcp5hwZrEtxpump",
-      "sym": "QDOG",
-      "dex": "pump-fun",
-      "pool": "HNGnYW4ixJBQXi5sPL8jT6Xngt6sxyiBrBxMuYqhSYX1",
-      "born": 1796317214,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 5,
-        "vol1h": 419.1655349294
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 419.1655349294
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "CUUz2ucyDdWmC3VZf1FeFaYdwfwcZwV958RfPDKYDETy": {
-      "mint": "CUUz2ucyDdWmC3VZf1FeFaYdwfwcZwV958RfPDKYDETy",
-      "sym": "PQC",
-      "dex": "meteora-dbc",
-      "pool": "2FgpKk3XZ9ooajriHzGcuEcduiFrDRqWtDAdXmwrxtgS",
-      "born": 1796316297,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 22,
-        "vol1h": 205.2376011294
-      },
-      "grad": 1796317114,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 205.2376011294
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "CVuLGtZm78AAWyU5erRJxSkhKeGipxqfe1mLE6td5K6V": {
-      "mint": "CVuLGtZm78AAWyU5erRJxSkhKeGipxqfe1mLE6td5K6V",
-      "sym": "PQC Panic",
-      "dex": "meteora-dbc",
-      "pool": "5RPkvXEqL5fxbz3mhAVUUefVKaeVUc2vPBcyGMzi9zty",
-      "born": 1796316511,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 18,
-        "vol1h": 1029.6198971685
-      },
-      "grad": 1796317166,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 1029.6198971685
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "CoPTkp6GGqhbuVXYp9hoLu2K7aXXAqekpjB9stzdePad": {
-      "mint": "CoPTkp6GGqhbuVXYp9hoLu2K7aXXAqekpjB9stzdePad",
-      "sym": "dePad",
-      "dex": "meteora-dbc",
-      "pool": "5QhHAnYb9xHvMmKfavZiKJYT1gcyCoYTAENc3JAb7vnK",
-      "born": 1796317097,
-      "seen": 1796317239,
-      "m0": {
-        "res": 8809.38,
-        "tx1h": 15,
-        "vol1h": 1148.1452213181
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 8809.38,
-        "vol24": 1148.1452213181
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "DoGJTNABkbDrAYBm7GsetSSUAganpv74pUEW8xkLx456": {
-      "mint": "DoGJTNABkbDrAYBm7GsetSSUAganpv74pUEW8xkLx456",
-      "sym": "MIRACLE",
-      "dex": "meteora-dbc",
-      "pool": "E98q96c2HWnpZCa4jLnSD2Dfg2Whb7zMQC9HcQFD886B",
-      "born": 1796316632,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 152,
-        "vol1h": 862.7915077717
-      },
-      "grad": 1796316730,
-      "chk": 1796317239,
-      "last": {
-        "res": 0,
-        "vol24": 862.7915077717
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "EGfmJVXY7iw1QakfnYJjVao899Zd1akbbwfmdZFGLg3E": {
-      "mint": "EGfmJVXY7iw1QakfnYJjVao899Zd1akbbwfmdZFGLg3E",
-      "sym": "PQC",
-      "dex": "meteora-dbc",
-      "pool": "8HovajVTFMp9jx9rEDeSwxfeWZjFyHKSkExSHwcPgb97",
-      "born": 1796316702,
-      "seen": 1796317239,
-      "m0": {
-        "res": 27907.0339,
-        "tx1h": 65,
-        "vol1h": 1025.194350257
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 27907.0339,
-        "vol24": 1025.194350257
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "ENP77XTQHYFTaE2gepGFw4UEtRMWoVJGVeo55zkt7tMA": {
-      "mint": "ENP77XTQHYFTaE2gepGFw4UEtRMWoVJGVeo55zkt7tMA",
-      "sym": "QUANTLANA",
-      "dex": "stonkfun",
-      "pool": "CDEgqo6bZhnBwSTWvo7gaeNUSAXGCAac53AVxMN84n22",
-      "born": 1796316247,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1940.1097,
-        "tx1h": 15,
-        "vol1h": 1864.2313367202
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1940.1097,
-        "vol24": 1864.2313367202
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "EhVgx1T2mKM2pb6N2KCQyeRRZS1MhyXRtmUaFB1upump": {
-      "mint": "EhVgx1T2mKM2pb6N2KCQyeRRZS1MhyXRtmUaFB1upump",
-      "sym": "USMS",
-      "dex": "pump-fun",
-      "pool": "6Rt8coANiFyLqN9kdfbQb62rAAGqBmDzNqVCB2UzcfQE",
-      "born": 1796317205,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1599.5485765278,
-        "tx1h": 6,
-        "vol1h": 502.5366514478
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1599.5485765278,
-        "vol24": 502.5366514478
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "EzmvFuYUo2AqU3vzgakSqpCBKaVuqRGTMf5jD4ocduZr": {
-      "mint": "EzmvFuYUo2AqU3vzgakSqpCBKaVuqRGTMf5jD4ocduZr",
-      "sym": "APPLE",
-      "dex": "meteora-dbc",
-      "pool": "4GkD82gbfJq5QopMKhcZg3vfQhaj9VBjYUYRdpkuY3tc",
-      "born": 1796317176,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1616.4312,
-        "tx1h": 36,
-        "vol1h": 730.2668428772
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1616.4312,
-        "vol24": 730.2668428772
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "FGMXJtrESXuGA3K446EL36zaikAakpfyDUDG7LL3STNK": {
-      "mint": "FGMXJtrESXuGA3K446EL36zaikAakpfyDUDG7LL3STNK",
-      "sym": "SNIFFER",
-      "dex": "stonkfun",
-      "pool": "DGF66gKYetyaPkJUcUfTFKW7oUjoqeGfJZnv9B5cwFvH",
-      "born": 1796317162,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1919.01853092278,
-        "tx1h": 27,
-        "vol1h": 1703.9630664074
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1919.01853092278,
-        "vol24": 1703.9630664074
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "FYJvGKWbXv22C9q2nuiVJR1HgYr7vxqwSSbzJt2apump": {
-      "mint": "FYJvGKWbXv22C9q2nuiVJR1HgYr7vxqwSSbzJt2apump",
-      "sym": "EVIL",
-      "dex": "pump-fun",
-      "pool": "G15siKnEYL88jQ9oLkD3nSnECmNrRKAxeHs5WjB1J5jJ",
-      "born": 1796317207,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1341.74366241194,
-        "tx1h": 18,
-        "vol1h": 262.1952694768
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1341.74366241194,
-        "vol24": 262.1952694768
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "FsxMQSWrvmDmvd1zKgm2riYbm5wJEeStEe4Wbizpump": {
-      "mint": "FsxMQSWrvmDmvd1zKgm2riYbm5wJEeStEe4Wbizpump",
-      "sym": "LTC",
-      "dex": "pump-fun",
-      "pool": "4zeyVAy9ddPAUAQQmYHLVJgh56SY8FdenKe1m3bT5fgg",
-      "born": 1796317205,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1524.06444519597,
         "tx1h": 1,
-        "vol1h": 5.408216774
+        "vol1h": 0.03256023582
       },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1524.06444519597,
-        "vol24": 5.408216774
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "GdfdAbwKZjpcKAGhPzeeoPy6qhpyiX6vkh3peV3ZX3Hs": {
-      "mint": "GdfdAbwKZjpcKAGhPzeeoPy6qhpyiX6vkh3peV3ZX3Hs",
-      "sym": "SQL",
-      "dex": "meteora-dbc",
-      "pool": "3wDLzBpLoCv86xHz6H6DmqhGo7mfSTu9SKhFgVMpDZNF",
-      "born": 1796316434,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
-        "tx1h": 394,
-        "vol1h": 3299.0372388215
-      },
-      "grad": 1796317214,
-      "chk": 1796317239,
+      "grad": 1796393830,
+      "chk": 1796394220,
       "last": {
         "res": 0,
-        "vol24": 3299.0372388215
+        "vol24": 0.03256023582
       },
       "d": {
         "strict": {
@@ -1647,89 +234,92 @@
         }
       }
     },
-    "GkGphUydrRPyxYzvrWSJTestWE1xYuXSj3snjPepv6Hd": {
-      "mint": "GkGphUydrRPyxYzvrWSJTestWE1xYuXSj3snjPepv6Hd",
-      "sym": "Singularit",
-      "dex": "raydium-launchlab",
-      "pool": "ETkzuNShuX9ArE1s4TJJ3FkSGptcArCfnmtv3BeorgNF",
-      "born": 1796315266,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1822.8863,
-        "tx1h": 240,
-        "vol1h": 838.1953863458
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1822.8863,
-        "vol24": 838.1953863458
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "GtW4oKjDKqhs3zjyjt7Ki8CSrKojg7nLSDNVPifbavnD": {
-      "mint": "GtW4oKjDKqhs3zjyjt7Ki8CSrKojg7nLSDNVPifbavnD",
-      "sym": "jobcat",
-      "dex": "meteora-dbc",
-      "pool": "8zXnMrLcH6PQrfHWHBkrWQ8W3auEB5R3kJczNQemoHVZ",
-      "born": 1796316884,
-      "seen": 1796317239,
-      "m0": {
-        "res": 46763.2275,
-        "tx1h": 211,
-        "vol1h": 2397.0879779121
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 46763.2275,
-        "vol24": 2397.0879779121
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "H6KUYxoVRxWcJFFEV7JAcBmpWTavupWwaWSwyRvrpump": {
-      "mint": "H6KUYxoVRxWcJFFEV7JAcBmpWTavupWwaWSwyRvrpump",
-      "sym": "XMASBULL",
+    "2adANYKwB62tKrLiuFZckS5Pi3ySfjHzanyj8Ghapump": {
+      "mint": "2adANYKwB62tKrLiuFZckS5Pi3ySfjHzanyj8Ghapump",
+      "sym": "JAKEY",
       "dex": "pump-fun",
-      "pool": "GHozQjGnFk5n87ipXuWmJYUjTmv6mPfKsLg6aJoLfBMj",
-      "born": 1796317205,
-      "seen": 1796317239,
+      "pool": "9MmUDuckX89PpXkN55qFHdKcGdVPmAULcFi2qJidbwc4",
+      "born": 1796349479,
+      "seen": 1796349570,
       "m0": {
-        "res": 6834.13491162854,
-        "tx1h": 31,
-        "vol1h": 222.9261279552
+        "res": 1786.853,
+        "tx1h": 25,
+        "vol1h": 795.5916155185
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": 6834.13491162854,
-        "vol24": 222.9261279552
+        "res": 1544.228913948612,
+        "vol24": 3527.3390567966
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/kyabsz9is3inbgwrz1q05ck1t816"
+    },
+    "2ekmqUW6yiU3KdEw74RvShnfRpAcXzKiCHZvxM9BSQyA": {
+      "mint": "2ekmqUW6yiU3KdEw74RvShnfRpAcXzKiCHZvxM9BSQyA",
+      "sym": "L&amp;C",
+      "dex": "raydium-launchlab",
+      "pool": "AJQiuBqbrhw1kwVL3GNyGZ5vyF7hM1BmTCU4iSYr5HpQ",
+      "born": 1796347794,
+      "seen": 1796349570,
+      "m0": {
+        "res": 10368.4628,
+        "tx1h": 1,
+        "vol1h": 0.006910348377
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 10024.6522,
+        "vol24": 0.006910348377
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/lxkwdvajkwigznuv76e2cz79dq83"
+    },
+    "2ftaa47sBfyQTDqeg6Uq6nG1rLvYTKAL5nJqXqBLStit": {
+      "mint": "2ftaa47sBfyQTDqeg6Uq6nG1rLvYTKAL5nJqXqBLStit",
+      "sym": "QPUTE",
+      "img": "https://assets.geckoterminal.com/n1o08ualusclemts2mkos6xutw1d",
+      "dex": "raydium-launchlab",
+      "pool": "HJBymy7AQdJ5Lp6dteqovxeHBQhuTNMWZCruNGG8sNbw",
+      "born": 1796393893,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1783.0555,
+        "tx1h": 15,
+        "vol1h": 535.2340098324
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1783.0555,
+        "vol24": 535.2340098324
       },
       "d": {
         "strict": {
@@ -1746,155 +336,296 @@
         }
       }
     },
-    "HTFDwSeB4eJo8LXvDTtqj22bb9TSqivKwdKraedHbnbX": {
-      "mint": "HTFDwSeB4eJo8LXvDTtqj22bb9TSqivKwdKraedHbnbX",
+    "2ghwnGnHDM7E6RkxLNPznY5ZCyMeKSipewkMAD4dpump": {
+      "mint": "2ghwnGnHDM7E6RkxLNPznY5ZCyMeKSipewkMAD4dpump",
+      "sym": "MGOAT",
+      "dex": "pump-fun",
+      "pool": "EJ6RFjeUMtCaCv4MDzQAPyTdDmkD7BkTWFr2XW9XLg52",
+      "born": 1796377036,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1292.0584,
+        "tx1h": 33,
+        "vol1h": 102.1679229546
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2447.881610702114,
+        "vol24": 102.1679229546
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/3831jsl800v1dq3e4sbjxwd5te14"
+    },
+    "2krbRmKuvh8pNySRodZc91mthLvizaAasDu5Mg7Xpump": {
+      "mint": "2krbRmKuvh8pNySRodZc91mthLvizaAasDu5Mg7Xpump",
+      "sym": "$RECESSION",
+      "dex": "pump-fun",
+      "pool": "9Eh59uuqveNL2T94UZ5K8szWHGaGP4ciBJZdcvQYwprx",
+      "born": 1796377025,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1428.6344,
+        "tx1h": 6,
+        "vol1h": 7.5218419902
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1008.8494934325657,
+        "vol24": 10.7625999755
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/30i4mmujxplzvc2cvr1ncbpxvlpa"
+    },
+    "2pBa4nyWUxk1FxhJ1xxMv4hhmv6euyEPY3PEVfLipump": {
+      "mint": "2pBa4nyWUxk1FxhJ1xxMv4hhmv6euyEPY3PEVfLipump",
+      "sym": "Casa",
+      "img": "https://assets.geckoterminal.com/y34shv6r4yo462ilnivi3hy7fef6",
+      "dex": "pump-fun",
+      "pool": "E1bQ1ANrgqndW488PSMEfAkqV91p9guoHdUgaoGhmtps",
+      "born": 1796394147,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2702.458,
+        "tx1h": 49,
+        "vol1h": 154.1168306143
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2702.458,
+        "vol24": 154.1168306143
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "2pTV88ZUekCT9FviLobLzsTYMkdscGKHWNj9RR4v2Jap": {
+      "mint": "2pTV88ZUekCT9FviLobLzsTYMkdscGKHWNj9RR4v2Jap",
+      "sym": "ZOLANA",
+      "dex": "raydium-launchlab",
+      "pool": "3CwH6j4cAT2uTSWGcU12YzoCsW19vDSj6ChoUtfPgMjW",
+      "born": 1796348598,
+      "seen": 1796349570,
+      "m0": {
+        "res": 615.2464,
+        "tx1h": 244,
+        "vol1h": 730.2532498178
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 613.699157569464,
+        "vol24": 730.2532498178
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "2vu2CUSN9SRVeVb6eZXdbqEiGM3C67NYWYxapzDKTUCf": {
+      "mint": "2vu2CUSN9SRVeVb6eZXdbqEiGM3C67NYWYxapzDKTUCf",
       "sym": "MARS",
       "dex": "meteora-dbc",
-      "pool": "3MHiY6XGKzL8vrh7jWogf9FFU2iNm7etVMy9L2e3DCkH",
-      "born": 1796316869,
-      "seen": 1796317239,
+      "pool": "C6GLQ9y34XK4VvTnYyT9bE9rLc1KpfTw7nf4JSFbzcLo",
+      "born": 1796349448,
+      "seen": 1796349570,
       "m0": {
-        "res": 27315.7357,
-        "tx1h": 46,
-        "vol1h": 697.1188582703
+        "res": 27738.3347,
+        "tx1h": 15,
+        "vol1h": 1167.291367026
       },
-      "grad": null,
-      "chk": 1796317239,
+      "grad": 1796350119,
+      "chk": 1796387578,
       "last": {
-        "res": 27315.7357,
-        "vol24": 697.1188582703
+        "res": 1.775959069190742,
+        "vol24": 2949.7205870729
       },
       "d": {
         "strict": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "default": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         },
         "loose": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796377082
         }
-      }
+      },
+      "img": "https://assets.geckoterminal.com/22nq9vn5nr6z418t8r9rhe66s51x"
     },
-    "HZ8DPeYaVGsgaMCuv6pxRiqNusYWr6hqtWDWZTwipump": {
-      "mint": "HZ8DPeYaVGsgaMCuv6pxRiqNusYWr6hqtWDWZTwipump",
-      "sym": "FAHHH",
+    "39neMDQQuS72n83Qbp8FRuRRPiwrs15s6x6JPRvepump": {
+      "mint": "39neMDQQuS72n83Qbp8FRuRRPiwrs15s6x6JPRvepump",
+      "sym": "trench",
+      "img": "https://assets.geckoterminal.com/gtycjubo9gpmnjocn2dv74yiyv01",
       "dex": "pump-fun",
-      "pool": "CnTQrGHty7qnNC5motFQeM5zttRNimH1CiqdrrA1BxSY",
-      "born": 1796317213,
-      "seen": 1796317239,
+      "pool": "2DmdqbJDdTeDKNY4t7PmwmgWiasq7xAzw88sah2bQ11B",
+      "born": 1796387459,
+      "seen": 1796387578,
       "m0": {
-        "res": null,
-        "tx1h": 19,
-        "vol1h": 1824.8683950449
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 1824.8683950449
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "J7ydcUeypwgfcVGTCef91WnFuSLhRykK4q8uFt6LK8zc": {
-      "mint": "J7ydcUeypwgfcVGTCef91WnFuSLhRykK4q8uFt6LK8zc",
-      "sym": "FAHHH",
-      "dex": "pump-fun",
-      "pool": "GrM2APZXWwEGJQA1zjL9hvjefk7vr38M7Wn7oEiiyKZR",
-      "born": 1796317214,
-      "seen": 1796317239,
-      "m0": {
-        "res": null,
-        "tx1h": 6,
-        "vol1h": 2093.2857602486
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": null,
-        "vol24": 2093.2857602486
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "LjD2eN3TgzPZ7qEzi3QVcULvELmj8yQe8ezZGJNSTNK": {
-      "mint": "LjD2eN3TgzPZ7qEzi3QVcULvELmj8yQe8ezZGJNSTNK",
-      "sym": "UI",
-      "dex": "stonkfun",
-      "pool": "HWCiFNeQHUQEdoJ8SyRuAnwdFjuA89MNUSDuftxEwwxF",
-      "born": 1796316918,
-      "seen": 1796317239,
-      "m0": {
-        "res": 1904.5604,
-        "tx1h": 33,
-        "vol1h": 2069.9985855478
-      },
-      "grad": null,
-      "chk": 1796317239,
-      "last": {
-        "res": 1904.5604,
-        "vol24": 2069.9985855478
-      },
-      "d": {
-        "strict": {
-          "k": 0,
-          "dead": null
-        },
-        "default": {
-          "k": 0,
-          "dead": null
-        },
-        "loose": {
-          "k": 0,
-          "dead": null
-        }
-      }
-    },
-    "NSsTdi75Xso1diuPKy2qaBRbAMyCPbWPwr7j3UiPA1e": {
-      "mint": "NSsTdi75Xso1diuPKy2qaBRbAMyCPbWPwr7j3UiPA1e",
-      "sym": "QCOIN",
-      "dex": "meteora-dbc",
-      "pool": "7wD8PeWQuY9ZmEQkUcFM2zVHkUdBgf4dunQLpHkDpyNJ",
-      "born": 1796316266,
-      "seen": 1796317239,
-      "m0": {
-        "res": 0,
+        "res": 312.323,
         "tx1h": 323,
-        "vol1h": 3064.3021978995
+        "vol1h": 3456.1410158805
       },
-      "grad": 1796316807,
-      "chk": 1796317239,
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 30.153636442939746,
+        "vol24": 3824.9813522195
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "3BbwPi8ufTN5rPNGukB3RBYXY82Yvm6N3c4qNHoXreWN": {
+      "mint": "3BbwPi8ufTN5rPNGukB3RBYXY82Yvm6N3c4qNHoXreWN",
+      "sym": "Jordglob",
+      "dex": "meteora-dbc",
+      "pool": "C7psJKeWH35ZyYZVMfWaqy33cFEV71xxVJpx5aHzoC8t",
+      "born": 1796376598,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 9,
+        "vol1h": 140.9856144686
+      },
+      "grad": 1796376678,
+      "chk": 1796394220,
+      "last": {
+        "res": 1.4058574160190531,
+        "vol24": 9404.8206428268
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "3F9zjeFmw17WWnbLwNxVix647TrxKCqMtxiHxbgamNAZ": {
+      "mint": "3F9zjeFmw17WWnbLwNxVix647TrxKCqMtxiHxbgamNAZ",
+      "sym": "ASSCOIN",
+      "dex": "meteora-dbc",
+      "pool": "2rHQWq3vao79knnWibRJmFiphwZsa8jNFTE6omXLjANm",
+      "born": 1796376905,
+      "seen": 1796377082,
+      "m0": {
+        "res": 25028.9311,
+        "tx1h": 19,
+        "vol1h": 746.1545874833
+      },
+      "grad": 1796377547,
+      "chk": 1796394220,
+      "last": {
+        "res": 1.2256664877346977,
+        "vol24": 23989.0696843665
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "3JDUkP8zdccKrXYYCRKR74ZVgKJme7CX2rHeG3dex4XV": {
+      "mint": "3JDUkP8zdccKrXYYCRKR74ZVgKJme7CX2rHeG3dex4XV",
+      "sym": "JESUS",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "7zVeBYzCwXQom7GNYmgg5HBAdvnyRNZsW6dXezMp7LAq",
+      "born": 1796394097,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005903641525
+      },
+      "grad": 1796394097,
+      "chk": 1796394220,
       "last": {
         "res": 0,
-        "vol24": 3064.3021978995
+        "vol24": 0.005903641525
       },
       "d": {
         "strict": {
@@ -1911,28 +642,439 @@
         }
       }
     },
-    "T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt": {
-      "mint": "T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt",
-      "sym": "FLIN",
-      "dex": "raydium-launchlab",
-      "pool": "GU5Mo4ordgjWCp4S3CWerKgST4e36h6CPGr5bjicXmw3",
-      "born": 1796315650,
-      "seen": 1796317239,
+    "3Q6U84WB44pDXYU3ry55aE4mBZuS5X67zwD1rqaxpump": {
+      "mint": "3Q6U84WB44pDXYU3ry55aE4mBZuS5X67zwD1rqaxpump",
+      "sym": "Tinfoil",
+      "dex": "pump-fun",
+      "pool": "4XQMPMfK5TuLgiYHsASDXQJWzYV6rHwGp1EaonFAGjjf",
+      "born": 1796349495,
+      "seen": 1796349570,
       "m0": {
-        "res": 1923.8611,
+        "res": 3299.4826,
+        "tx1h": 115,
+        "vol1h": 6762.1540841727
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1525.9764573236241,
+        "vol24": 9120.4023954057
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/oa7krt3ddc39evb9jlj2kwnvt3dc"
+    },
+    "3RccoWf6ehd2RGcaGBQNV8AYiSdf3hVRPVCPhnJmpump": {
+      "mint": "3RccoWf6ehd2RGcaGBQNV8AYiSdf3hVRPVCPhnJmpump",
+      "sym": "SOUTH",
+      "dex": "pump-fun",
+      "pool": "6a66z43U7RAQLKPiwuBR66yKQFcqMSC9rc8vBp4QbhvX",
+      "born": 1796377020,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1521.5934,
+        "tx1h": 3,
+        "vol1h": 56.2368431713
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1512.5173869341777,
+        "vol24": 105.5789810006
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/zcncbghqac3l1hzap4rv6pg22oy5"
+    },
+    "3SugKNsTPvCaac5FBWUEQzrQ1MhdSjBEKPDec6HXD8cK": {
+      "mint": "3SugKNsTPvCaac5FBWUEQzrQ1MhdSjBEKPDec6HXD8cK",
+      "sym": "HAVEN",
+      "img": "https://assets.geckoterminal.com/puxzaxer458avmvfubzjlwmwddzz",
+      "dex": "raydium-launchlab",
+      "pool": "BW5rd52j5aqMdsYos5wVsmNsa5MjQPk3tm5y25f955Q2",
+      "born": 1796393535,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1811.4969,
+        "tx1h": 74,
+        "vol1h": 2273.5438629606
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1811.4969,
+        "vol24": 2273.5438629606
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "3kRwxFYPsKhJRJWstP2i6fXe5KxhUdbAmxNpAZqDUPQP": {
+      "mint": "3kRwxFYPsKhJRJWstP2i6fXe5KxhUdbAmxNpAZqDUPQP",
+      "sym": "ELON",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "E61GyZP6xHqiuekobQ1Q76uHsRphj1MYvxWAQnfLqHPT",
+      "born": 1796394007,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 33,
+        "vol1h": 869.4298126193
+      },
+      "grad": 1796394056,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 869.4298126193
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "3mwm4j46hgs14qwJYmkd8AhRkdfLF164xcEdHUQ6u6G7": {
+      "mint": "3mwm4j46hgs14qwJYmkd8AhRkdfLF164xcEdHUQ6u6G7",
+      "sym": "BITSHIFT",
+      "dex": "raydium-launchlab",
+      "pool": "DPGhagr4sw7dj9xeg1QDUdhDvgBXQzUWeFRtKM1Z8fp3",
+      "born": 1796348416,
+      "seen": 1796349570,
+      "m0": {
+        "res": 615.4446,
+        "tx1h": 89,
+        "vol1h": 943.5382618989
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 614.91522818788,
+        "vol24": 943.5382618989
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/8arla4ei9qwdn9ckbg25d9fp01s1"
+    },
+    "3r14fmYPCjxVMLEvT9ZYHcf5WetAHeqrTyvwJ4M5CxWv": {
+      "mint": "3r14fmYPCjxVMLEvT9ZYHcf5WetAHeqrTyvwJ4M5CxWv",
+      "sym": "OPCAT",
+      "dex": "raydium-launchlab",
+      "pool": "5FbYDzTRtPrLruPPy7NRk6v4ywoKMFLY35KxEHcxRYjN",
+      "born": 1796349456,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2907.2327,
+        "tx1h": 11,
+        "vol1h": 848.9545484261
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2247.727879653403,
+        "vol24": 1869.3518794867
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/k192u7y53cr8sim846qj3dno0mcz"
+    },
+    "3vdChJfzygcgFJtEwfydXK992xZWSgBLcFYzzJybpump": {
+      "mint": "3vdChJfzygcgFJtEwfydXK992xZWSgBLcFYzzJybpump",
+      "sym": "LARPOOR",
+      "img": "https://assets.geckoterminal.com/60pbyg8egjijcm6vwftchasifqm2",
+      "dex": "pump-fun",
+      "pool": "9kBAEMZE95AUKRRQbdynHGzHqNKSL7oiDtkSS9gLssMq",
+      "born": 1796394139,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2530.3889,
+        "tx1h": 25,
+        "vol1h": 2285.4139022391
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2530.3889,
+        "vol24": 2285.4139022391
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "41ijGBx5pHLxVcZKfc7AT19cSia12npT3L6Nqx35bnkr": {
+      "mint": "41ijGBx5pHLxVcZKfc7AT19cSia12npT3L6Nqx35bnkr",
+      "sym": "TENDIES",
+      "img": "https://assets.geckoterminal.com/dzdak3hanq9o2els6ocp9iiz6r13",
+      "dex": "raydium-launchlab",
+      "pool": "EVN7hfn4YKjEToFgMyxsm6eDTx4CQocCd7TMXWmurDHq",
+      "born": 1796393410,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1725.3302,
+        "tx1h": 25,
+        "vol1h": 2857.0488529491
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1725.3302,
+        "vol24": 2857.0488529491
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "4EEgizbWxE3gFMVk2vWT3fncUDUsPdQrgfYbD9VpZvo1": {
+      "mint": "4EEgizbWxE3gFMVk2vWT3fncUDUsPdQrgfYbD9VpZvo1",
+      "sym": "DARKSHIBA",
+      "dex": "meteora-dbc",
+      "pool": "21P2AaPpCjk9hPxAjYNUC1Bv1cwBrxbDxTsa2xiMEgHp",
+      "born": 1796376800,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.006010892869
+      },
+      "grad": 1796376800,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.013446321261917697,
+        "vol24": 555.817796258869
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/qt34qe3c9gceywiysi6p15zbzrj7"
+    },
+    "4FH4P1AhvLNCwNBf95chzXUKAcsEJFf1tpypfbn5pSQm": {
+      "mint": "4FH4P1AhvLNCwNBf95chzXUKAcsEJFf1tpypfbn5pSQm",
+      "sym": "NORESTOCK",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "J3dvga8WtmcpLrtVaUBPZvCx1Q4JMk3gaHCGfPVzjoa5",
+      "born": 1796393659,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 18,
+        "vol1h": 776.7163885763
+      },
+      "grad": 1796393677,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 776.7163885763
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "4S3c2ibfaqpc4riUVeC9iYDdEJnQpARHoicgYF6wqp1w": {
+      "mint": "4S3c2ibfaqpc4riUVeC9iYDdEJnQpARHoicgYF6wqp1w",
+      "sym": "PQC",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "AiGtD1cqPSd51M7CqZhyKtpjLFGmnEXT7Gnef195kyGe",
+      "born": 1796386779,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005990566212
+      },
+      "grad": 1796386779,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.0018948537010188146,
+        "vol24": 9466.00163853381
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "4YjGpzhLbRgQVCX3oeGH59KTjLwXGGV9AsritYzhpump": {
+      "mint": "4YjGpzhLbRgQVCX3oeGH59KTjLwXGGV9AsritYzhpump",
+      "sym": "TRUMP",
+      "img": "https://assets.geckoterminal.com/9lr0maa16ej5r905033whg5z29hb",
+      "dex": "pump-fun",
+      "pool": "FKdnVbfm3cqsakTZ2oecCEbXn5ti3iFrgNgvnXAyL8SM",
+      "born": 1796394141,
+      "seen": 1796394220,
+      "m0": {
+        "res": 6037.6432,
+        "tx1h": 77,
+        "vol1h": 610.6425226153
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 6037.6432,
+        "vol24": 610.6425226153
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "4gtMBR538Jgz9rvAUnaftCFCR7bnMmK3zManSwpEZkyU": {
+      "mint": "4gtMBR538Jgz9rvAUnaftCFCR7bnMmK3zManSwpEZkyU",
+      "sym": "ASSCOIN",
+      "dex": "pump-fun",
+      "pool": "D53rekPBh6qfxVqBJ1EuTweuUKjmgf3Px7Un2eb5xecZ",
+      "born": 1796377054,
+      "seen": 1796377082,
+      "m0": {
+        "res": 2886.1645,
         "tx1h": 6,
-        "vol1h": 342.4348708717
+        "vol1h": 459.4520374414
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": 1923.8611,
-        "vol24": 342.4348708717
+        "res": 2306.0506583813976,
+        "vol24": 11571.919796128
       },
       "d": {
         "strict": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796387578
         },
         "default": {
           "k": 0,
@@ -1942,58 +1084,230 @@
           "k": 0,
           "dead": null
         }
-      }
+      },
+      "img": "https://assets.geckoterminal.com/q8nh4xn0s3f5y11uw5366ev069pz"
     },
-    "Vnxvt2Bx2YxUJyaAk2sVKSvD69rxtXospRnmhcbtwpW": {
-      "mint": "Vnxvt2Bx2YxUJyaAk2sVKSvD69rxtXospRnmhcbtwpW",
-      "sym": "QTC",
-      "dex": "stonkfun",
-      "pool": "7SWXXKXpDmSYtK3S1JM7XXGYtuFKVNKzMDfY4pRZbucU",
-      "born": 1796316249,
-      "seen": 1796317239,
+    "4pbVpCkpFh19tGcDW97ph8koQvRTsyKEPNnaNoGrfhDR": {
+      "mint": "4pbVpCkpFh19tGcDW97ph8koQvRTsyKEPNnaNoGrfhDR",
+      "sym": "MCBTE",
+      "dex": "meteora-dbc",
+      "pool": "6DZ3niipyDGYzy6FFYDQmw2jaeGfgcJdLn93ZGiQQnjZ",
+      "born": 1796376994,
+      "seen": 1796377082,
       "m0": {
-        "res": 2037.127,
-        "tx1h": 2,
-        "vol1h": 264.8079937588
+        "res": 0,
+        "tx1h": 11,
+        "vol1h": 1002.5985950712
       },
-      "grad": null,
-      "chk": 1796317239,
+      "grad": 1796377032,
+      "chk": 1796394220,
       "last": {
-        "res": 2037.127,
-        "vol24": 264.8079937588
+        "res": 0.9243789948367499,
+        "vol24": 26331.1711132595
       },
       "d": {
         "strict": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796387578
         },
         "default": {
-          "k": 0,
-          "dead": null
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "4sBtCRu8wYJV6sU5HjD5U5vmyMRBmXVRBQQFWHJmPyxV": {
+      "mint": "4sBtCRu8wYJV6sU5HjD5U5vmyMRBmXVRBQQFWHJmPyxV",
+      "sym": "Symbol",
+      "dex": "pump-fun",
+      "pool": "2HrqNbx3poYYUgQASRhWL5Xu8qTVhBG8YbePKwY4wMJd",
+      "born": 1796349499,
+      "seen": 1796349570,
+      "m0": {
+        "res": 4336.9951,
+        "tx1h": 23,
+        "vol1h": 140.8388919877
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 188.98771789835948,
+        "vol24": 859.1118532943
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
         },
         "loose": {
           "k": 0,
           "dead": null
         }
-      }
+      },
+      "img": "https://assets.geckoterminal.com/neau1skgxl49a6a48kigjlhd2a0w"
     },
-    "sw9j54VwTEpXjc24gdsxSQWCUQ2Uu3nFapRcmYyAHHc": {
-      "mint": "sw9j54VwTEpXjc24gdsxSQWCUQ2Uu3nFapRcmYyAHHc",
-      "sym": "QCAT",
+    "4sDSTdmm7rtfALUXK4hTq8T32hfnsrzaKZWHqcV2j3tE": {
+      "mint": "4sDSTdmm7rtfALUXK4hTq8T32hfnsrzaKZWHqcV2j3tE",
+      "sym": "ZOLANA",
       "dex": "raydium-launchlab",
-      "pool": "8k2gpq3ysezhrgRSuwDZs9Uzhy6XyMzw19zhM6WAuiY1",
-      "born": 1796314856,
-      "seen": 1796317239,
+      "pool": "DMMxaires9BzK8DyACosodUDUbPvaTVRjXwyYGzdXAjS",
+      "born": 1796348406,
+      "seen": 1796349570,
       "m0": {
-        "res": 1930.389,
-        "tx1h": 142,
-        "vol1h": 3560.980154084
+        "res": 618.0487,
+        "tx1h": 242,
+        "vol1h": 827.5330327218
       },
       "grad": null,
-      "chk": 1796317239,
+      "chk": 1796394220,
       "last": {
-        "res": 1930.389,
-        "vol24": 3560.980154084
+        "res": 615.573506685492,
+        "vol24": 827.5330327218
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/chsn489goktm6bb508ajtuj1njcp"
+    },
+    "55ME6D4VsJzjYLTzrasXVUe3Vim6GHdErK4st9iU6LLL": {
+      "mint": "55ME6D4VsJzjYLTzrasXVUe3Vim6GHdErK4st9iU6LLL",
+      "sym": "SI",
+      "dex": "meteora-dbc",
+      "pool": "CcN6axpmgcRYie6iUCBw5iarcdRvaY6UuanbPRsbRitg",
+      "born": 1796376694,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 190,
+        "vol1h": 912.0078992567
+      },
+      "grad": 1796376830,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.8949753607157632,
+        "vol24": 3073.403770479
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/yo9ucud0grgrdklnbnqky3y344aw"
+    },
+    "5Ak8fBxuHKard1CU2VHiSjSvJR1BRdpxjTo4Fbd4bknY": {
+      "mint": "5Ak8fBxuHKard1CU2VHiSjSvJR1BRdpxjTo4Fbd4bknY",
+      "sym": "QBIT",
+      "dex": "meteora-dbc",
+      "pool": "FAPQT24hbrCSg2q5jiSWfDdjcXoQtMuy1Q3b5SvcoNC2",
+      "born": 1796348970,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1702,
+        "vol1h": 7887.5830095654
+      },
+      "grad": 1796349324,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.995418424209738,
+        "vol24": 21017.9457851107
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "5GrNR5NQJUCMEfWNj5ytev9s3QBmM3dQaFa5UFGkf5Zd": {
+      "mint": "5GrNR5NQJUCMEfWNj5ytev9s3QBmM3dQaFa5UFGkf5Zd",
+      "sym": "QUANTUM",
+      "img": "https://assets.geckoterminal.com/lx8uneea3raz4bbw1lnzwi3y2qiy",
+      "dex": "stonkfun",
+      "pool": "39FhyzDetCaf8w3Eu3EGZ4DMVVDAbP1E7dFxvyrwM5Pi",
+      "born": 1796387317,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1933.2276,
+        "tx1h": 48,
+        "vol1h": 2737.2113842106
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1925.1525211845462,
+        "vol24": 2737.2113842106
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "5PhqgUAoq8r3aAosxDxrtM4U6imiAW6p5pz3LEKwcbWz": {
+      "mint": "5PhqgUAoq8r3aAosxDxrtM4U6imiAW6p5pz3LEKwcbWz",
+      "sym": "Suzy",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "G34va9DREVYKzeFdsK54XWhznXsuwWFmLTZfsiSQmKA2",
+      "born": 1796393859,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 15,
+        "vol1h": 750.3418627768
+      },
+      "grad": 1796393880,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 750.3418627768
       },
       "d": {
         "strict": {
@@ -2009,6 +1323,4894 @@
           "dead": null
         }
       }
+    },
+    "5XrjyGQswTaNGodBN1g72Dfr1YawF63ovAeWJvbpump": {
+      "mint": "5XrjyGQswTaNGodBN1g72Dfr1YawF63ovAeWJvbpump",
+      "sym": "MGOAT",
+      "img": "https://assets.geckoterminal.com/trawxsosfj5oq5fw9xq9xlq0mll2",
+      "dex": "pump-fun",
+      "pool": "G5mp6QV5zsyfv5hrAdvQ2CrepP7sdF3MXGA6rUy4K8g1",
+      "born": 1796394170,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1134.0183,
+        "tx1h": 5,
+        "vol1h": 6.1007005947
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1134.0183,
+        "vol24": 6.1007005947
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "5bnFHbvaWJwJDrD4CkNp1R7q9wbffenXz3JZZaYRpV9j": {
+      "mint": "5bnFHbvaWJwJDrD4CkNp1R7q9wbffenXz3JZZaYRpV9j",
+      "sym": "Jesus",
+      "dex": "meteora-dbc",
+      "pool": "8jGw5kAAgqJFXY6q38zw2DMxyNkSyvUKQ7g9Wnt4YTzr",
+      "born": 1796377012,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 10,
+        "vol1h": 4063.9796839878
+      },
+      "grad": 1796377025,
+      "chk": 1796394220,
+      "last": {
+        "res": 2.3978540475347745,
+        "vol24": 4510.3807308632
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "5f7q8PAEBWoSDAQLztNwnojQmtgeK6ZnD1MqJCT8KgAm": {
+      "mint": "5f7q8PAEBWoSDAQLztNwnojQmtgeK6ZnD1MqJCT8KgAm",
+      "sym": "OPCAT",
+      "dex": "meteora-dbc",
+      "pool": "zHyGVDpn46qWy6gprjoLmTkSBHmDKeZ5Mzz74HKq6Lg",
+      "born": 1796375985,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 343,
+        "vol1h": 3315.6890446463
+      },
+      "grad": 1796376073,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.8444033303550532,
+        "vol24": 3316.6136478187
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "5rdgWbsnqRxgBUyuLZ45WsBgR4DJTWxGzqFvU7xjpump": {
+      "mint": "5rdgWbsnqRxgBUyuLZ45WsBgR4DJTWxGzqFvU7xjpump",
+      "sym": "BBNC",
+      "dex": "pump-fun",
+      "pool": "ENE1oZ972wFAFJxXj8uf87ddzFiKUUEmtedxpY5vBFRR",
+      "born": 1796377033,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1870.0528,
+        "tx1h": 26,
+        "vol1h": 202.8728525266
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1631.5372028017202,
+        "vol24": 203.5785267764
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/2ycrg24hk1hxuvlrbe6aikjxi9hb"
+    },
+    "6114DDExTskx3yZ2ZX3DABbqFRJq8wEsrEhuziKCpump": {
+      "mint": "6114DDExTskx3yZ2ZX3DABbqFRJq8wEsrEhuziKCpump",
+      "sym": "$unfazed",
+      "dex": "pump-fun",
+      "pool": "CE2K8Y82Qb4bogBAA5sDKoyqej6qPJCeiUpyTDnAzYVE",
+      "born": 1796349483,
+      "seen": 1796349570,
+      "m0": {
+        "res": 8983.1898,
+        "tx1h": 72,
+        "vol1h": 849.5318548291
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2774.796949264499,
+        "vol24": 1079.3458600514
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/fml1ukc96f2p2mttk9o5nhg009mi"
+    },
+    "62LtXbbBQHRGQmnK1nYVBd6gSnc6Taw8x7TtFa4NRKFq": {
+      "mint": "62LtXbbBQHRGQmnK1nYVBd6gSnc6Taw8x7TtFa4NRKFq",
+      "sym": "NOMOJI",
+      "dex": "meteora-dbc",
+      "pool": "FxaTWNpkN87B7LsCs7FiEutJdvAdAaaeaAVVLXuEt2Z2",
+      "born": 1796348878,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.006189486324
+      },
+      "grad": 1796348878,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.024187294077403058,
+        "vol24": 62885.7428628689
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "647iVFymubT8rKpUKGJnxBUtrBujvr9YKX82PmSNpump": {
+      "mint": "647iVFymubT8rKpUKGJnxBUtrBujvr9YKX82PmSNpump",
+      "sym": "INUX",
+      "img": "https://assets.geckoterminal.com/3r2501if3lutivjwp8gidt2k1lti",
+      "dex": "pump-fun",
+      "pool": "Ggay9FQYzpSrLZAPccqsKKxv5svm6Weym26HsxaLKZ8f",
+      "born": 1796387486,
+      "seen": 1796387578,
+      "m0": {
+        "res": 45.0804,
+        "tx1h": 79,
+        "vol1h": 398.6526861454
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 12.40727313845376,
+        "vol24": 408.4781481719
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "6AyM8uYwo5EyUr6iGRxpCSTXHRLv9trxpGPxVhti1rJG": {
+      "mint": "6AyM8uYwo5EyUr6iGRxpCSTXHRLv9trxpGPxVhti1rJG",
+      "sym": "KNATS",
+      "dex": "stonkfun",
+      "pool": "9kRXqQBrTd6wbM2njZucbWxrhDptgJa6VBac5EsAzvz7",
+      "born": 1796349111,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2164.7618,
+        "tx1h": 7,
+        "vol1h": 299.4080770173
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1954.5857132025405,
+        "vol24": 419.612093554
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/1nhwb386e7vbngyib8ql76myog6n"
+    },
+    "6D6tGenShPrwDgm9sYZUhP5xa8HbZqRKxEeMh1wUmX4a": {
+      "mint": "6D6tGenShPrwDgm9sYZUhP5xa8HbZqRKxEeMh1wUmX4a",
+      "sym": "JJS",
+      "img": "https://assets.geckoterminal.com/5rfsezgn628hax05j4aaqoifzrde",
+      "dex": "raydium-launchlab",
+      "pool": "6bzuoiMZFBtVzFcvt2817N19NZq4MN5waCTyKgD7v8WH",
+      "born": 1796393432,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1831.0696,
+        "tx1h": 8,
+        "vol1h": 142.2805512837
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1831.0696,
+        "vol24": 142.2805512837
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "6bhWsXW5K1abHqoTLt7kvHrBKfPe8Y6jLjhRNeyiNJYT": {
+      "mint": "6bhWsXW5K1abHqoTLt7kvHrBKfPe8Y6jLjhRNeyiNJYT",
+      "sym": "BUST",
+      "dex": "raydium-launchlab",
+      "pool": "7MK9tJiWFMgkjx5fpKMwP1NSyWcG59Cu7asPzuYfAveZ",
+      "born": 1796348010,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2067.5449,
+        "tx1h": 3,
+        "vol1h": 409.1768618645
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1837.44165590407,
+        "vol24": 414.4697126101
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "6c7BoWehh1FthdspmphwcPHB8zWcV9PzFrLtmo57Dqbo": {
+      "mint": "6c7BoWehh1FthdspmphwcPHB8zWcV9PzFrLtmo57Dqbo",
+      "sym": "PANDA",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "DonRV4ru1zc4Gb8ecsRvcLspniYaF4oQ6YHHbAtXzh2Y",
+      "born": 1796387457,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03321012136
+      },
+      "grad": 1796387457,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.11438641560746492,
+        "vol24": 404483.36333082
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "6rUw92vdZMz18yhMVmYdKJY57SrU33Ww9Rht9UB3STNK": {
+      "mint": "6rUw92vdZMz18yhMVmYdKJY57SrU33Ww9Rht9UB3STNK",
+      "sym": "loot",
+      "dex": "stonkfun",
+      "pool": "F3XTb3ySUHDcgZesfja3VRtXtAgprhH46rPzJz1eSVXr",
+      "born": 1796347754,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1890.3351,
+        "tx1h": 116,
+        "vol1h": 5419.7693983985
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1843.9953415715001,
+        "vol24": 5430.15725169398
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/v6dc6mv6x2fe1iv40oiqzvz2kh09"
+    },
+    "6uXHkTk27xsaW3dPESJz9bYRecWyfdEq2GqB2w78bRXx": {
+      "mint": "6uXHkTk27xsaW3dPESJz9bYRecWyfdEq2GqB2w78bRXx",
+      "sym": "SI",
+      "dex": "meteora-dbc",
+      "pool": "5UMcrg7YmBRqH1VMoPGBgCnLRfN7f3DgaZicBfT8Q2fd",
+      "born": 1796376622,
+      "seen": 1796377082,
+      "m0": {
+        "res": 35279.3287,
+        "tx1h": 225,
+        "vol1h": 2625.7581762997
+      },
+      "grad": 1796377268,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.8055410810912994,
+        "vol24": 3929.9005597009
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "7A8CNawyJeqr72G6vrWuZkFWn3tbYQTBmyr31aD3PK9j": {
+      "mint": "7A8CNawyJeqr72G6vrWuZkFWn3tbYQTBmyr31aD3PK9j",
+      "sym": "KIKTK",
+      "dex": "stonkfun",
+      "pool": "4sZBEHSsACXTQCs5ZD4MMZhi3jUTHoSVDZdep6dCKQu3",
+      "born": 1796376299,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1905.669,
+        "tx1h": 4,
+        "vol1h": 98.8754975265
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1902.8159128070722,
+        "vol24": 98.8754975265
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/fl23bjcbozzwpzq4fed0240au3xk"
+    },
+    "7CCzKUUjnma9GwaUpudPFSmzucagodudeFyv97kHNL9y": {
+      "mint": "7CCzKUUjnma9GwaUpudPFSmzucagodudeFyv97kHNL9y",
+      "sym": "PQAI27",
+      "dex": "stonkfun",
+      "pool": "AsUSmp6Gz8643VxgDUijA6CZpL2G3etXJPypYNzXdEQe",
+      "born": 1796348829,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1990.3473,
+        "tx1h": 2,
+        "vol1h": 196.4283539677
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1990.3804914541931,
+        "vol24": 196.4283539677
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "7FjqegadSxdhgCKRWuDzoeV1f7y8WQgxFeL3bdEVYgub": {
+      "mint": "7FjqegadSxdhgCKRWuDzoeV1f7y8WQgxFeL3bdEVYgub",
+      "sym": "Jordglob",
+      "dex": "meteora-dbc",
+      "pool": "GY4ZhwpjnkJeTn4hNoSsiJPB5ujxxAFdZM2UFpsHf1TE",
+      "born": 1796349425,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 299,
+        "vol1h": 1472.3648326611
+      },
+      "grad": 1796349508,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.6006970722086161,
+        "vol24": 12668.3718668199
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/zsfgw7qnlgjz00ig6z576fparc4j"
+    },
+    "7HJ2QTcxDPwy1FbqQCDZZXMzKVLkwGtUxvA7NFFNBocb": {
+      "mint": "7HJ2QTcxDPwy1FbqQCDZZXMzKVLkwGtUxvA7NFFNBocb",
+      "sym": "TENDIESCAT",
+      "img": "https://assets.geckoterminal.com/w3mtg3wlp33kxm6v71e4uwgqnn6t",
+      "dex": "raydium-launchlab",
+      "pool": "AM5hE1gtYdKo4dB45XRurKs4s1A9Lz6LPSLkHMvzdo3m",
+      "born": 1796392882,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2047.5389,
+        "tx1h": 29,
+        "vol1h": 1272.8214808752
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2047.5389,
+        "vol24": 1272.8214808752
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "7JhZemmxWgA1xhHX6yeKofZyfNWwY8iEnjQ6QDD15vf1": {
+      "mint": "7JhZemmxWgA1xhHX6yeKofZyfNWwY8iEnjQ6QDD15vf1",
+      "sym": "KIIVK",
+      "dex": "stonkfun",
+      "pool": "3Sd7KVcaoPEYuQe8NQkVuQseAyBWpUonbiyAvdiS3S8u",
+      "born": 1796373778,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1849.9399,
+        "tx1h": 3,
+        "vol1h": 0.002636765968
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1843.73758553748,
+        "vol24": 0.002636765968
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/6t0vvzql8cbab2p2cyhzwp1dz9pc"
+    },
+    "7RHP5jykoU8uXkRnsm3Aruju1ssff9WQ6echKfxPpump": {
+      "mint": "7RHP5jykoU8uXkRnsm3Aruju1ssff9WQ6echKfxPpump",
+      "sym": "UNKNOW404",
+      "dex": "pump-fun",
+      "pool": "CGLNsqFapa3R88cpeu4Et7cC1Rd9bZu8ZvzgcCxjTSXp",
+      "born": 1796377031,
+      "seen": 1796377082,
+      "m0": {
+        "res": 917.6696,
+        "tx1h": 11,
+        "vol1h": 61.0816666543
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 222.09868917818434,
+        "vol24": 455.5665562818
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/yiz2tj4jvqvw13lqehhp0vj4a84l"
+    },
+    "7hc6ExEsoEwwiqC144MFJHMB5ceRr1faJgegTMrLpump": {
+      "mint": "7hc6ExEsoEwwiqC144MFJHMB5ceRr1faJgegTMrLpump",
+      "sym": "WNK",
+      "dex": "pump-fun",
+      "pool": "CWxZzcSaECZYCotcZcHM6YrNZD2n4YtGS9B6rkAnreDD",
+      "born": 1796349491,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1529.6975,
+        "tx1h": 2,
+        "vol1h": 2.953971179
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 1525.1562461305446,
+        "vol24": 5.8984909063
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/1yxq5d6x938cv1h635krobjx3cyj"
+    },
+    "7kQpRqqWS1aayQ4oG4XPb3excaXqfi5QczW4TRfVa8fN": {
+      "mint": "7kQpRqqWS1aayQ4oG4XPb3excaXqfi5QczW4TRfVa8fN",
+      "sym": "Scat",
+      "dex": "stonkfun",
+      "pool": "431KA7jCpz1NxNnbycoKLF9zeHtigrKNBiM9FKTBXfUF",
+      "born": 1796347533,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1912.4051,
+        "tx1h": 12,
+        "vol1h": 488.8601421496
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1913.4460684269652,
+        "vol24": 488.8601421496
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/jvw576o2larkfvys26mizd4o7vcb"
+    },
+    "81mpc46DkhsgpuV1oNETkeny5Rw4AAqBcBZKNB55CGwr": {
+      "mint": "81mpc46DkhsgpuV1oNETkeny5Rw4AAqBcBZKNB55CGwr",
+      "sym": "MPR",
+      "dex": "stonkfun",
+      "pool": "7pTcKKmqsTudPLyiuZ8PExNp1GVdeSafEBbq4QX3Ebab",
+      "born": 1796375676,
+      "seen": 1796377082,
+      "m0": {
+        "res": 2424.2636,
+        "tx1h": 6,
+        "vol1h": 620.0643596829
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2339.857022087598,
+        "vol24": 2044.6870002862
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "8VTrp5yY97dJe8c5sfqfrWVTmeHBfXAzjcPq7UyFpump": {
+      "mint": "8VTrp5yY97dJe8c5sfqfrWVTmeHBfXAzjcPq7UyFpump",
+      "sym": "$NOTASPY",
+      "dex": "pump-fun",
+      "pool": "6VHskSh81TtAtTs3VCaVhUVpTMz5V3TGfKiVm9ZkicUM",
+      "born": 1796349488,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1176.246,
+        "tx1h": 8,
+        "vol1h": 34.0780583478
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 25.82427920527898,
+        "vol24": 168.370288081
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/2k4xjjhfscrg0d7dytzkyugp780h"
+    },
+    "8XaYpeT9ao4scWmTLoCo8p6xT6HnTSdk2qWy8LnCQaD": {
+      "mint": "8XaYpeT9ao4scWmTLoCo8p6xT6HnTSdk2qWy8LnCQaD",
+      "sym": "NULL",
+      "img": "https://assets.geckoterminal.com/kwqof37m1mzcumzj96v641wdzo91",
+      "dex": "raydium-launchlab",
+      "pool": "FhxHPosLrbvppXqe5tKC3X47SEjJBbG7veBDLsDzKsBi",
+      "born": 1796393223,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1830.4364,
+        "tx1h": 122,
+        "vol1h": 6506.6419113996
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1830.4364,
+        "vol24": 6506.6419113996
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "8Y7vbvFAtidP1qyWdzgKcWWuvuaiyx6Bw3trd7FgW2mU": {
+      "mint": "8Y7vbvFAtidP1qyWdzgKcWWuvuaiyx6Bw3trd7FgW2mU",
+      "sym": "ddd",
+      "dex": "raydium-launchlab",
+      "pool": "7me8nb6y1eu9nJd3EgcxoMYfbtULXmobjNQvAjRmYCWW",
+      "born": 1796349411,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2028.6899,
+        "tx1h": 3,
+        "vol1h": 269.7827847968
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1968.6974810796776,
+        "vol24": 269.7827847968
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/bru1s2v2vsabgdn69d6f9jz0a5tr"
+    },
+    "8cRVqMYioYeQZi1oAwXb9LVkjDiT1qaca2TZaygz7Zbh": {
+      "mint": "8cRVqMYioYeQZi1oAwXb9LVkjDiT1qaca2TZaygz7Zbh",
+      "sym": "JUGGERNAUT",
+      "img": "https://assets.geckoterminal.com/xlpg8eig1h0r1ocp5jvumgnbmfl0",
+      "dex": "meteora-dbc",
+      "pool": "3znN1w8hoEiYrfy86AvBRE7D9AFdRNSDAMVRuVcSPZNz",
+      "born": 1796387424,
+      "seen": 1796387578,
+      "m0": {
+        "res": 26085.6863,
+        "tx1h": 13,
+        "vol1h": 863.7607250822
+      },
+      "grad": 1796388099,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.6347695768700872,
+        "vol24": 6913.4510033933
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "8dmcDdgAtv9tFYNRRiUNn7qXC9jtk6bws75jXWsYpump": {
+      "mint": "8dmcDdgAtv9tFYNRRiUNn7qXC9jtk6bws75jXWsYpump",
+      "sym": "$SLJK",
+      "img": "https://assets.geckoterminal.com/shljzs8405nuhu8urryvqs8meukl",
+      "dex": "pump-fun",
+      "pool": "7fCAUqUnYHzHg2oSZJo2ah85viAaGyY1V1Pbn7jFCTRi",
+      "born": 1796394167,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2356.6559,
+        "tx1h": 16,
+        "vol1h": 196.1543457693
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2356.6559,
+        "vol24": 196.1543457693
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "8kGrFR3abbPh6R2AHKS2Zn1Sso2FZLkdEyiz2XKGntw7": {
+      "mint": "8kGrFR3abbPh6R2AHKS2Zn1Sso2FZLkdEyiz2XKGntw7",
+      "sym": "ZCAT",
+      "img": "https://assets.geckoterminal.com/vxa35pphzsxkf64ivvjzdntpmvpe",
+      "dex": "stonkfun",
+      "pool": "9oCyswR5zFkpGX45rBfYJYTgUHXM76djkp659StyFK8U",
+      "born": 1796392109,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1849.1392,
+        "tx1h": 91,
+        "vol1h": 5126.9292757065
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1849.1392,
+        "vol24": 5126.9292757065
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "8rWgSCq6EQ3coBaXgnoZHUeuWQHLnAtuiBcSD5hepump": {
+      "mint": "8rWgSCq6EQ3coBaXgnoZHUeuWQHLnAtuiBcSD5hepump",
+      "sym": "$LA BEAST",
+      "dex": "pump-fun",
+      "pool": "7rxCZz8DjH2f19MHeadua43AmW98j24rog88pbhN7KgS",
+      "born": 1796377049,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1128.5219,
+        "tx1h": 16,
+        "vol1h": 160.7112834388
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1319.6762915638255,
+        "vol24": 305.7534219966
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/7ugstii8d9vvyq1twt2th89ia43e"
+    },
+    "8s95XcZ1cujAsjEB6VA6Yd5tdEabw7T73Vv36oizUwww": {
+      "mint": "8s95XcZ1cujAsjEB6VA6Yd5tdEabw7T73Vv36oizUwww",
+      "sym": "FRANKIE",
+      "img": "https://assets.geckoterminal.com/9uuw1s09fqn50pc20wij87g5fzl6",
+      "dex": "meteora-dbc",
+      "pool": "A6p7r7B7k9B88cGom4XYDWZYADBprTmb1V5sYXihixJr",
+      "born": 1796393884,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 107,
+        "vol1h": 814.2684081058
+      },
+      "grad": 1796393941,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 814.2684081058
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "8vorMnoVvaUVuayxoT5G5YtMQ12RZzsgQCrMHc7uxA8K": {
+      "mint": "8vorMnoVvaUVuayxoT5G5YtMQ12RZzsgQCrMHc7uxA8K",
+      "sym": "HAVEN",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "9wP7GBFpdoy9VEcSxQfcXsrT4ZEgatrft8Dq1BC1PknG",
+      "born": 1796393767,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 24,
+        "vol1h": 659.1965308912
+      },
+      "grad": 1796393787,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 659.1965308912
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "952REqhpqEJXDea5cZcqZdpGyAyuZ6aDizDdVT7X6A2f": {
+      "mint": "952REqhpqEJXDea5cZcqZdpGyAyuZ6aDizDdVT7X6A2f",
+      "sym": "MONKE",
+      "dex": "meteora-dbc",
+      "pool": "CftKvdsWRDtEWTUaDv7drAPuCt5w3PS3tbma9mYkaqMi",
+      "born": 1796349453,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.006182069863
+      },
+      "grad": 1796349453,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.023833344219433727,
+        "vol24": 249435.780648132
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "9D4BFAJiuNkQ81x72px1jsirhxPjqzKw2kj7vbxpump": {
+      "mint": "9D4BFAJiuNkQ81x72px1jsirhxPjqzKw2kj7vbxpump",
+      "sym": "ONYX",
+      "img": "https://assets.geckoterminal.com/vz4ncz1ar35g5tjtg4e1ijqxhahj",
+      "dex": "pump-fun",
+      "pool": "3AvSUL8kYu5WHXGEPASXJbBP9w5PaBYM17G2RJRRewAU",
+      "born": 1796387468,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1698.8161,
+        "tx1h": 39,
+        "vol1h": 3230.6015383301
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1478.4618216326999,
+        "vol24": 3356.0452230809
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "9DMKXRBt8XBiQobh5Lzbp2ZPV6nasztUDqyrxaEJpump": {
+      "mint": "9DMKXRBt8XBiQobh5Lzbp2ZPV6nasztUDqyrxaEJpump",
+      "sym": "BRAINROT",
+      "dex": "pump-fun",
+      "pool": "GixoxfkJgweEMV6fzbMtH3B1Abb6GXGbdt3x837jZjY4",
+      "born": 1796349468,
+      "seen": 1796349570,
+      "m0": {
+        "res": 333.2124,
+        "tx1h": 100,
+        "vol1h": 504.8971514693
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 1.4237440565198543,
+        "vol24": 700.5490698283
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/01jmdh5cep8n1dnnnq6jn9p96nxn"
+    },
+    "9NMQbMyTTtBSZ4vW9yhv996pdyLucsPRKsu2iTzSEdiv": {
+      "mint": "9NMQbMyTTtBSZ4vW9yhv996pdyLucsPRKsu2iTzSEdiv",
+      "sym": "LNCH",
+      "img": "https://assets.geckoterminal.com/gunmo6pgjgtcapajeavqkbigptww",
+      "dex": "raydium-launchlab",
+      "pool": "6bHSZBnk3giF5huVPneKJUuK4PdsawiiZpUMSvAhTmKe",
+      "born": 1796393841,
+      "seen": 1796394220,
+      "m0": {
+        "res": 5651.7283,
+        "tx1h": 38,
+        "vol1h": 3715.056433976
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 5651.7283,
+        "vol24": 3715.056433976
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "9NoZKWPJ7zGsfhL8gapSWEE4i6h7rUcrpzRGy377V82j": {
+      "mint": "9NoZKWPJ7zGsfhL8gapSWEE4i6h7rUcrpzRGy377V82j",
+      "sym": "OPCAT",
+      "dex": "meteora-dbc",
+      "pool": "9EQzRqvovxLjPXy7MVfU5t4QHmXDnmVcjAdYx4d8mWFk",
+      "born": 1796376079,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 246,
+        "vol1h": 2638.9515621288
+      },
+      "grad": 1796376154,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.7088898239083244,
+        "vol24": 17484.223098341
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "9hWA7V9ikDzLK6TvHH9xB979D5qzyPv4AKdTSpg1C2j7": {
+      "mint": "9hWA7V9ikDzLK6TvHH9xB979D5qzyPv4AKdTSpg1C2j7",
+      "sym": "FI",
+      "dex": "stonkfun",
+      "pool": "ARGr8S89SC3ecvkUSLJYoZ4kN7hBQCGLWzCAS2DXmEPp",
+      "born": 1796346327,
+      "seen": 1796349570,
+      "m0": {
+        "res": 559.9537,
+        "tx1h": 135,
+        "vol1h": 5285.8859868861
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 548.3876101494742,
+        "vol24": 5285.8859868861
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/sv3bst7v1y3q45bu4x0oq3m9lf3b"
+    },
+    "A3pueSSAU956hc7tKtp1ody7W2bhXN7jTogFq3vqpump": {
+      "mint": "A3pueSSAU956hc7tKtp1ody7W2bhXN7jTogFq3vqpump",
+      "sym": "PANDA",
+      "img": "https://assets.geckoterminal.com/d5ag94pxyd1ubb3t0vszp83tt3eg",
+      "dex": "pump-fun",
+      "pool": "G6mJx8NxU6oTv8VZsp8p25VEKqgruZSrX81Sg2vZs9yZ",
+      "born": 1796387513,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1479.8768,
+        "tx1h": 7,
+        "vol1h": 400.0884232539
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1477.7716131185584,
+        "vol24": 400.0884232539
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "A6GrTbq1kuhRjeQnnwaN45tJNRN5228vLawyWNv5vwJq": {
+      "mint": "A6GrTbq1kuhRjeQnnwaN45tJNRN5228vLawyWNv5vwJq",
+      "sym": "SKINNY",
+      "dex": "meteora-dbc",
+      "pool": "J4uufVhN8J8MExnXnjSaKxM2XHexUeRGpQCqeWZhj6UR",
+      "born": 1796349182,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03431145161
+      },
+      "grad": 1796349182,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.06712461515149443,
+        "vol24": 24522.860259619
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "ABdEF8oJiYUXFdPmvHDjrdDJcszX7QXcHD9YL7X1MjW7": {
+      "mint": "ABdEF8oJiYUXFdPmvHDjrdDJcszX7QXcHD9YL7X1MjW7",
+      "sym": "ROBINHOOD",
+      "dex": "meteora-dbc",
+      "pool": "CYD76dPA9HRiq3hN8j4JFD2yAPYkiTScBB1n1PNfBJFe",
+      "born": 1796349008,
+      "seen": 1796349570,
+      "m0": {
+        "res": 26906.6089,
+        "tx1h": 12,
+        "vol1h": 889.9256254881
+      },
+      "grad": 1796349626,
+      "chk": 1796387578,
+      "last": {
+        "res": 1.3721980864940848,
+        "vol24": 19112.3580793945
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/1o98yebbep88awlke9qkh5qttth2"
+    },
+    "APvaFdYhcL2FMopzfUqZyxwSUiL12nmEdS6E7XNxpump": {
+      "mint": "APvaFdYhcL2FMopzfUqZyxwSUiL12nmEdS6E7XNxpump",
+      "sym": "Sushi",
+      "img": "https://assets.geckoterminal.com/rmfv3k7pdi7j188gk6yw4k8emjq1",
+      "dex": "pump-fun",
+      "pool": "BC89iiymqesjHECxibWNJkpBMETxc4LeXcQvVthZj5bP",
+      "born": 1796394154,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2373.7662,
+        "tx1h": 59,
+        "vol1h": 2276.3444905571
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2373.7662,
+        "vol24": 2276.3444905571
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "ATwwdpbR5kyxogboPVKjfLUmRz6N5NWd1k5TbjGgpump": {
+      "mint": "ATwwdpbR5kyxogboPVKjfLUmRz6N5NWd1k5TbjGgpump",
+      "sym": "Lucycash",
+      "img": "https://assets.geckoterminal.com/93hpzfr7b63d5cpwzqpgo2aiykg3",
+      "dex": "pump-fun",
+      "pool": "HsdfpNT3YfYJqkwXnkp1kSvfSmzC5MU6ErpThd2rqbZe",
+      "born": 1796387457,
+      "seen": 1796387578,
+      "m0": {
+        "res": 132.5163,
+        "tx1h": 43,
+        "vol1h": 291.3673911747
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 128.47080023597735,
+        "vol24": 293.66092489
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "AUtm6KKxzYmhr2G9WemFwZjL19twNhdbtw68mStVpump": {
+      "mint": "AUtm6KKxzYmhr2G9WemFwZjL19twNhdbtw68mStVpump",
+      "sym": "Rich",
+      "dex": "pump-fun",
+      "pool": "8dub8f9J5qAbTF4D7fZoH7SDU2UaC4m1QZiU6huox3bv",
+      "born": 1796377006,
+      "seen": 1796377082,
+      "m0": {
+        "res": 102.4862,
+        "tx1h": 35,
+        "vol1h": 138.2908857411
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 99.39928978652314,
+        "vol24": 140.7054758185
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/m7dik094k7u7p24hw8i1b7i72bsz"
+    },
+    "AVfhEjE8AdXSoJzBgi4SqH7ZwXaV59XtdsinLWtFHA2e": {
+      "mint": "AVfhEjE8AdXSoJzBgi4SqH7ZwXaV59XtdsinLWtFHA2e",
+      "sym": "SGUY",
+      "dex": "stonkfun",
+      "pool": "8uos9ciMqHimbMyaEEWSucoFREVxjXWMmtwo6mMfZ2iZ",
+      "born": 1796375654,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1835.6813,
+        "tx1h": 9,
+        "vol1h": 123.1520901851
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1838.6174550769308,
+        "vol24": 123.1520901851
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/ldd7zr3krhfwaaxh86e1si2fbyxn"
+    },
+    "AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk": {
+      "mint": "AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk",
+      "sym": "BYAT",
+      "dex": "letsbonk-fun",
+      "pool": "GNhDoQyzYprgxKnpGQfWKJdjJFEcBsoebxRxTa9dUPY",
+      "born": 1796346436,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1906.0312,
+        "tx1h": 1,
+        "vol1h": 8.9767816062
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 1921.11597487179,
+        "vol24": 8.9767816062
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/fbyu7wmvw6hh8xxiji2d182iu0oo"
+    },
+    "AeAfcitvkSZHCnaQdjNs2kTQzAWt8jTSyXHtYHYYpump": {
+      "mint": "AeAfcitvkSZHCnaQdjNs2kTQzAWt8jTSyXHtYHYYpump",
+      "sym": "QRSANTA",
+      "img": "https://assets.geckoterminal.com/ufmn9c2v8b9s8q4c3cw2fhpnvctk",
+      "dex": "pump-fun",
+      "pool": "6AGYqTMTEp5Cq3pnjFWSf6KkTucjAAWFzveoHJm3QVXF",
+      "born": 1796394167,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2432.8391,
+        "tx1h": 1,
+        "vol1h": 62.7289562604
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2432.8391,
+        "vol24": 62.7289562604
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "AqiAGyf9VmBLfG7CxTH6JMPtqRbhBxabs5RWaUAKfFDW": {
+      "mint": "AqiAGyf9VmBLfG7CxTH6JMPtqRbhBxabs5RWaUAKfFDW",
+      "sym": "TOSHI",
+      "img": "https://assets.geckoterminal.com/ohlx0h63qy3in4kg75d7x2ilf5o6",
+      "dex": "raydium-launchlab",
+      "pool": "4rjcky39uyv3pWqxaHXeZkaz43ceDRi4uaWYg3rEsqHE",
+      "born": 1796393965,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1825.6876,
+        "tx1h": 7,
+        "vol1h": 6.5313404588
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1825.6876,
+        "vol24": 6.5313404588
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "ArK2kcjGfBoWCixXWRATBnmngBYzkXrSjehaAYamM6fv": {
+      "mint": "ArK2kcjGfBoWCixXWRATBnmngBYzkXrSjehaAYamM6fv",
+      "sym": "PQD",
+      "dex": "meteora-dbc",
+      "pool": "4a4zuNeDPvwDCqC9PmmAFTp5juTTe56uYssDwtmQ7P3P",
+      "born": 1796349045,
+      "seen": 1796349570,
+      "m0": {
+        "res": 28081.6938,
+        "tx1h": 13,
+        "vol1h": 1030.6612869775
+      },
+      "grad": 1796349733,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.6583949298870858,
+        "vol24": 1373.2606814702
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/itsl7yqctl047g3ur8v6s26fqqt6"
+    },
+    "AtLDnsU22Hxk9Wwc3NHhzd6538k59hPUTihGTWry32CX": {
+      "mint": "AtLDnsU22Hxk9Wwc3NHhzd6538k59hPUTihGTWry32CX",
+      "sym": "FRANKIE",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "GE56Vk1qP4xoxvkDFmU6Lnb6XsU1kx9Rx8PgTEdvUu2v",
+      "born": 1796393581,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005892091776
+      },
+      "grad": 1796393581,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 0.005892091776
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "AvXyfivhpBzN9wudbpJWujoEwDif7aT6xqNpCZiXGZYq": {
+      "mint": "AvXyfivhpBzN9wudbpJWujoEwDif7aT6xqNpCZiXGZYq",
+      "sym": "Jesus",
+      "dex": "meteora-dbc",
+      "pool": "AY7Bz2UKWeVDoCuNC82RMYhWd2wY3MRqDg8ccE9YL2bh",
+      "born": 1796377032,
+      "seen": 1796377082,
+      "m0": {
+        "res": 96124.2634,
+        "tx1h": 10,
+        "vol1h": 102.7779898313
+      },
+      "grad": 1796377679,
+      "chk": 1796394220,
+      "last": {
+        "res": 2.3436952693335833,
+        "vol24": 63951.2638304142
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "Avhj66eZP5CZwc8FdPmZWyDqT33Ta8p6Guoq7YnRg7rY": {
+      "mint": "Avhj66eZP5CZwc8FdPmZWyDqT33Ta8p6Guoq7YnRg7rY",
+      "sym": "PQC",
+      "img": "https://assets.geckoterminal.com/4ciltp5l8z64xylbbhvmbbcas1dx",
+      "dex": "meteora-dbc",
+      "pool": "6NyfCC5waYhSsCTYQMSZVFTVppi4B4egWAKd66G6s2ko",
+      "born": 1796386819,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.0332860902
+      },
+      "grad": 1796386819,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.16911976941455958,
+        "vol24": 1374670.5642666
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "AyntwsToW7XJnxRRkddVBNo7CJepG2UhpYVsUm9GSiLH": {
+      "mint": "AyntwsToW7XJnxRRkddVBNo7CJepG2UhpYVsUm9GSiLH",
+      "sym": "QNTG",
+      "dex": "stonkfun",
+      "pool": "ARrfskN9vMqr8MqK3VXXMbtQyAMujBgXAzoZNe8mGecm",
+      "born": 1796346717,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2171.1687,
+        "tx1h": 33,
+        "vol1h": 1433.4583856749
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1975.0338109529432,
+        "vol24": 1669.264703524
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/nbzbhiy9mo31ddr9z1ov3uonk5zi"
+    },
+    "B1nX1u6afa1ic34jumdthY3UhYoWE1KnvxsedbpstJ54": {
+      "mint": "B1nX1u6afa1ic34jumdthY3UhYoWE1KnvxsedbpstJ54",
+      "sym": "Anthropic",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "F5nFMjXnrCUdXTJhX3FMEqPXvmTerPbBoWeLUdwxSvEv",
+      "born": 1796387415,
+      "seen": 1796387578,
+      "m0": {
+        "res": 36460.7807,
+        "tx1h": 73,
+        "vol1h": 1051.7571073761
+      },
+      "grad": 1796388094,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.49162616924853514,
+        "vol24": 5247.8683579182
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "B4sWroZc2HfdhY1KeQPDqMhQBsetyNzG4H1t6b2t8LVS": {
+      "mint": "B4sWroZc2HfdhY1KeQPDqMhQBsetyNzG4H1t6b2t8LVS",
+      "sym": "Jesus",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "4rAYXYCKU3NBMyFycBKB6quVShWv6ipeSZNaPuptw6fz",
+      "born": 1796393735,
+      "seen": 1796394220,
+      "m0": {
+        "res": 25533.7259,
+        "tx1h": 66,
+        "vol1h": 297.4928390398
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 25533.7259,
+        "vol24": 297.4928390398
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "BLgen6U2h22V5DLzgRmD4SGods2RgNBfzFcvThR8CPKL": {
+      "mint": "BLgen6U2h22V5DLzgRmD4SGods2RgNBfzFcvThR8CPKL",
+      "sym": "HELIVEIL",
+      "dex": "raydium-launchlab",
+      "pool": "7tyMxNLhTJW3LxeXkDEjaoWSEPxa8EppNf4bQLEVGuSo",
+      "born": 1796346846,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 462,
+        "vol1h": 20639.1717938081
+      },
+      "grad": 1796347799,
+      "chk": 1796394220,
+      "last": {
+        "res": 1374.2084920314014,
+        "vol24": 79094.6289096404
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/g0wb0fx9sa1hoif19p0hyay20u12"
+    },
+    "BMD9tCf8mVJYHg1sPatNtUEKL7ULmyAzYgyLnaikpump": {
+      "mint": "BMD9tCf8mVJYHg1sPatNtUEKL7ULmyAzYgyLnaikpump",
+      "sym": "SOLJAKEY",
+      "dex": "pump-fun",
+      "pool": "JAM2vQ9mjSx7XcbNisda53XyCcEreUHAtkNP8pmitV5N",
+      "born": 1796349493,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2394.1065,
+        "tx1h": 15,
+        "vol1h": 1550.4150695286
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1543.4709320334393,
+        "vol24": 35079.924394542
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/oduu70rce6cvro0p9838j754i3bn"
+    },
+    "BNZ6yjiJJRLBE6MuPmq1Zf6aSptVrcsHAkbi69Nik999": {
+      "mint": "BNZ6yjiJJRLBE6MuPmq1Zf6aSptVrcsHAkbi69Nik999",
+      "sym": "FRANKIE",
+      "img": "https://assets.geckoterminal.com/tj6tx2nnoh39muhdffuv5ldnslai",
+      "dex": "meteora-dbc",
+      "pool": "DNFmVMs67zhXUeLrrXx6v8PKykpcmfBjxG76irnHuuk6",
+      "born": 1796393726,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 115,
+        "vol1h": 811.5505900168
+      },
+      "grad": 1796393819,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 811.5505900168
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "BREiBEHbJnNQiQGwcLBhc8Wn42gFrpqopCpT9pg8pump": {
+      "mint": "BREiBEHbJnNQiQGwcLBhc8Wn42gFrpqopCpT9pg8pump",
+      "sym": "mmrich",
+      "img": "https://assets.geckoterminal.com/ns729dgbja3s26oqt29aaan3omsd",
+      "dex": "pump-fun",
+      "pool": "5kXtuzby95a8zggyGaSBGM8Mm31fvXF3TrXNexNXSgxF",
+      "born": 1796387510,
+      "seen": 1796387578,
+      "m0": {
+        "res": 3374.2313,
+        "tx1h": 74,
+        "vol1h": 916.5133233383
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 11.825945160373339,
+        "vol24": 1455.8943385151
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "BTEavdHHT4KKGTcc2MyCeAG6wr3uYzpokqyuZ2i1a71M": {
+      "mint": "BTEavdHHT4KKGTcc2MyCeAG6wr3uYzpokqyuZ2i1a71M",
+      "sym": "fef",
+      "dex": "raydium-launchlab",
+      "pool": "9LzW3LFLaQipG9QqwPmn6962CKEbLVvifCgTQVtYbru4",
+      "born": 1796348786,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1837.0522,
+        "tx1h": 6,
+        "vol1h": 333.0787291207
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1833.77217897561,
+        "vol24": 333.0787291207
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "BZfM4eGCpFwgBrsTHKpBWZzcsyWRTyCSaSsVgwJ5Wc6Y": {
+      "mint": "BZfM4eGCpFwgBrsTHKpBWZzcsyWRTyCSaSsVgwJ5Wc6Y",
+      "sym": "Speter",
+      "dex": "meteora-dbc",
+      "pool": "2ks9N42vom5rDxEEjgZMJgswiT2MzGAgWdXRFzaD2hP3",
+      "born": 1796376234,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 297,
+        "vol1h": 1480.0014197167
+      },
+      "grad": 1796376319,
+      "chk": 1796394220,
+      "last": {
+        "res": 1.106981933310066,
+        "vol24": 11984.3281812323
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/8edgl0njzyakcb84pfx9yo14omlo"
+    },
+    "Bnkyz5WPj4VZykMVuWwUBKPKt98Bc8iAmLXZduCCigKt": {
+      "mint": "Bnkyz5WPj4VZykMVuWwUBKPKt98Bc8iAmLXZduCCigKt",
+      "sym": "STRK",
+      "dex": "meteora-dbc",
+      "pool": "EzGM9SXqauqggzHx8HNejygseRP422wxTf1KqHWbrQ18",
+      "born": 1796349432,
+      "seen": 1796349570,
+      "m0": {
+        "res": 26833.2166,
+        "tx1h": 13,
+        "vol1h": 1009.7038560431
+      },
+      "grad": 1796350177,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.6837480573126591,
+        "vol24": 9062.390827115
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/727xd8kl239cgh7jyfnncwh1k2w4"
+    },
+    "BsENBzwZHCsBsfNDu1QZHAWZDJdNJ46h8BKhPaxnpump": {
+      "mint": "BsENBzwZHCsBsfNDu1QZHAWZDJdNJ46h8BKhPaxnpump",
+      "sym": "catmas",
+      "img": "https://assets.geckoterminal.com/e0571io6hypieyf4gxbwju1z3bjy",
+      "dex": "pump-fun",
+      "pool": "VfkYLXaScpdotB1rBiGEpPh9382td7scSrDsstJnBiv",
+      "born": 1796387517,
+      "seen": 1796387578,
+      "m0": {
+        "res": 2693.0572,
+        "tx1h": 6,
+        "vol1h": 992.6979543229
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1476.5602709608922,
+        "vol24": 2468.3147888719
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "BtHHA3Uph3fejZyoAMhzBziBg4EFbQ64551uhcFhNa8o": {
+      "mint": "BtHHA3Uph3fejZyoAMhzBziBg4EFbQ64551uhcFhNa8o",
+      "sym": "AEQUOR",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "6TTRdozutJZDvQhPu9E8eUBXjfphKcxyGVhvS5VGva6r",
+      "born": 1796393543,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1862.2947,
+        "tx1h": 256,
+        "vol1h": 11679.6310296259
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1862.2947,
+        "vol24": 11679.6310296259
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "ByZSQMTR4mcvakqkwe67uX5dVKjudEHxBvaPRGzZpump": {
+      "mint": "ByZSQMTR4mcvakqkwe67uX5dVKjudEHxBvaPRGzZpump",
+      "sym": "PQMF",
+      "dex": "pump-fun",
+      "pool": "9cckwo4NAhyMqgLhxM6BFP9EWkSnsci4yuovakwEM7kW",
+      "born": 1796349468,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1529.7664,
+        "tx1h": 2,
+        "vol1h": 7.4681404692
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1523.6894167018747,
+        "vol24": 10.1684090179
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/5siwbmp3s08v63p58e2mzu3nw5xi"
+    },
+    "C2UpcPiqMD4xjhfC1KxAoLhH7Svh14AjVz4Y7dnppump": {
+      "mint": "C2UpcPiqMD4xjhfC1KxAoLhH7Svh14AjVz4Y7dnppump",
+      "sym": "Acr",
+      "img": "https://assets.geckoterminal.com/gzt7b8mm4xme13raq6rld565ukl7",
+      "dex": "pump-fun",
+      "pool": "3sdEGot4cEp1nXt4pxRWEFg4hVRodgGMawM2Q7opwSrv",
+      "born": 1796387466,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1540.364,
+        "tx1h": 2,
+        "vol1h": 79.4126727078
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1516.6914874029874,
+        "vol24": 80.9353677778
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "C4FfwHYdrThvPaLH9uvNahKRBJxapWUaYc7BaKcut6Ba": {
+      "mint": "C4FfwHYdrThvPaLH9uvNahKRBJxapWUaYc7BaKcut6Ba",
+      "sym": "GOOGLE",
+      "dex": "meteora-dbc",
+      "pool": "AGxrTjZMAY5Urkj3B7somZVcZHsu5FZQaP7R5LED6pw9",
+      "born": 1796376541,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1630.4501,
+        "tx1h": 43,
+        "vol1h": 723.2370716073
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 902.3169593664395,
+        "vol24": 753.1962122779
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/dyy81bdq7x6uvkye9zf5rjemhk6l"
+    },
+    "C5T8VTo3dQyBgAeZdzcoTHfDF2mvTbmb2ngeZ7yeBhvX": {
+      "mint": "C5T8VTo3dQyBgAeZdzcoTHfDF2mvTbmb2ngeZ7yeBhvX",
+      "sym": "SI",
+      "dex": "stonkfun",
+      "pool": "Dq2becboPZ3rvNLQuUxwjesDJpgvUXCQW6cVhY5nKxrJ",
+      "born": 1796375542,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1922.1401,
+        "tx1h": 17,
+        "vol1h": 568.9242132786
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1913.1940535827446,
+        "vol24": 568.9242132786
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/uzbmeft9kb23i0iyedzw1zz86tbh"
+    },
+    "CGUhA7WiLFV3bZ8WK4Tthw71T9p6ERmcxqHEM5L4pump": {
+      "mint": "CGUhA7WiLFV3bZ8WK4Tthw71T9p6ERmcxqHEM5L4pump",
+      "sym": "RawRi",
+      "dex": "pump-fun",
+      "pool": "GPwBAi9mbS8iTDePcrvLD6wRpLVV37YovDJbp5aVthE2",
+      "born": 1796377004,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1456.4534,
+        "tx1h": 16,
+        "vol1h": 267.6460383446
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 909.0109363799544,
+        "vol24": 510.8499068105
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/boxhuzyzakzbj6pnh32qqgzl2wfj"
+    },
+    "CJ5VfXD21J1zzVbr4i9idcj9e8xVNnCbALjg4Hssoray": {
+      "mint": "CJ5VfXD21J1zzVbr4i9idcj9e8xVNnCbALjg4Hssoray",
+      "sym": "SEARCH",
+      "img": "https://assets.geckoterminal.com/b9xvu2oz3fte6srvy13g4agppy1n",
+      "dex": "raydium-launchlab",
+      "pool": "2v2Zy2acZVp4xciSDs7kDRhdrmNjHjxEXwVSUNkixM2q",
+      "born": 1796393922,
+      "seen": 1796394220,
+      "m0": {
+        "res": 6629.2612,
+        "tx1h": 155,
+        "vol1h": 5589.7118397264
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 6629.2612,
+        "vol24": 5589.7118397264
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "CgL7eDQzNMTvRizFVHH9yKrxqHxthqmV2aDBkvYinYb2": {
+      "mint": "CgL7eDQzNMTvRizFVHH9yKrxqHxthqmV2aDBkvYinYb2",
+      "sym": "QZVLT",
+      "img": "https://assets.geckoterminal.com/ia5lr92f4wynynbvrrraoiwnhlqh",
+      "dex": "raydium-launchlab",
+      "pool": "5GmNo8pKWVLT5sc1N4XnscWd7qYboK3mpXPw8iJBYvpD",
+      "born": 1796393690,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1879.3814,
+        "tx1h": 10,
+        "vol1h": 73.2878900533
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1879.3814,
+        "vol24": 73.2878900533
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "CkTEcj6tcDU5ouRFSR6tF5mckspEXPXyAznMhGdXg9Xn": {
+      "mint": "CkTEcj6tcDU5ouRFSR6tF5mckspEXPXyAznMhGdXg9Xn",
+      "sym": "SATOSHI",
+      "img": "https://assets.geckoterminal.com/9osh311bvjvu8phxb8offtctjqmv",
+      "dex": "raydium-launchlab",
+      "pool": "67dDuSCUqN7KBhkHTwfQEvUsQv3P9SBw3pnfFE9iDhvT",
+      "born": 1796386148,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1850.4501,
+        "tx1h": 13,
+        "vol1h": 144.4736121854
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1859.344012000112,
+        "vol24": 144.4736121854
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "CkdCiaasMBEHbxwVdA9T3W7f4qo9Ao3pXwD3Q9brpump": {
+      "mint": "CkdCiaasMBEHbxwVdA9T3W7f4qo9Ao3pXwD3Q9brpump",
+      "sym": "KEYINU",
+      "img": "https://assets.geckoterminal.com/92rg15eu6vcvl3iycal6mf2wmskr",
+      "dex": "pump-fun",
+      "pool": "CZpUMEsjtWmHXRdVvfarpyv6nMFkbkKoJkxhQC8X7QSn",
+      "born": 1796394162,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1575.5411,
+        "tx1h": 22,
+        "vol1h": 562.6804599363
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1575.5411,
+        "vol24": 562.6804599363
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "CvLzRBRguapwnTkNNvxii48cvKpRChTZBNEdZpsTByGi": {
+      "mint": "CvLzRBRguapwnTkNNvxii48cvKpRChTZBNEdZpsTByGi",
+      "sym": "HILLHOUSE",
+      "dex": "meteora-dbc",
+      "pool": "4VYa8t1ASteooVgNeW6amcqSnsxeQWZEFAc345U9NSDh",
+      "born": 1796349480,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03429162529
+      },
+      "grad": 1796349480,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.27016042931851114,
+        "vol24": 1437395.3411238
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/rrhdc83ee64913ax3dihukn5yre1"
+    },
+    "CyFGpCCweKaXKsGrWwvtHR4HhjnSp1C91HEv81tpump": {
+      "mint": "CyFGpCCweKaXKsGrWwvtHR4HhjnSp1C91HEv81tpump",
+      "sym": "QETH",
+      "img": "https://assets.geckoterminal.com/mgloh4azl7y08vw25otu7a2pvenc",
+      "dex": "pump-fun",
+      "pool": "5yh85K8G5ZP9mcMAtw1q24w6pr2ZQr6LtowETcb4sZ6t",
+      "born": 1796387461,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1586.774,
+        "tx1h": 6,
+        "vol1h": 105.2758381772
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1471.1535254840726,
+        "vol24": 261.6017023417
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "D1hELsAPvpvrBtxUNuwPZPdHpDL3bjQJEkL6vZhCZHxx": {
+      "mint": "D1hELsAPvpvrBtxUNuwPZPdHpDL3bjQJEkL6vZhCZHxx",
+      "sym": "Qore",
+      "img": "https://assets.geckoterminal.com/sk8ei17homz5jjngiawsqwzdl9nt",
+      "dex": "raydium-launchlab",
+      "pool": "4DiNFjs7BSHVtcCSL4aV4DDHJdMoYNzxyoyaBcYr72GP",
+      "born": 1796393687,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2729.0684,
+        "tx1h": 63,
+        "vol1h": 2841.9569325624
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2729.0684,
+        "vol24": 2841.9569325624
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "D3Ltcq2CJp8YwBnMxFTWJTwYRWqYDXz4QMHAvnEpump": {
+      "mint": "D3Ltcq2CJp8YwBnMxFTWJTwYRWqYDXz4QMHAvnEpump",
+      "sym": "fomo",
+      "dex": "pump-fun",
+      "pool": "78bWBQYu127SuJofw3BCBuGvc85gXtTqYmgnQ6fEX3m3",
+      "born": 1796377004,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1709.1759,
+        "tx1h": 9,
+        "vol1h": 154.4786145855
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1484.3316404057841,
+        "vol24": 321.6872937004
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/lxdkwfheq12g73mqf59er75b4hl8"
+    },
+    "D3Tr5RKbiwkyifNHH7x5mXF7xmquP2VcyudZi7mJjVKd": {
+      "mint": "D3Tr5RKbiwkyifNHH7x5mXF7xmquP2VcyudZi7mJjVKd",
+      "sym": "GRADE",
+      "dex": "raydium-launchlab",
+      "pool": "DaiLNGRw5EEToTaHHQ17562uXpoebM6rN5NTBmCTAKen",
+      "born": 1796347585,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2721.4408,
+        "tx1h": 49,
+        "vol1h": 1901.0725535553
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2721.23169601914,
+        "vol24": 1901.0725535553
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/ffykmyj7l9e1lwg2jgd4jg82fdiu"
+    },
+    "D774D9b7fNiEEaexuqdcrjYuoSUwfFhpTxUx2Egghxsr": {
+      "mint": "D774D9b7fNiEEaexuqdcrjYuoSUwfFhpTxUx2Egghxsr",
+      "sym": "ASSCOIN",
+      "dex": "stonkfun",
+      "pool": "5UKCS7gsZzzb4HVM9DdKQ4PPCHv7z8ATQHC5tHjZvag9",
+      "born": 1796377022,
+      "seen": 1796377082,
+      "m0": {
+        "res": 3155.8106,
+        "tx1h": 26,
+        "vol1h": 1133.483637161
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1861.6255215562376,
+        "vol24": 1786.2649747201
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/kw00k5ek6f91531mcrl872bt0i3p"
+    },
+    "D7WmwtNGTdRtqGAFgwG2zFYwojs77Z43ev6LiG62pump": {
+      "mint": "D7WmwtNGTdRtqGAFgwG2zFYwojs77Z43ev6LiG62pump",
+      "sym": "EVIL",
+      "dex": "pump-fun",
+      "pool": "FM7VUiEwj9ovoqX1ag3oW7CKDHDS7B34vuQwQDPw84VL",
+      "born": 1796349509,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1536.1225,
+        "tx1h": 2,
+        "vol1h": 7.7766495472
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 1.9187922077582307,
+        "vol24": 258.2957779876
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/x8845swdtqgfrnd2elca5nmc8rm9"
+    },
+    "D89AAKZtdd7fw8MkuF3DRnJH7vRPphULwb6yazaueXg3": {
+      "mint": "D89AAKZtdd7fw8MkuF3DRnJH7vRPphULwb6yazaueXg3",
+      "sym": "STNKS",
+      "img": "https://assets.geckoterminal.com/34wrn231j9q0ioc0zkmzwi73z3lc",
+      "dex": "raydium-launchlab",
+      "pool": "2xvMQH9vDkoJYsZauDj2NY3HagBRexCWrPFpMjeuSR7U",
+      "born": 1796394150,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2889.6038,
+        "tx1h": 31,
+        "vol1h": 1127.2665189856
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2889.6038,
+        "vol24": 1127.2665189856
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DFFq2fwJ1MprUXwF8yjmX3q4vQ5FGZp5uwqW2pG4QwsN": {
+      "mint": "DFFq2fwJ1MprUXwF8yjmX3q4vQ5FGZp5uwqW2pG4QwsN",
+      "sym": "ZEBERT",
+      "dex": "raydium-launchlab",
+      "pool": "Ep2YK9Hs1YrFVYJKYwar6QvcAVrpgp3S3vY6sAv8TbEX",
+      "born": 1796374937,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1932.667,
+        "tx1h": 5,
+        "vol1h": 118.2815802866
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1932.3112043175274,
+        "vol24": 118.2815802866
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DJjhnVVLxECQoAvYXrqC1oRuU6NGt9Sqv2YanCyhpump": {
+      "mint": "DJjhnVVLxECQoAvYXrqC1oRuU6NGt9Sqv2YanCyhpump",
+      "sym": "CHILL",
+      "img": "https://assets.geckoterminal.com/it04g5gxvalyhdckq36jltm2hwsj",
+      "dex": "pump-fun",
+      "pool": "HfrEqjLHsWvonvcVA4MjzXDnRViswLpSTKCwTdyGQGsx",
+      "born": 1796394155,
+      "seen": 1796394220,
+      "m0": {
+        "res": 440.0745,
+        "tx1h": 42,
+        "vol1h": 786.6264252319
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 440.0745,
+        "vol24": 786.6264252319
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DK7jxwapSqURLx3Q79rG5dZp9TYmQN5Jz6Y7aTzGDEUN": {
+      "mint": "DK7jxwapSqURLx3Q79rG5dZp9TYmQN5Jz6Y7aTzGDEUN",
+      "sym": "Btc",
+      "dex": "raydium-launchlab",
+      "pool": "FurF4oTGTsWX5nqNVhV5ecen4sCw49pF9ENTpyVtCbVE",
+      "born": 1796347000,
+      "seen": 1796349570,
+      "m0": {
+        "res": 613.7778,
+        "tx1h": 225,
+        "vol1h": 579.6470798571
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 614.528648556372,
+        "vol24": 579.6470798571
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DMGjZSeM9mRBTHDAj7VqrvSs7NMGZnFX8F69e6BuKGQn": {
+      "mint": "DMGjZSeM9mRBTHDAj7VqrvSs7NMGZnFX8F69e6BuKGQn",
+      "sym": "Jordglob",
+      "dex": "meteora-dbc",
+      "pool": "ES8mFgAC1Pp81gHakP7A3W7BEfnFraDn8SLzJwq3HdPq",
+      "born": 1796349104,
+      "seen": 1796349570,
+      "m0": {
+        "res": 28101.3188,
+        "tx1h": 12,
+        "vol1h": 1025.0455304514
+      },
+      "grad": 1796349769,
+      "chk": 1796387578,
+      "last": {
+        "res": 1.3858986179908177,
+        "vol24": 58218.4359665651
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "DNyQ7vSvADC7LewifoHnf2LJanq7jMfb7k6ttXJQFHJK": {
+      "mint": "DNyQ7vSvADC7LewifoHnf2LJanq7jMfb7k6ttXJQFHJK",
+      "sym": "KIKI5",
+      "dex": "stonkfun",
+      "pool": "C7JWYjt1tKLKKSb8mv2CjMcse9gMPgEKA9wqB7PKF57b",
+      "born": 1796375886,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1900.6107,
+        "tx1h": 2,
+        "vol1h": 0.001338035521
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1900.0321076318282,
+        "vol24": 0.001338035521
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/o1gook4eiua5od8b48kr89oa7zwx"
+    },
+    "DWFyUF2feX51e4FaQfhLN8vDdJtyVCv2RpqkX1xFT9Qi": {
+      "mint": "DWFyUF2feX51e4FaQfhLN8vDdJtyVCv2RpqkX1xFT9Qi",
+      "sym": "SCATTER",
+      "dex": "raydium-launchlab",
+      "pool": "2Nxz56KKUpqP1CPhoEoRsKDh168d6wXVcuV4P8aWdE6K",
+      "born": 1796346706,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1877.7926,
+        "tx1h": 78,
+        "vol1h": 2934.7119685722
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1883.20674603766,
+        "vol24": 2934.7119685722
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/2r4ayhhqinbzj54ja3etg0xntido"
+    },
+    "DYoPwfHVSbzDkmtEggz5i74efJVqgiTWzZNXbF9ApvZS": {
+      "mint": "DYoPwfHVSbzDkmtEggz5i74efJVqgiTWzZNXbF9ApvZS",
+      "sym": "ASSCOIN",
+      "dex": "meteora-dbc",
+      "pool": "7fAQqGYYGNfpS3oUqkeQNfxfmJMXpkrPLW3BcPFQf3DD",
+      "born": 1796376930,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 295,
+        "vol1h": 1428.7852231302
+      },
+      "grad": 1796377014,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.4267440509465812,
+        "vol24": 13114.5414917742
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/4rjb0fnfs06h4pg38krgv27cke59"
+    },
+    "DaAJM3Tj882C2uZH6kP7P4ABFYwaHJfNPM6cjgu6STNK": {
+      "mint": "DaAJM3Tj882C2uZH6kP7P4ABFYwaHJfNPM6cjgu6STNK",
+      "sym": "goodcoin",
+      "img": "https://assets.geckoterminal.com/p3uzl6l0oxkx4ym06w1ca4jxmt91",
+      "dex": "stonkfun",
+      "pool": "ATNNgYSBKqbiTLqoFJhNhEpQ13P1ADmdpsh9kp56ntHh",
+      "born": 1796384343,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1877.0174,
+        "tx1h": 164,
+        "vol1h": 5337.8007743117
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1860.51258061022,
+        "vol24": 5337.8007743117
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DdAKvDiW22geHbUJNWFcCfu2tvXRpJDNAXVtxzHGpump": {
+      "mint": "DdAKvDiW22geHbUJNWFcCfu2tvXRpJDNAXVtxzHGpump",
+      "sym": "$FEE4VI",
+      "dex": "pump-fun",
+      "pool": "FGW87mwLD6fQGeRTyQnP3Sne4NqevbwKtPGmFzX3TQBc",
+      "born": 1796349499,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1530.0694,
+        "tx1h": 1,
+        "vol1h": 4.1424732587
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 1523.3498487969957,
+        "vol24": 8.2667480197
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/ntnb9k33bz0y31rl2s4vm0jk84cf"
+    },
+    "Ddkb6gSpVzkZBNJLKmdULmqGf2B1FpDA3bMWE1p2BEsK": {
+      "mint": "Ddkb6gSpVzkZBNJLKmdULmqGf2B1FpDA3bMWE1p2BEsK",
+      "sym": "SUZY",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "d1PZNV9bVBtZEzrYij46A4Z8PxKDLCtMJFbpgNYnsV8",
+      "born": 1796387551,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005989576317
+      },
+      "grad": 1796387551,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.0005365901989544262,
+        "vol24": 32851.196378548
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "DdxqdX3ooGoSDWqSu6aiYUsYZeFfR5E8oc3krMRApump": {
+      "mint": "DdxqdX3ooGoSDWqSu6aiYUsYZeFfR5E8oc3krMRApump",
+      "sym": "GOOPER",
+      "img": "https://assets.geckoterminal.com/mxm7xwqyn01j1mrjy0lktc8loilz",
+      "dex": "pump-fun",
+      "pool": "8nGn2roSNzsQVY57wYY2hS1Vhs7PYSmJAVNwzSVxqYtN",
+      "born": 1796394152,
+      "seen": 1796394220,
+      "m0": {
+        "res": 2559.3524,
+        "tx1h": 5,
+        "vol1h": 222.9836458072
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2559.3524,
+        "vol24": 222.9836458072
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "Di5hgdwqaJVRNNmR8JjkqxKpfs886PLNjKigNDEeh2W5": {
+      "mint": "Di5hgdwqaJVRNNmR8JjkqxKpfs886PLNjKigNDEeh2W5",
+      "sym": "QSTARK",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "FMEVX1fYGrxowUPXAigmXti1S15WjpmtD1NDTJSxmKqC",
+      "born": 1796386934,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005996643484
+      },
+      "grad": 1796386934,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.014708131561208204,
+        "vol24": 30539.7878694818
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "DmkEz4HPJBBHUzaw7mPqwnPcUMPc6bwQLD9YMk3uEb2f": {
+      "mint": "DmkEz4HPJBBHUzaw7mPqwnPcUMPc6bwQLD9YMk3uEb2f",
+      "sym": "PANDA",
+      "img": "https://assets.geckoterminal.com/3xc3y3s8yr3zvu3u8jdsdck67khz",
+      "dex": "meteora-dbc",
+      "pool": "HDY3g3V6VBq1RjkgjWemGL8yhPry3XPaXRKoLbZ1xmRq",
+      "born": 1796387151,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03312580177
+      },
+      "grad": 1796387151,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.001177089585668368,
+        "vol24": 74168.922881366
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "DoXCZJszBvST1sW4LH8om2PipNoGc1uCzW7Fyyvsr46y": {
+      "mint": "DoXCZJszBvST1sW4LH8om2PipNoGc1uCzW7Fyyvsr46y",
+      "sym": "ZZQ",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "4ZbhSNyUmc33wvEyBemYUjqTDVmepuwF5YEegAoMJxoV",
+      "born": 1796387297,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1717.7597,
+        "tx1h": 1,
+        "vol1h": 49.5021946211
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1703.35627191643,
+        "vol24": 98.0173687083
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DpivMGiNAgagaJVejXYrmbwHmYSFCefQ4egq51NtvKWY": {
+      "mint": "DpivMGiNAgagaJVejXYrmbwHmYSFCefQ4egq51NtvKWY",
+      "sym": "FAXWP",
+      "img": "https://assets.geckoterminal.com/j5biq5i25imk4ac1dtnfkjgs5i7m",
+      "dex": "pump-fun",
+      "pool": "Ayjt2yi8GXyxjznQ5MiMUoLH3SbJTAKyM67gzdx85iqf",
+      "born": 1796387453,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1480.2472,
+        "tx1h": 1,
+        "vol1h": 2.0033494217
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1468.5648929253566,
+        "vol24": 3.9899322243
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "DqsXuZB6x9zDihaTrPnkmPLA9m2S6KQ5nT3LNnHzpump": {
+      "mint": "DqsXuZB6x9zDihaTrPnkmPLA9m2S6KQ5nT3LNnHzpump",
+      "sym": "Jenson 6",
+      "img": "https://assets.geckoterminal.com/zup26hqcnd10d37d1c9ct55qw66z",
+      "dex": "pump-fun",
+      "pool": "J4TVPNzNKksQXLLn7BidwSNxKGj215SghJ6SuXqhpN28",
+      "born": 1796394173,
+      "seen": 1796394220,
+      "m0": {
+        "res": 201.2284,
+        "tx1h": 26,
+        "vol1h": 106.1579733241
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 201.2284,
+        "vol24": 106.1579733241
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "DuacYebh9JhJ68TVMoEEzSDf2fND5x3oF4y8F1sSf21z": {
+      "mint": "DuacYebh9JhJ68TVMoEEzSDf2fND5x3oF4y8F1sSf21z",
+      "sym": "PANDA",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "Eaugb9J64W1rFnTymvmXooun9odoBkfxyrwLq8JgQgbB",
+      "born": 1796387052,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.006009525446
+      },
+      "grad": 1796387052,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.03220177277723245,
+        "vol24": 48422.7996480497
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "E3uDGrCsa4PSkH952vGUg4fC178tnwSUTYkiC7znpump": {
+      "mint": "E3uDGrCsa4PSkH952vGUg4fC178tnwSUTYkiC7znpump",
+      "sym": "OMFG",
+      "img": "https://assets.geckoterminal.com/9l3bf4hq36rpa3xv4cg3u0vmtywf",
+      "dex": "pump-fun",
+      "pool": "BvJaGAkTrRGjU8T421mTPS57z5SsMzACbTQEJa1qjdTq",
+      "born": 1796394170,
+      "seen": 1796394220,
+      "m0": {
+        "res": 599.1099,
+        "tx1h": 29,
+        "vol1h": 91.8753520697
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 599.1099,
+        "vol24": 91.8753520697
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "E67Pq3sRAYy56CgnTVgvBKh6MorTjriUDUbqJwptzcFn": {
+      "mint": "E67Pq3sRAYy56CgnTVgvBKh6MorTjriUDUbqJwptzcFn",
+      "sym": "meru",
+      "dex": "stonkfun",
+      "pool": "HBVG8LiEQGE8NzvHHbgmYuwQpovUaZZQ1uUAAA4dXpJg",
+      "born": 1796346929,
+      "seen": 1796349570,
+      "m0": {
+        "res": 2832.9626,
+        "tx1h": 220,
+        "vol1h": 10312.1346678644
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2036.082487466842,
+        "vol24": 11741.3219311112
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/tbpksamwvozdh3n26zjzwcsmvrkx"
+    },
+    "E6aFtwgtBvAJ3eheXov4nfBh9wZR8A7uq5Ytr8TAKbYL": {
+      "mint": "E6aFtwgtBvAJ3eheXov4nfBh9wZR8A7uq5Ytr8TAKbYL",
+      "sym": "Jordglob",
+      "dex": "meteora-dbc",
+      "pool": "CYKWF2f31xtrPiesK7k9kTFXLYSCVwsb8ETY8ypbMfm6",
+      "born": 1796349086,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03427902365
+      },
+      "grad": 1796349086,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.15290266634724195,
+        "vol24": 1217287.89650519
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/rwld3l24eal9z0l972t2iccrpbop"
+    },
+    "E8Hwg4XYxXQ2AwVhiFy2ZfShVSs9UNLScdzdzf9upump": {
+      "mint": "E8Hwg4XYxXQ2AwVhiFy2ZfShVSs9UNLScdzdzf9upump",
+      "sym": "Rich",
+      "dex": "pump-fun",
+      "pool": "9uNDbj5f6BRcPZufUw4741TcFQbFbZZqidSqK4WyYUXX",
+      "born": 1796377043,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1300.445,
+        "tx1h": 9,
+        "vol1h": 50.7568402627
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 4921.901271871737,
+        "vol24": 224.7329724628
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/821v3lu6rdmq4jv0tuu7ossothgo"
+    },
+    "EKZe9BKEQ8ozbTiCrBXkG4akFJTbc75gAQM7mP6FfNYB": {
+      "mint": "EKZe9BKEQ8ozbTiCrBXkG4akFJTbc75gAQM7mP6FfNYB",
+      "sym": "ՍՏⅮТ",
+      "dex": "meteora-dbc",
+      "pool": "87sPphWH6kEruyHgkRC7jyMujLJjphi9Pc4xxvcbhfQu",
+      "born": 1796348837,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0.1722,
+        "tx1h": 12,
+        "vol1h": 0.07452862473
+      },
+      "grad": 1796352271,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.2892147325707341,
+        "vol24": 42.00423019116
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/dvb6pl9mgic6ody5y3zfs5hr7up3"
+    },
+    "EQCg64v8nyiyH5tzWqbJ9H3q8NhouTXtusjgB3TpdJnf": {
+      "mint": "EQCg64v8nyiyH5tzWqbJ9H3q8NhouTXtusjgB3TpdJnf",
+      "sym": "SI",
+      "dex": "raydium-launchlab",
+      "pool": "C25BRos4W33rsUpH5vGdpRdDNqLPHSBA5VMYhZDH2Nfm",
+      "born": 1796347215,
+      "seen": 1796349570,
+      "m0": {
+        "res": 614.081,
+        "tx1h": 231,
+        "vol1h": 547.1402640356
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 614.321224861585,
+        "vol24": 547.1402640356
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/gvzi2rivkk3j7os80h5ytdytn0ac"
+    },
+    "Eiq5ys9vNwraj4EgjXDcRzerTEoxpg3UbQj4jqXYdPTR": {
+      "mint": "Eiq5ys9vNwraj4EgjXDcRzerTEoxpg3UbQj4jqXYdPTR",
+      "sym": "Qore",
+      "img": "https://assets.geckoterminal.com/ok3xnrn7tgd6uml6ajda7aep2l4v",
+      "dex": "raydium-launchlab",
+      "pool": "EnwC6JH9PF7gYaQib67NYQYfxbrinqyZ7gygjjKi4FU6",
+      "born": 1796393826,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1903.0895,
+        "tx1h": 21,
+        "vol1h": 475.4243212077
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1903.0895,
+        "vol24": 475.4243212077
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "EkdUMebxg6Q82Q2jXYgqiUqA9xRMJW7S6MvepiB4pump": {
+      "mint": "EkdUMebxg6Q82Q2jXYgqiUqA9xRMJW7S6MvepiB4pump",
+      "sym": "ULTRA",
+      "dex": "pump-fun",
+      "pool": "59jwsQe46bczLcdaWZVeiLQcMSAPKMWR45uNpLpxA4fc",
+      "born": 1796349486,
+      "seen": 1796349570,
+      "m0": {
+        "res": 5707.0314,
+        "tx1h": 34,
+        "vol1h": 101.7434081923
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 5707.034459139689,
+        "vol24": 101.7434081923
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/vo1y1sxbr4rp2fxnfy202ire7csq"
+    },
+    "EtG7kKD2YfjLWLk8oLjtK4vBe54Y4ZmNxVAFw7Mppump": {
+      "mint": "EtG7kKD2YfjLWLk8oLjtK4vBe54Y4ZmNxVAFw7Mppump",
+      "sym": "DOOROC",
+      "img": "https://assets.geckoterminal.com/jjnnxq07azjz05yn0tlinu80wwdp",
+      "dex": "pump-fun",
+      "pool": "3RiouoSjKUN1uS7jXNMTBdx3hBpPPL6iF7SbAhuteR3d",
+      "born": 1796387501,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1419.0842,
+        "tx1h": 44,
+        "vol1h": 238.3915493879
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1417.39838214092,
+        "vol24": 238.3915493879
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "F6Mj7Pb8H48LVGyCpgszbp7V3iNH9znWkAfvSUPapump": {
+      "mint": "F6Mj7Pb8H48LVGyCpgszbp7V3iNH9znWkAfvSUPapump",
+      "sym": "SUSHI",
+      "img": "https://assets.geckoterminal.com/b2pk9h0hiochojjcl0xubtk48jl1",
+      "dex": "pump-fun",
+      "pool": "7zNM4ZewSAnAJpMX4Ahgsydd9T6aMgWk2nySQUt6smG2",
+      "born": 1796394157,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1483.9264,
+        "tx1h": 3,
+        "vol1h": 226.1922768722
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1483.9264,
+        "vol24": 226.1922768722
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "FE7kQ5HFcFYWqtFUmtRdpCYxTm491NZpAVRcgjxjbERD": {
+      "mint": "FE7kQ5HFcFYWqtFUmtRdpCYxTm491NZpAVRcgjxjbERD",
+      "sym": "Eloncat",
+      "img": null,
+      "dex": "stonkfun",
+      "pool": "GwnARwSBHJFnddwRxJE1yw9iMeqGjU8KCv7hLfrGFPDs",
+      "born": 1796384222,
+      "seen": 1796387578,
+      "m0": {
+        "res": 20238.3093,
+        "tx1h": 1,
+        "vol1h": 0.6713948837
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 20326.553490425475,
+        "vol24": 0.6713948837
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "FEHEju3csjQCtQFPvPPxwMe3NcdDBnJhdRk6wbVKnSAY": {
+      "mint": "FEHEju3csjQCtQFPvPPxwMe3NcdDBnJhdRk6wbVKnSAY",
+      "sym": "MOTION",
+      "img": "https://assets.geckoterminal.com/erekvbbztm2geiq7c9a5fk94yb5m",
+      "dex": "raydium-launchlab",
+      "pool": "ZyCsXPpUG28YhweC6XbHr9GazWMauFBchoN3uQ1Q9rb",
+      "born": 1796394047,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1077.68,
+        "tx1h": 60,
+        "vol1h": 2357.1655474155
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1077.68,
+        "vol24": 2357.1655474155
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "FLqZ9Jju48BM5RxMn9QcKpnyiy9xA2spDQ9L2uKsZX33": {
+      "mint": "FLqZ9Jju48BM5RxMn9QcKpnyiy9xA2spDQ9L2uKsZX33",
+      "sym": "PQC",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "4zKe6oucBEMcJGqxLXkZKs8gkBqvC7SKgQEXjyFKJP9Y",
+      "born": 1796386860,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005994934793
+      },
+      "grad": 1796386860,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.002185391164694972,
+        "vol24": 237875.398861584
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "FX2GGybwz2isU2wABQ74ULEyjBgVgVqV3pewmncGPVs1": {
+      "mint": "FX2GGybwz2isU2wABQ74ULEyjBgVgVqV3pewmncGPVs1",
+      "sym": "zero",
+      "dex": "stonkfun",
+      "pool": "GgfHJFcWXyxB61Kyt3CT49rZhvJuBLatYTEVuSoZbd2A",
+      "born": 1796373835,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1910.5412,
+        "tx1h": 478,
+        "vol1h": 11967.9150470904
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1950.4189198932488,
+        "vol24": 11968.1236300795
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/q42s6qobrkjlqw48p7vrk2s0x8mf"
+    },
+    "FZJUQoZLpbVukoU8a6FrJ5dUm6zwMP6Nw9mPszg9oT6S": {
+      "mint": "FZJUQoZLpbVukoU8a6FrJ5dUm6zwMP6Nw9mPszg9oT6S",
+      "sym": "Jellykit",
+      "dex": "meteora-dbc",
+      "pool": "3wX5afJiDPxhgMLkHD1dxBQBLmf1eH5M9o1MC7QB7K1r",
+      "born": 1796376111,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 9,
+        "vol1h": 801.325872143
+      },
+      "grad": 1796376192,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.4760441317614612,
+        "vol24": 8004.3808047115
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      }
+    },
+    "Fc5foHqCjUm1zkiJhhpp2M6tqnewBAxbkhvt47WZkYTQ": {
+      "mint": "Fc5foHqCjUm1zkiJhhpp2M6tqnewBAxbkhvt47WZkYTQ",
+      "sym": "BOOGIE",
+      "img": "https://assets.geckoterminal.com/hzzf07j6192ee35qmpkaug4b9nq0",
+      "dex": "meteora-dbc",
+      "pool": "588ipCr1MfJ8T5GMee91HP7jXf3GzEHzfXo5T8YSUNEd",
+      "born": 1796386845,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.03318923627
+      },
+      "grad": 1796386845,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.28550663992876507,
+        "vol24": 1690690.36191262
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "FqnNjisWeMdZA9JunLnN77oukrbT1FQpAB3FNYLvpump": {
+      "mint": "FqnNjisWeMdZA9JunLnN77oukrbT1FQpAB3FNYLvpump",
+      "sym": "sol",
+      "dex": "pump-fun",
+      "pool": "F2wuw7C4wKRh2vHL1kC9av9Rg2bDs8dR1VgQygnvMjeD",
+      "born": 1796349510,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1534.456,
+        "tx1h": 1,
+        "vol1h": 10.0742214527
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 6.38752798772419,
+        "vol24": 342.2580617742
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/5pw15akven0xqbnjjbujlmoabjiz"
+    },
+    "G1WCbJpgAonHoe46azuASMvD5y2idXojXz1S27sxMgJn": {
+      "mint": "G1WCbJpgAonHoe46azuASMvD5y2idXojXz1S27sxMgJn",
+      "sym": "JESUS",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "GiZgyo4rymt6gcGxDKHBxdWdSdFVMSgiqquaKqga7GxF",
+      "born": 1796394134,
+      "seen": 1796394220,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.00590281489
+      },
+      "grad": 1796394134,
+      "chk": 1796394220,
+      "last": {
+        "res": 0,
+        "vol24": 0.00590281489
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "G4Lr1zaUVn7TS4b5KbKXX9Kt37VH14i1cmYtHxqkUjyx": {
+      "mint": "G4Lr1zaUVn7TS4b5KbKXX9Kt37VH14i1cmYtHxqkUjyx",
+      "sym": "MRV",
+      "img": "https://assets.geckoterminal.com/hnlp8se2wg9en3t6xok953n3wjv2",
+      "dex": "stonkfun",
+      "pool": "56e3EiKuuM6cU21tUCj3g5MUwQuScuTsHbqnTkv9FtW4",
+      "born": 1796386944,
+      "seen": 1796387578,
+      "m0": {
+        "res": 2413.0696,
+        "tx1h": 6,
+        "vol1h": 347.1419371531
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2112.4847648616865,
+        "vol24": 347.974752116
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "GB11fqo7ULub4Us6VHpXkXiAEUi1V2iijYn71hotbWwY": {
+      "mint": "GB11fqo7ULub4Us6VHpXkXiAEUi1V2iijYn71hotbWwY",
+      "sym": "HWOLF",
+      "img": "https://assets.geckoterminal.com/nds5np2qe2ltjsjpwsq5ois45top",
+      "dex": "raydium-launchlab",
+      "pool": "9GUteovovkAYSHrxAUAqwNxkaUwS3TZVfQN6oVJxemLf",
+      "born": 1796386002,
+      "seen": 1796387578,
+      "m0": {
+        "res": 2561.0441,
+        "tx1h": 33,
+        "vol1h": 1278.3733730896
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2292.386599854854,
+        "vol24": 1316.9241626627
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "GBeTGx3CKbNiLeQ4YhqgJD8QsFB3P7tBPpmp5EnJ8WZn": {
+      "mint": "GBeTGx3CKbNiLeQ4YhqgJD8QsFB3P7tBPpmp5EnJ8WZn",
+      "sym": "PANDA",
+      "img": "https://assets.geckoterminal.com/68zezavq7nbnhvqc9e7u1e8v47bj",
+      "dex": "meteora-dbc",
+      "pool": "4APxRWjGRhNUkTtr6hcaTeBtQSSA6Ect9GEGnpswwkqg",
+      "born": 1796387359,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.0332808685
+      },
+      "grad": 1796387359,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.27786501198259017,
+        "vol24": 380455.035328073
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "GWMXL2xH5Jsx9vtNKj6B8Y9Mp2wdWcWUeH9FvPSRU7V4": {
+      "mint": "GWMXL2xH5Jsx9vtNKj6B8Y9Mp2wdWcWUeH9FvPSRU7V4",
+      "sym": "zero",
+      "dex": "stonkfun",
+      "pool": "5PsLZRVh8xhUrXffZ3yXXW9KomypHiUJVJWZM6g6V3dQ",
+      "born": 1796373691,
+      "seen": 1796377082,
+      "m0": {
+        "res": 2161.3958,
+        "tx1h": 2,
+        "vol1h": 655.325601615
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 2149.886583472244,
+        "vol24": 655.325601615
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/urb9d6pzlvdvph6lg9ecenao8ky9"
+    },
+    "GZBH1spkuz1ghCa11GLEqAebRSvUXLNSpSpP1hF18tnr": {
+      "mint": "GZBH1spkuz1ghCa11GLEqAebRSvUXLNSpSpP1hF18tnr",
+      "sym": "QI",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "3CqZawUP8211ALeLK2qU1tFZoaP3QyJWnc8LxxB1zY74",
+      "born": 1796394182,
+      "seen": 1796394220,
+      "m0": {
+        "res": 30802.8102,
+        "tx1h": 5,
+        "vol1h": 524.0472572644
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 30802.8102,
+        "vol24": 524.0472572644
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "GhEGHcqLsRkHwjFvPpEn2eWQQ7SmKbkibDDiYAASpump": {
+      "mint": "GhEGHcqLsRkHwjFvPpEn2eWQQ7SmKbkibDDiYAASpump",
+      "sym": "Bip",
+      "dex": "pump-fun",
+      "pool": "H2bF3BU9eSectyoWSufjspgVLYUbeQ3EiL5bW77a7PZr",
+      "born": 1796377025,
+      "seen": 1796377082,
+      "m0": {
+        "res": 300.2427,
+        "tx1h": 23,
+        "vol1h": 131.1693182219
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 281.7601548286333,
+        "vol24": 143.5407094407
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/y2auq1m0j7ti13p4xayuztgujv0y"
+    },
+    "GnHBFdjVn5keJgbwzGtNaZfG5uw4eBz6X1P1FunWpump": {
+      "mint": "GnHBFdjVn5keJgbwzGtNaZfG5uw4eBz6X1P1FunWpump",
+      "sym": "INCOGNITO",
+      "img": "https://assets.geckoterminal.com/b8dhv6s47647nbw3aoi02llgb40v",
+      "dex": "pump-fun",
+      "pool": "oVMzjbFWHkn9c1q5SjQjAinmg9WFZRyNPZPNtxEGPmd",
+      "born": 1796394156,
+      "seen": 1796394220,
+      "m0": {
+        "res": 1516.3866,
+        "tx1h": 7,
+        "vol1h": 115.1624161105
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1516.3866,
+        "vol24": 115.1624161105
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "GxUjXKaz62yGY8MF2Y36n4xvE5aSUj5GjySK4yetdWfQ": {
+      "mint": "GxUjXKaz62yGY8MF2Y36n4xvE5aSUj5GjySK4yetdWfQ",
+      "sym": "NOMOJI",
+      "dex": "meteora-dbc",
+      "pool": "237n9pCBcrpDzTkRRjMCfE3wS6qgKdGixGg3eJ6wRnSv",
+      "born": 1796349091,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0.0276,
+        "tx1h": 1,
+        "vol1h": 0.006182589436
+      },
+      "grad": 1796349091,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.05379135322738042,
+        "vol24": 185530.216897349
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      }
+    },
+    "H3qk3zbBa1irJSJzhCfrUXXaCsJrEWwGA4zpe1u9b18R": {
+      "mint": "H3qk3zbBa1irJSJzhCfrUXXaCsJrEWwGA4zpe1u9b18R",
+      "sym": "PANDA",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "AkuEfqLhHnsTEj6Z8EQL2vteFm91iEyYpk4fNQnMEEKQ",
+      "born": 1796387387,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.006001096863
+      },
+      "grad": 1796387387,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.046063289737556364,
+        "vol24": 60733.4829694878
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "HDepzEWzobtdwuezoySXy9SXi8qb4xEspmjPp1znbonk": {
+      "mint": "HDepzEWzobtdwuezoySXy9SXi8qb4xEspmjPp1znbonk",
+      "sym": "BUNZY",
+      "dex": "letsbonk-fun",
+      "pool": "GpcL63kvLmBz8f8YjpLTUwBj73jCPhV56Y1VJ5kuLfWE",
+      "born": 1796346178,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1922.4451,
+        "tx1h": 4,
+        "vol1h": 168.0276923628
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1933.4274151281,
+        "vol24": 168.0276923628
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "HDz3sZTGbF6ymxwbV4oTM5QBSPiKagt6w6MpGaa7pump": {
+      "mint": "HDz3sZTGbF6ymxwbV4oTM5QBSPiKagt6w6MpGaa7pump",
+      "sym": "Milton",
+      "dex": "pump-fun",
+      "pool": "7kyHPJ5hqTSYyenas1uWJYgRFyZkjhn4zcPXsBCffzGq",
+      "born": 1796377039,
+      "seen": 1796377082,
+      "m0": {
+        "res": 2088.4461,
+        "tx1h": 30,
+        "vol1h": 1134.4299434707
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1628.929549325131,
+        "vol24": 3897.6276464493
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/vfc4b20d436i532n5i3iscr9da5f"
+    },
+    "HFH1sUmYCYN8tFVskc3HWfGefrazaEMvA1oFqqyEQNhC": {
+      "mint": "HFH1sUmYCYN8tFVskc3HWfGefrazaEMvA1oFqqyEQNhC",
+      "sym": "MUSK",
+      "img": null,
+      "dex": "stonkfun",
+      "pool": "AAaKT9W1wTRS9zEodZTM827te6WpiZ49hw2W9CyzCve",
+      "born": 1796386142,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1948.5846,
+        "tx1h": 13,
+        "vol1h": 553.7416627434
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1910.5725260414542,
+        "vol24": 553.7416627434
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": {
+      "mint": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+      "sym": "Suzy",
+      "img": "https://assets.geckoterminal.com/m7sg86cifn4j160j6zjeag93oqmj",
+      "dex": "pump-fun",
+      "pool": "GDqxVwLACwPuNXjGrgEB6bVjJq7BVdG3obQKeP9e8iBd",
+      "born": 1796387450,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 4,
+        "vol1h": 5673.3409944973
+      },
+      "grad": 1796387450,
+      "chk": 1796394220,
+      "last": {
+        "res": 23822.596864116662,
+        "vol24": 1387172.89468227
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "HTfVGYfGK1Zwpz2R4fymtLfUKG6ePEsNFXsmoSBUpump": {
+      "mint": "HTfVGYfGK1Zwpz2R4fymtLfUKG6ePEsNFXsmoSBUpump",
+      "sym": "corp",
+      "img": "https://assets.geckoterminal.com/8vyp0vd90ein255wz8spy3hz2fdu",
+      "dex": "pump-fun",
+      "pool": "7VyH5UmNQU2sZ2hsBLGSD5BUoMuCooxChV3Fxx93WWpR",
+      "born": 1796387505,
+      "seen": 1796387578,
+      "m0": {
+        "res": 115.6951,
+        "tx1h": 28,
+        "vol1h": 136.4876235912
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 115.54133413220949,
+        "vol24": 136.4876235912
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "HWR7EPGeZwB2yyyS6jkWmqagwQG53j1KzMsDryJ2qtFy": {
+      "mint": "HWR7EPGeZwB2yyyS6jkWmqagwQG53j1KzMsDryJ2qtFy",
+      "sym": "Jordglob",
+      "dex": "meteora-dbc",
+      "pool": "64QNUKKB76LbZewi8uKsiQP7fK5BzAvada9DD3vCdB9Z",
+      "born": 1796348697,
+      "seen": 1796349570,
+      "m0": {
+        "res": 0,
+        "tx1h": 283,
+        "vol1h": 1465.466387477
+      },
+      "grad": 1796348781,
+      "chk": 1796387578,
+      "last": {
+        "res": 0.5861365539572788,
+        "vol24": 13115.8276458198
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/8z7898yiylmhf3g03zrhkfi70ij2"
+    },
+    "HyihrQFGJjCF7z6G8f9x9ibjGrbW6T7CnUuuDEKcpump": {
+      "mint": "HyihrQFGJjCF7z6G8f9x9ibjGrbW6T7CnUuuDEKcpump",
+      "sym": "fsip",
+      "img": "https://assets.geckoterminal.com/9x9uf6x2030844phg9vg9mta0kii",
+      "dex": "pump-fun",
+      "pool": "5cvcsA4wNKX9a4Ka4uNjZCNQ8Zi89wzwv4cbRa7JaH96",
+      "born": 1796387478,
+      "seen": 1796387578,
+      "m0": {
+        "res": 283.2866,
+        "tx1h": 44,
+        "vol1h": 197.6705716986
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 3.358339862534307,
+        "vol24": 728.348767536
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "J8o9C3KGGkfDfYu6CPh3tMpmm1ivPjpDYmaShAxLXBU": {
+      "mint": "J8o9C3KGGkfDfYu6CPh3tMpmm1ivPjpDYmaShAxLXBU",
+      "sym": "QSTARK",
+      "img": null,
+      "dex": "meteora-dbc",
+      "pool": "BmLq6RZXyDkpaGCbHGWBzHsgb1iHEpCZSvZCHAKFMycW",
+      "born": 1796386849,
+      "seen": 1796387578,
+      "m0": {
+        "res": 0,
+        "tx1h": 1,
+        "vol1h": 0.005989219188
+      },
+      "grad": 1796386849,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.005154128544454919,
+        "vol24": 625149.769756273
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "PCvpu8AxKzacJQ9n2ZD1aCfZ5QeDDxZng44hvWCpump": {
+      "mint": "PCvpu8AxKzacJQ9n2ZD1aCfZ5QeDDxZng44hvWCpump",
+      "sym": "Billy",
+      "dex": "pump-fun",
+      "pool": "3fg6KN6a8Cty7x7QYWKXRu8zRLZJgjhzXNuBCDE6Sob1",
+      "born": 1796377020,
+      "seen": 1796377082,
+      "m0": {
+        "res": 1563.1653,
+        "tx1h": 30,
+        "vol1h": 1432.5966585391
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1469.8340920243936,
+        "vol24": 1523.3093754148
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/xubja6nwdpz30jyz3vol1rndfhue"
+    },
+    "QKJYPuH1WtLZjy11LCkkSB8ikzfXT8LTsCJhgHicCsG": {
+      "mint": "QKJYPuH1WtLZjy11LCkkSB8ikzfXT8LTsCJhgHicCsG",
+      "sym": "QC",
+      "dex": "raydium-launchlab",
+      "pool": "9kE8eaxM7z6vzN1YBWPAwLED2wRqTCTWBMU9J6rRXyaP",
+      "born": 1796347896,
+      "seen": 1796349570,
+      "m0": {
+        "res": 10368.4628,
+        "tx1h": 1,
+        "vol1h": 0.006912762338
+      },
+      "grad": null,
+      "chk": 1796387578,
+      "last": {
+        "res": 10404.303089488962,
+        "vol24": 0.006912762338
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796377082
+        }
+      },
+      "img": "https://assets.geckoterminal.com/9r5c1gw1q1ivi7uj9re8mnmxzfps"
+    },
+    "Wbfw48VnVFV4hnypAa7Zgck8E9z1YyU53xxujzZpkz9": {
+      "mint": "Wbfw48VnVFV4hnypAa7Zgck8E9z1YyU53xxujzZpkz9",
+      "sym": "FOX",
+      "img": "https://assets.geckoterminal.com/074zk6oxg2hfiitv0fam8gcgulld",
+      "dex": "meteora-dbc",
+      "pool": "HnquoAr2zGHfS4husxUfFrAoxDa9FGgGNybpkeLUDLmA",
+      "born": 1796394173,
+      "seen": 1796394220,
+      "m0": {
+        "res": 25743.4219,
+        "tx1h": 8,
+        "vol1h": 854.8978399528
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 25743.4219,
+        "vol24": 854.8978399528
+      },
+      "d": {
+        "strict": {
+          "k": 0,
+          "dead": null
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "eFLTj5y6vDZ2K2S17TkhURQBP2jyzC4gDjfNZ2Ppump": {
+      "mint": "eFLTj5y6vDZ2K2S17TkhURQBP2jyzC4gDjfNZ2Ppump",
+      "sym": "$AURA",
+      "dex": "pump-fun",
+      "pool": "8rhHpcCG53F4x1VikjcigUiCqvMymXsZ51MbjiQSNfYi",
+      "born": 1796377054,
+      "seen": 1796377082,
+      "m0": {
+        "res": 243.2219,
+        "tx1h": 22,
+        "vol1h": 10.0679003264
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 3.1054435764481774,
+        "vol24": 62.9937403641
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/rp5ach8jip4rm2fhmsxommq5i8mx"
+    },
+    "ikMQsn37y3qqJATcK3UXMJ4Jw6rqsqQQX1YV8ySpump": {
+      "mint": "ikMQsn37y3qqJATcK3UXMJ4Jw6rqsqQQX1YV8ySpump",
+      "sym": "Coca-Cola",
+      "img": "https://assets.geckoterminal.com/32dxmshgh33q1qraykrt69749xvx",
+      "dex": "pump-fun",
+      "pool": "2cHFDP9gZojgxnpBTV9yHptnTaxstA4WFeUQLkPpBMSp",
+      "born": 1796387490,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1494.3158,
+        "tx1h": 11,
+        "vol1h": 308.3756951824
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1484.4357522624837,
+        "vol24": 313.1802866626
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "nZVA16QxfcjRjJTsms8cRscbS2hzDA6XnNXJ9iUDqFq": {
+      "mint": "nZVA16QxfcjRjJTsms8cRscbS2hzDA6XnNXJ9iUDqFq",
+      "sym": "MCBTE",
+      "dex": "meteora-dbc",
+      "pool": "EWxpae1J6p1NhFtt3kHr3QmmTQTikzAQRrYb31n6smmq",
+      "born": 1796376333,
+      "seen": 1796377082,
+      "m0": {
+        "res": 0,
+        "tx1h": 17,
+        "vol1h": 807.6297756743
+      },
+      "grad": 1796377029,
+      "chk": 1796394220,
+      "last": {
+        "res": 0.3282018799379303,
+        "vol24": 13282.7872079797
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "default": {
+          "k": 1,
+          "dead": 1796387578
+        },
+        "loose": {
+          "k": 1,
+          "dead": 1796387578
+        }
+      },
+      "img": "https://assets.geckoterminal.com/za82v5a05oph4qntl67ghqdh4ypm"
+    },
+    "ohpPHzcaVsUXYD1MCLQBjfa8B5QpuLV2wGttAQ4MEME": {
+      "mint": "ohpPHzcaVsUXYD1MCLQBjfa8B5QpuLV2wGttAQ4MEME",
+      "sym": "2027",
+      "img": "https://assets.geckoterminal.com/tml0xl7n1c0tkvo83eeo19gxg352",
+      "dex": "raydium-launchlab",
+      "pool": "DB1gkoUWoxLLqAdCEBSSSGLn9Coybucr4tzJWVFbmjbe",
+      "born": 1796386873,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1912.5131,
+        "tx1h": 5,
+        "vol1h": 1.0682889659
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1909.6667858666794,
+        "vol24": 1.0682889659
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        }
+      }
+    },
+    "r4EAA3F7znjAeH845uUSNMmP3YsNCFpRcDc1n2Ubonk": {
+      "mint": "r4EAA3F7znjAeH845uUSNMmP3YsNCFpRcDc1n2Ubonk",
+      "sym": "PRITZY",
+      "dex": "letsbonk-fun",
+      "pool": "1zwZys4KjHU4nNMdvw8V5F5iEBGJtviDYkGYAEU3X1M",
+      "born": 1796346733,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1908.9184,
+        "tx1h": 4,
+        "vol1h": 144.5990488947
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1904.576576865,
+        "vol24": 144.5990488947
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/puyu64zfud937wpejboxe6c4bbye"
+    },
+    "tv171eq9TJmiQZZeSspJZVcjS3RpUCZW9EE5U6Se5n3": {
+      "mint": "tv171eq9TJmiQZZeSspJZVcjS3RpUCZW9EE5U6Se5n3",
+      "sym": "POO",
+      "img": "https://assets.geckoterminal.com/iqrdci1dh6hazgv9kgs462u27b3r",
+      "dex": "stonkfun",
+      "pool": "GpHfqQF6kSCe42XrWqrLf9T886nr9THfSw2qXiWHcXCL",
+      "born": 1796386649,
+      "seen": 1796387578,
+      "m0": {
+        "res": 1879.6575,
+        "tx1h": 13,
+        "vol1h": 45.7337493687
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1874.953270642174,
+        "vol24": 45.7337493687
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "default": {
+          "k": 1,
+          "dead": null,
+          "firstDeadAt": 1796394220
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      }
+    },
+    "yVJ7vksF7VkkCAZz3A7zHFpe711zJWLiPxV6AeYbAhZ": {
+      "mint": "yVJ7vksF7VkkCAZz3A7zHFpe711zJWLiPxV6AeYbAhZ",
+      "sym": "QPUTE",
+      "dex": "raydium-launchlab",
+      "pool": "4fqaXJXDKNaM9LHejczcPuMPJVFPgBGqozNraAjNtJJS",
+      "born": 1796347139,
+      "seen": 1796349570,
+      "m0": {
+        "res": 1886.4544,
+        "tx1h": 72,
+        "vol1h": 3624.2213120457
+      },
+      "grad": null,
+      "chk": 1796394220,
+      "last": {
+        "res": 1825.59337200235,
+        "vol24": 3624.7504211342
+      },
+      "d": {
+        "strict": {
+          "k": 1,
+          "dead": 1796377082
+        },
+        "default": {
+          "k": 0,
+          "dead": null
+        },
+        "loose": {
+          "k": 0,
+          "dead": null
+        }
+      },
+      "img": "https://assets.geckoterminal.com/pt4zfgl8e91j70hke28gvfpdd1xm"
     }
   }
 }
