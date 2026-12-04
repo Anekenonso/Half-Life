@@ -11,6 +11,7 @@ import type { StrikeState } from './alive';
 export interface TokenRecord {
   mint: string;
   sym: string | null;
+  img?: string | null;
   dex: string;
   pool: string;
   born: number;

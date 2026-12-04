@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import type { ParsedTokenInfo } from '@/lib/coingecko';
 import type { PresetKey } from '@/lib/config';
 import type { TokenDetail } from '@/lib/stats';
 import { formatAgeHours, formatUsd } from '@/lib/format';
+import { TokenAvatar } from './TokenAvatar';
 
 interface TokenDrawerProps {
   mint: string | null;
@@ -27,12 +29,17 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
   const [result, setResult] = useState<{
     key: string;
     detail: TokenDetail | null;
+    liveInfo: ParsedTokenInfo | null;
+    liveStatus: 'ok' | 'unavailable' | 'error';
     error: string | null;
   } | null>(null);
   const [copied, setCopied] = useState(false);
 
   const loading = requestKey !== null && result?.key !== requestKey;
   const detail = requestKey !== null && result?.key === requestKey ? result.detail : null;
+  const liveInfo = requestKey !== null && result?.key === requestKey ? result.liveInfo : null;
+  const liveStatus =
+    requestKey !== null && result?.key === requestKey ? result.liveStatus : 'unavailable';
   const error = requestKey !== null && result?.key === requestKey ? result.error : null;
 
   useEffect(() => {
@@ -49,12 +56,28 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
         if (!res.ok) {
           throw new Error('Could not load token details');
         }
-        const json = (await res.json()) as { token: TokenDetail };
-        setResult({ key: requestKey, detail: json.token, error: null });
+        const json = (await res.json()) as {
+          token: TokenDetail;
+          liveInfo?: ParsedTokenInfo | null;
+          liveStatus?: 'ok' | 'unavailable' | 'error';
+        };
+        setResult({
+          key: requestKey,
+          detail: json.token,
+          liveInfo: json.liveInfo ?? null,
+          liveStatus: json.liveStatus ?? 'unavailable',
+          error: null,
+        });
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setResult({ key: requestKey, detail: null, error: 'Unable to load token details.' });
+        setResult({
+          key: requestKey,
+          detail: null,
+          liveInfo: null,
+          liveStatus: 'error',
+          error: 'Unable to load token details.',
+        });
       });
 
     return () => controller.abort();
@@ -93,22 +116,29 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
         className="flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-zinc-800 bg-zinc-950 p-5 text-zinc-100 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
-          <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
-              Token Cohort Record
-            </p>
-            <h2 className="mt-1 truncate text-lg font-semibold text-zinc-100">
-              {detail?.sym ?? 'Token'}
-            </h2>
-            <div className="mt-1 flex items-center gap-2">
-              <code className="truncate font-mono text-xs text-zinc-400">{mint}</code>
-              <button
-                type="button"
-                onClick={() => copyMint(mint)}
-                className="shrink-0 rounded border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-300 hover:border-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-              >
-                {copied ? 'Copied' : 'Copy'}
-              </button>
+          <div className="flex min-w-0 items-start gap-3">
+            <TokenAvatar
+              src={liveInfo?.imageUrl ?? detail?.img}
+              symbol={liveInfo?.symbol ?? detail?.sym}
+              size="lg"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+                Token Cohort Record
+              </p>
+              <h2 className="mt-0.5 truncate text-lg font-semibold text-zinc-100">
+                {liveInfo?.symbol ?? detail?.sym ?? 'Token'}
+              </h2>
+              <div className="mt-1 flex items-center gap-2">
+                <code className="truncate font-mono text-xs text-zinc-400">{mint}</code>
+                <button
+                  type="button"
+                  onClick={() => copyMint(mint)}
+                  className="shrink-0 rounded border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-300 hover:border-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -277,6 +307,95 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                   <dd className="font-mono text-zinc-300">{formatUtcTimestamp(detail.chk)}</dd>
                 </div>
               </dl>
+
+              {/* Live Security Signals (CoinGecko Token Info) */}
+              <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                    Security Signals (Live)
+                  </p>
+                  {liveInfo?.gtVerified && (
+                    <span className="rounded bg-emerald-950/70 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                      GT Verified
+                    </span>
+                  )}
+                </div>
+
+                {liveInfo ? (
+                  <dl className="mt-2 space-y-1.5 text-xs">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">GT Score</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.gtScore !== null ? `${liveInfo.gtScore.toFixed(1)} / 100` : '—'}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">Mint Authority</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.mintAuthority ? 'Present' : 'Renounced / None'}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">Freeze Authority</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.freezeAuthority ? 'Present' : 'Renounced / None'}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">Honeypot Flag</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.isHoneypot === null
+                          ? '—'
+                          : String(liveInfo.isHoneypot)}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">Holders</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.holdersCount !== null
+                          ? liveInfo.holdersCount.toLocaleString()
+                          : '—'}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-zinc-400">Top 10 Concentration</dt>
+                      <dd className="font-mono text-zinc-200">
+                        {liveInfo.top10Pct !== null ? `${liveInfo.top10Pct.toFixed(1)}%` : '—'}
+                      </dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <p className="mt-2 text-xs text-zinc-400">
+                    {liveStatus === 'error'
+                      ? 'Live security signals temporarily unavailable.'
+                      : 'Live security data unavailable (no CoinGecko API key configured).'}
+                  </p>
+                )}
+              </div>
+
+              {/* External Links */}
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={
+                    liveInfo?.coingeckoCoinId
+                      ? `https://www.coingecko.com/en/coins/${encodeURIComponent(liveInfo.coingeckoCoinId)}`
+                      : `https://www.geckoterminal.com/solana/tokens/${encodeURIComponent(mint)}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-center text-xs font-medium text-zinc-200 hover:border-emerald-500 hover:text-emerald-300"
+                >
+                  {liveInfo?.coingeckoCoinId ? 'CoinGecko' : 'GeckoTerminal'}
+                </a>
+                <a
+                  href={`https://solscan.io/token/${encodeURIComponent(mint)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-center text-xs font-medium text-zinc-200 hover:border-emerald-500 hover:text-emerald-300"
+                >
+                  Solscan
+                </a>
+              </div>
             </>
           )}
         </div>

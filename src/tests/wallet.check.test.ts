@@ -78,6 +78,7 @@ describe('evaluateWalletHoldings', () => {
         {
           mint: 'extLaunchpadAlive',
           symbol: 'EXT',
+          imageUrl: 'https://assets.geckoterminal.com/ext.png',
           reserveUsd: 12000,
           volume24hUsd: 8500,
           graduatedAtSec: 1_700_010_000,
@@ -90,6 +91,7 @@ describe('evaluateWalletHoldings', () => {
         {
           mint: 'extDeadNonLp',
           symbol: 'DUST',
+          imageUrl: null,
           reserveUsd: 25,
           volume24hUsd: 0,
           graduatedAtSec: null,

@@ -96,6 +96,7 @@ export type SurvivorSortKey = 'age' | 'res' | 'vol24';
 export interface SurvivorRow {
   mint: string;
   sym: string | null;
+  img: string | null;
   dex: string;
   born: number;
   ageHours: number;
@@ -141,6 +142,7 @@ export function computeSurvivors(
     rows.push({
       mint: tok.mint,
       sym: tok.sym,
+      img: tok.img ?? null,
       dex: tok.dex,
       born: tok.born,
       ageHours: Math.max(0, (tok.chk - tok.born) / 3600),
@@ -182,6 +184,7 @@ export function computeSurvivors(
 export interface TokenDetail {
   mint: string;
   sym: string | null;
+  img: string | null;
   dex: string;
   pool: string;
   born: number;
@@ -251,6 +254,7 @@ export function computeTokenDetail(
   return {
     mint: tok.mint,
     sym: tok.sym,
+    img: tok.img ?? null,
     dex: tok.dex,
     pool: tok.pool,
     born: tok.born,

@@ -89,6 +89,7 @@ const TokenMultiItemSchema = z.object({
     address: z.string(),
     symbol: z.string().nullable().optional(),
     name: z.string().nullable().optional(),
+    image_url: z.string().nullable().optional(),
     total_reserve_in_usd: toNumOrNull,
     volume_usd: z
       .object({
@@ -164,6 +165,7 @@ export interface ParsedFreshPool {
   poolAddress: string;
   mint: string;
   symbol: string | null;
+  imageUrl: string | null;
   dexId: string;
   bornSec: number;
   reserveUsd: number | null;
@@ -174,11 +176,27 @@ export interface ParsedFreshPool {
 export interface ParsedTokenMetrics {
   mint: string;
   symbol: string | null;
+  imageUrl: string | null;
   reserveUsd: number | null;
   volume24hUsd: number | null;
   graduatedAtSec: number | null;
   topPoolDexIds: string[];
   hasLaunchpadDetails: boolean;
+}
+
+export interface ParsedTokenInfo {
+  mint: string;
+  name: string | null;
+  symbol: string | null;
+  imageUrl: string | null;
+  coingeckoCoinId: string | null;
+  gtScore: number | null;
+  gtVerified: boolean | null;
+  mintAuthority: string | null;
+  freezeAuthority: string | null;
+  isHoneypot: boolean | string | null;
+  holdersCount: number | null;
+  top10Pct: number | null;
 }
 
 export interface ParsedPoolGraduation {
@@ -191,6 +209,16 @@ function parseIsoSec(iso: string | null | undefined): number | null {
   if (!iso) return null;
   const ms = Date.parse(iso);
   return Number.isFinite(ms) ? Math.floor(ms / 1000) : null;
+}
+
+export function normalizeImageUrl(url: string | null | undefined): string | null {
+  if (!url || typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === 'missing.png' || trimmed.endsWith('/missing.png')) return null;
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  return null;
 }
 
 export function stripNetworkPrefix(id: string | null | undefined): string {
@@ -349,20 +377,38 @@ export class CoinGeckoClient {
     return out;
   }
 
-  async fetchTokenInfo(mint: string) {
+  async fetchTokenInfo(mint: string): Promise<ParsedTokenInfo> {
     const raw = await this.requestJson(`/onchain/networks/solana/tokens/${mint}/info`);
-    return TokenInfoResponseSchema.parse(raw).data.attributes;
+    const attrs = TokenInfoResponseSchema.parse(raw).data.attributes;
+    return {
+      mint: attrs.address,
+      name: attrs.name ?? null,
+      symbol: attrs.symbol ?? null,
+      imageUrl: normalizeImageUrl(attrs.image_url),
+      coingeckoCoinId: attrs.coingecko_coin_id ?? null,
+      gtScore: attrs.gt_score,
+      gtVerified: attrs.gt_verified ?? null,
+      mintAuthority: attrs.mint_authority ?? null,
+      freezeAuthority: attrs.freeze_authority ?? null,
+      isHoneypot: attrs.is_honeypot ?? null,
+      holdersCount: attrs.holders?.count ?? null,
+      top10Pct: attrs.holders?.distribution_percentage?.top_10 ?? null,
+    };
   }
 }
 
 export function parseMegafilterResponse(raw: unknown, fallbackDexId: string): ParsedFreshPool[] {
   const parsed = MegafilterResponseSchema.parse(raw);
-  const tokenSymbols = new Map<string, string | null>();
+  const tokenMeta = new Map<string, { symbol: string | null; imageUrl: string | null }>();
 
   for (const inc of parsed.included ?? []) {
     if (inc.type === 'token' && inc.attributes) {
       const sym = typeof inc.attributes.symbol === 'string' ? inc.attributes.symbol : null;
-      tokenSymbols.set(inc.id, sym);
+      const img =
+        typeof inc.attributes.image_url === 'string'
+          ? normalizeImageUrl(inc.attributes.image_url)
+          : null;
+      tokenMeta.set(inc.id, { symbol: sym, imageUrl: img });
     }
   }
 
@@ -376,11 +422,13 @@ export function parseMegafilterResponse(raw: unknown, fallbackDexId: string): Pa
     const buys = pool.attributes.transactions?.h1?.buys ?? null;
     const sells = pool.attributes.transactions?.h1?.sells ?? null;
     const tx1h = buys !== null && sells !== null ? buys + sells : buys ?? sells ?? null;
+    const meta = baseTokenId ? tokenMeta.get(baseTokenId) : undefined;
 
     out.push({
       poolAddress: pool.attributes.address,
       mint,
-      symbol: (baseTokenId ? tokenSymbols.get(baseTokenId) : null) ?? null,
+      symbol: meta?.symbol ?? null,
+      imageUrl: meta?.imageUrl ?? null,
       dexId: pool.relationships?.dex?.data?.id ?? fallbackDexId,
       bornSec,
       reserveUsd: pool.attributes.reserve_in_usd,
@@ -435,6 +483,7 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
     return {
       mint: tok.attributes.address,
       symbol: tok.attributes.symbol ?? null,
+      imageUrl: normalizeImageUrl(tok.attributes.image_url),
       reserveUsd,
       volume24hUsd,
       graduatedAtSec,

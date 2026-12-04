@@ -21,6 +21,7 @@ export interface WalletTokenResult {
   uiAmount: number;
   program: 'spl' | 'token-2022';
   sym: string | null;
+  img: string | null;
   dex: string | null;
   inCohort: boolean;
   isLaunchpadToken: boolean;
@@ -172,6 +173,7 @@ export function evaluateWalletHoldings(
         uiAmount: h.uiAmount,
         program: h.program,
         sym: tok.sym,
+        img: tok.img ?? null,
         dex: tok.dex,
         inCohort: true,
         isLaunchpadToken: true,
@@ -197,6 +199,7 @@ export function evaluateWalletHoldings(
         ext.topPoolDexIds.find((d) => launchpadSet.has(d) || GRADUATED_AMM_DEXES.has(d)) ??
         ext.topPoolDexIds[0] ??
         null;
+      const hasGraduatedAmm = ext.topPoolDexIds.some((d) => GRADUATED_AMM_DEXES.has(d));
       const isLaunchpadToken =
         ext.hasLaunchpadDetails ||
         ext.topPoolDexIds.some((d) => launchpadSet.has(d) || GRADUATED_AMM_DEXES.has(d));
@@ -206,6 +209,7 @@ export function evaluateWalletHoldings(
         uiAmount: h.uiAmount,
         program: h.program,
         sym: ext.symbol,
+        img: ext.imageUrl,
         dex: matchedDex,
         inCohort: false,
         isLaunchpadToken,
@@ -213,7 +217,7 @@ export function evaluateWalletHoldings(
         ageHours: null,
         res: ext.reserveUsd,
         vol24: ext.volume24hUsd,
-        graduated: ext.graduatedAtSec !== null,
+        graduated: ext.graduatedAtSec !== null || hasGraduatedAmm,
         strikes: null,
         conditional24hOdds: null,
         conditionalCohort: null,
@@ -225,6 +229,7 @@ export function evaluateWalletHoldings(
       uiAmount: h.uiAmount,
       program: h.program,
       sym: null,
+      img: null,
       dex: null,
       inCohort: false,
       isLaunchpadToken: false,

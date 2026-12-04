@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { CoinGeckoClient, type ParsedTokenInfo } from '@/lib/coingecko';
 import { getServerConfig } from '@/lib/config';
 import { loadAppRegistry } from '@/lib/registry';
 import { computeTokenDetail } from '@/lib/stats';
@@ -52,7 +53,27 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ token: detail, dataSource: source });
+    let liveInfo: ParsedTokenInfo | null = null;
+    let liveStatus: 'ok' | 'unavailable' | 'error' = cfg.coingeckoApiKey ? 'ok' : 'unavailable';
+
+    if (cfg.coingeckoApiKey) {
+      try {
+        const cg = new CoinGeckoClient(cfg.coingeckoApiKey, cfg.coingeckoApiBase);
+        liveInfo = await cg.fetchTokenInfo(mintParsed.data);
+      } catch {
+        liveStatus = 'error';
+      }
+    }
+
+    return NextResponse.json({
+      token: {
+        ...detail,
+        img: detail.img ?? liveInfo?.imageUrl ?? null,
+      },
+      liveInfo,
+      liveStatus,
+      dataSource: source,
+    });
   } catch {
     return NextResponse.json(
       { error: 'Failed to load registry', code: 'registry_unavailable' },

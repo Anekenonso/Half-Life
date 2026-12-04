@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  normalizeImageUrl,
   parseMegafilterResponse,
   parsePoolsMultiResponse,
   parseTokensMultiResponse,
@@ -19,6 +20,7 @@ describe('coingecko response parsers against recorded spike fixtures', () => {
     expect(pools[0].mint).toBeTruthy();
     expect(pools[0].bornSec).toBeGreaterThan(0);
     expect(pools[0].dexId).toBe('pump-fun');
+    expect(pools.some((p) => typeof p.imageUrl === 'string' && p.imageUrl.startsWith('https://'))).toBe(true);
   });
 
   it('parses recorded tokens/multi response and falls back to top_pools for graduated tokens', () => {
@@ -56,9 +58,14 @@ describe('coingecko response parsers against recorded spike fixtures', () => {
     expect(tokens[0]).toMatchObject({
       mint: 'MintX',
       symbol: null,
+      imageUrl: null,
       reserveUsd: null,
       volume24hUsd: null,
       graduatedAtSec: null,
     });
+    expect(normalizeImageUrl('missing.png')).toBeNull();
+    expect(normalizeImageUrl('https://assets.geckoterminal.com/abc')).toBe(
+      'https://assets.geckoterminal.com/abc'
+    );
   });
 });

@@ -2,6 +2,7 @@
 
 import type { SurvivorRow, SurvivorSortKey } from '@/lib/stats';
 import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
+import { TokenAvatar } from './TokenAvatar';
 
 interface SurvivorsTableProps {
   items: SurvivorRow[];
@@ -97,14 +98,17 @@ export function SurvivorsTable({
                         e.stopPropagation();
                         onSelectToken(row.mint);
                       }}
-                      className="text-left focus:outline-none focus-visible:underline"
+                      className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:underline"
                     >
-                      <span className="font-medium text-zinc-100">
-                        {row.sym ? row.sym : 'Unknown'}
-                      </span>
-                      <span className="ml-2 font-mono text-[11px] text-zinc-400">
-                        {truncateMint(row.mint)}
-                      </span>
+                      <TokenAvatar src={row.img} symbol={row.sym} size="sm" />
+                      <div className="min-w-0">
+                        <span className="font-medium text-zinc-100">
+                          {row.sym ? row.sym : 'Unknown'}
+                        </span>
+                        <span className="ml-2 font-mono text-[11px] text-zinc-400">
+                          {truncateMint(row.mint)}
+                        </span>
+                      </div>
                     </button>
                   </td>
                   <td className="px-3 py-2.5 font-mono text-zinc-300">{row.dex}</td>

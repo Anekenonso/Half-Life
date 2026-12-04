@@ -38,6 +38,7 @@ async function main() {
           const rec: TokenRecord = {
             mint: pool.mint,
             sym: pool.symbol,
+            img: pool.imageUrl,
             dex: dexId,
             pool: pool.poolAddress,
             born: pool.bornSec,
@@ -103,6 +104,7 @@ async function main() {
       }
       checkedCount++;
       if (!tok.sym && m.symbol) tok.sym = m.symbol;
+      if (!tok.img && m.imageUrl) tok.img = m.imageUrl;
       if (tok.grad === null && m.graduatedAtSec !== null) {
         tok.grad = m.graduatedAtSec;
       }
