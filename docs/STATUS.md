@@ -1,26 +1,28 @@
 # Half-Life Project Status
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Current Phase
-**Phase 3: Wallet Survival Check & Polish** — COMPLETE. `npm run verify` (`tsc --noEmit`, `eslint`, `vitest`, `next build`) passes.
+**Phase 4: Hardening & Documentation (in progress)** — Early-signal route & panel completed; README drafted; secrets & accessibility checks passed. Waiting on hourly cron runs and 24h cohort maturity.
 
 ## Done
-- **Phase 0:** Spikes S0–S7 (`GO-A`), Next.js 16.5.0 scaffold, collector (`scripts/collect.ts`, `.github/workflows/collect.yml`), seed snapshot (`data/registry.seed.json`, 60 tokens).
+- **Phase 0:** Spikes S0–S7 (`GO-A`), Next.js 16.5.0 scaffold, collector (`scripts/collect.ts`, `.github/workflows/collect.yml`), seed snapshot (`data/registry.seed.json`, 60 tokens). Manual `collect` run created the `data` branch (`runs=1`, `tokens=55` at `2026-12-04T01:59:32Z`).
 - **Phase 1:**
   - `src/lib/survival.ts`: Kaplan-Meier, Greenwood 95% CI, median survival, 30-at-risk truncation, window stats, conditional 24h odds, early-signal tercile finding.
-  - Unit tests: 8 files, 19 tests passing (`survival.km.test.ts` reproduces Test Vector 1, `survival.truncate.test.ts`, `survival.conditional.test.ts`, `survival.terciles.test.ts`, `alive.preset.test.ts`, `alive.strikes.test.ts`, `registry.entry.test.ts`, `coingecko.parse.test.ts`).
-  - API routes: `GET /api/stats`, `GET /api/stats/compare` (zod-validated, server-side only).
-  - UI: Dashboard (`/`), Methodology (`/methodology` with all 8 limits), `SiteHeader`, `AttributionFooter` ("Data by CoinGecko API"), `SurvivalChart` (Recharts `stepAfter` + 95% CI band + accessible table toggle), `DashboardClient` (launchpad selector, window chips, Strict/Default/Loose toggle).
+  - Unit tests: 10 files, 24 tests passing (`npm run verify` green).
+  - API routes: `GET /api/stats`, `GET /api/stats/compare`.
+  - UI: Dashboard (`/`), Methodology (`/methodology` with all 8 limits), `SiteHeader`, `AttributionFooter` ("Data by CoinGecko API"), `SurvivalChart`, `DashboardClient`.
 - **Phase 2:**
-  - `src/lib/stats.ts` + `src/tests/stats.phase2.test.ts` (9 files, 22 tests): `computeSurvivors`, `computeTokenDetail`, and `computeCompare`.
-  - API routes: `GET /api/survivors` (launchpad, preset, sort, pagination) and `GET /api/token/[mint]` (birth vs latest metrics, 2-strike breakdown, conditional 24h odds).
-  - UI: `LaunchpadTable` (filterable comparison + OG card links), `SurvivorsTable` (sortable by reserve, 24h volume, age), `TokenDrawer` (accessible slide-over detail view), wired into `DashboardClient` and `src/app/page.tsx`.
-  - Shareable OG cards: `/share/[lp]/[window]` with `generateMetadata` and `opengraph-image.tsx` (1200×630 PNG via `next/og`).
+  - `src/lib/stats.ts`, `GET /api/survivors`, `GET /api/token/[mint]`, `LaunchpadTable`, `SurvivorsTable`, `TokenDrawer`, shareable OG cards (`/share/[lp]/[window]`).
 - **Phase 3:**
-  - `src/lib/wallet.ts` + `src/tests/wallet.check.test.ts` (10 files, 24 tests): `isValidSolanaAddress`, `fetchWalletTokenHoldings` (SPL + Token-2022 via `SOLANA_RPC_URL`), and `evaluateWalletHoldings` (cohort classification, CoinGecko fallback for untracked mints, conditional 24h survival odds).
-  - API route: `POST /api/wallet-check` (Zod-validated address & preset, server-side RPC + optional `tokens/multi` enrichment).
-  - UI: `WalletProvider` (Solana Wallet Standard adapter, read-only), `WalletClient` (paste address, connect wallet, demo wallet button, Strict/Default/Loose toggle, summary cards, holdings table with `TokenDrawer` integration), wired into `/wallet`.
+  - `src/lib/wallet.ts`, `POST /api/wallet-check`, `WalletProvider`, `WalletClient` (`/wallet`).
+  - `GET /api/stats/early-signal` and `EarlySignalPanel` wired into `DashboardClient` and `src/app/page.tsx`.
+- **Phase 4 (completed so far):**
+  - `README.md` rewritten from submission template (live/video URLs & screenshots pending).
+  - Secrets audit: 0 `NEXT_PUBLIC_` secret env names, 0 `CG-` key matches in `git log -p` or `.next/static`.
+  - Accessibility & mobile audit: all 5 data tables wrapped in `overflow-x-auto`, `prefers-reduced-motion` in `globals.css`, chart table-view fallbacks on `SurvivalChart` and `EarlySignalPanel`.
 
-## Pending Ken Action
-1. Push `master` from your terminal (`git push -u origin master`) and trigger the **collect** GitHub Action once by hand to create the `data` branch.
+## Remaining (waiting on 24h maturity & final ops)
+1. **Verify hourly cron:** Confirm `collect` Action runs automatically on `cron: "7 * * * *"` (`workflow_runs` currently shows only the initial `workflow_dispatch` at `01:58Z`; monitor next hourly trigger).
+2. **After 24h+ maturity:** Refresh `data/registry.seed.json` from the `data` branch, capture 2–4 screenshots under `docs/img/`, add live Vercel URL + demo video URL to `README.md`, run clean-clone test, and run Lighthouse on `/`.
+3. **Phase 5:** Red-team check (13 Dec), record ≤ 3:00 demo video, and submit on Superteam Earn by 14 Dec evening WAT.

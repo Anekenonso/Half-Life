@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Half-Life
 
-## Getting Started
+Survival analytics for Solana launchpad tokens.
 
-First, run the development server:
+- **Track:** Analytics, Data & Media — Long Tail (CoinGecko API x Superteam)
+- **Built:** 3–15 Dec 2026 (entirely during the hackathon window)
+- **Live:** _Pending final Vercel URL_ | **Video:** _Pending demo recording_
+
+<!-- Add 2–4 screenshots under docs/img/ before final submission:
+![dashboard](docs/img/dashboard.png) ![wallet](docs/img/wallet.png) ![early-signal](docs/img/early.png)
+-->
+
+## What it answers
+
+How long do Solana launchpad tokens actually live, which launchpads produce longer-lived tokens, does first-hour activity predict survival, and are the tokens in your wallet beating the odds.
+
+## Run it (about 3 minutes, no API key needed for the dashboard)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: add keys for live token drawer and wallet check
+npm run dev                  # http://localhost:3000 (reads data/registry.seed.json)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How CoinGecko API is used
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Megafilter** (`/onchain/pools/megafilter`): samples fresh launchpad pools each hour with no liquidity, volume, or transaction filters to avoid survivor bias.
+- **Tokens by address** (`/onchain/networks/solana/tokens/multi`, batches of 50 with `include_inactive_source=true` and `include=top_pools`): re-checks every followed token's reserve and 24h volume across bonding curves and post-graduation AMMs.
+- **Pools by address** (`/onchain/networks/solana/pools/multi`): tracks graduation status from `launchpad_details`.
+- **Token Info** (`/onchain/networks/solana/tokens/{address}/info`): surfaces security signals in the token detail drawer.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Every statistic on the site comes from this data. Data by [CoinGecko API](https://www.coingecko.com/en/api).
 
-## Learn More
+## How Solana is used
 
-To learn more about Next.js, take a look at the following resources:
+- **Live on-chain holdings:** Reads SPL Token (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`) and Token-2022 (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`) accounts from Solana RPC (`getParsedTokenAccountsByOwner`).
+- **Wallet connection:** Connects wallets via `@solana/wallet-adapter-react` (read-only; never requests a signature or transaction) and also supports pasting any public base58 address or trying the demo wallet.
+- **Mint-to-cohort mapping:** Maps held mints to launchpad survival cohorts and computes conditional 24-hour survival odds $P(\text{alive at } a + 24\text{h} \mid \text{alive at } a)$.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Method (short)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Kaplan-Meier survival estimation with right-censoring and 95% Greenwood confidence intervals; token-level death (following graduates across pools); two-strike hourly confirmation rule; and three published alive definitions (**Strict**, **Default**, **Loose**). Curves and headline stats are truncated/hidden whenever fewer than 30 tokens remain at risk. Full details are at `/methodology` and in [Build-plan/03-METHODOLOGY.md](Build-plan/03-METHODOLOGY.md).
 
-## Deploy on Vercel
+## Data pipeline
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Hourly GitHub Action ([`.github/workflows/collect.yml`](.github/workflows/collect.yml)) runs [`scripts/collect.ts`](scripts/collect.ts) and publishes `registry.json` to the `data` branch. The Next.js app reads `REGISTRY_REMOTE_URL` in production (`DATA_SOURCE=remote`) with automatic fallback to `data/registry.seed.json`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limits
+
+1. Launches before the collector started are not in the followed cohort.
+2. Sampling takes the newest launches at each pass, not every launch (15 launches per hour per launchpad).
+3. Time resolution is about one hour.
+4. "Alive" is a liquidity and volume rule, not a judgment of project quality.
+5. Wash trading can make a dead token look alive. Alive does not mean safe.
+6. The registry updates hourly, so numbers can lag by up to an hour.
+7. Data comes from CoinGecko onchain (GeckoTerminal) coverage and may miss pools it does not index.
+8. Not financial advice.
+
+## Tests
+
+```bash
+npm run test     # Vitest: Kaplan-Meier hand-checked vectors, alive presets, two-strike logic, entry rules, parsers, wallet checks
+npm run verify   # tsc --noEmit, eslint, vitest run, next build
+```
+
+## Roadmap (planned, not built)
+
+Full-history windows, CSV/JSON exports, alerting, and saved views.
