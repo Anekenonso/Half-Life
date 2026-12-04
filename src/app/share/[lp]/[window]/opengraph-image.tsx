@@ -71,6 +71,7 @@ export default async function Image({
           </div>
           <div
             style={{
+              display: 'flex',
               fontSize: '22px',
               color: '#d4d4d8',
               border: '1px solid #27272a',
@@ -79,7 +80,7 @@ export default async function Image({
               padding: '8px 20px',
             }}
           >
-            {win} Survival · Default Rule
+            {`${win} Survival · Default Rule`}
           </div>
         </div>
 

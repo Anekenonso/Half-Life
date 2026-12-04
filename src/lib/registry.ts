@@ -127,13 +127,19 @@ export interface LoadedRegistry {
  */
 export async function loadAppRegistry(
   dataSource: 'local' | 'remote',
-  remoteUrl: string
+  remoteUrl: string,
+  remoteToken: string = process.env.REGISTRY_REMOTE_TOKEN || process.env.GITHUB_TOKEN || ''
 ): Promise<LoadedRegistry> {
   const seedPath = path.resolve(process.cwd(), 'data/registry.seed.json');
 
   if (dataSource === 'remote' && remoteUrl) {
     try {
+      const headers: Record<string, string> = {};
+      if (remoteToken) {
+        headers.Authorization = `Bearer ${remoteToken}`;
+      }
       const res = await fetch(remoteUrl, {
+        headers,
         next: { revalidate: 300 },
         signal: AbortSignal.timeout(10_000),
       });
