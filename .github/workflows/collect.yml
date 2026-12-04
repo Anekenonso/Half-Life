@@ -23,7 +23,12 @@ jobs:
         run: |
           mkdir -p data
           git fetch origin data --depth=1 || true
-          git show origin/data:registry.json > data/registry.json 2>/dev/null || echo "no registry yet"
+          if git show origin/data:registry.json > data/registry.json.tmp 2>/dev/null && [ -s data/registry.json.tmp ]; then
+            mv data/registry.json.tmp data/registry.json
+          else
+            rm -f data/registry.json.tmp
+            echo "no registry yet"
+          fi
       - name: Collect
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}

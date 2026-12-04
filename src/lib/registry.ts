@@ -90,6 +90,9 @@ export async function loadRegistryFromFile(
 ): Promise<Registry> {
   try {
     const raw = await fs.readFile(filePath, 'utf8');
+    if (!raw.trim()) {
+      return createEmptyRegistry(nowSec, launchpads);
+    }
     return JSON.parse(raw) as Registry;
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
