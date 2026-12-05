@@ -867,7 +867,7 @@ export function LandingPage({
                 Data by CoinGecko API
               </a>
               <span className="muted">
-                Product names and logos are trademarks of their owners.
+                Descriptive survival analytics only. Not financial advice.
               </span>
             </div>
           </div>

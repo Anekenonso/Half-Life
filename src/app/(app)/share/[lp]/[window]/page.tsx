@@ -36,17 +36,27 @@ export async function generateMetadata({
   }
 
   const label = formatLaunchpadLabel(lp);
+  const ogUrl = `/api/og?lp=${encodeURIComponent(lp)}&window=${win}&preset=${preset}`;
   return {
     title: `${label} — ${win} Survival | Half-Life`,
     description: `Followed-from-birth ${win} survival rate for ${label} (${preset} rule). Data by CoinGecko API.`,
     openGraph: {
       title: `${label} — ${win} Token Survival`,
       description: `Kaplan-Meier survival rate at ${win} (${preset} alive rule).`,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: `${label} — ${win} Token Survival (${preset} rule)`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${label} — ${win} Token Survival`,
       description: `Kaplan-Meier survival rate at ${win} (${preset} alive rule).`,
+      images: [ogUrl],
     },
   };
 }

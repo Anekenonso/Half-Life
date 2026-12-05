@@ -5,7 +5,9 @@ const SECTIONS = [
   { id: 'presets', num: '02', label: 'Alive Presets' },
   { id: 'strikes', num: '03', label: 'Two-Strike Rule' },
   { id: 'kaplan-meier', num: '04', label: 'Kaplan-Meier' },
-  { id: 'limits', num: '05', label: 'Limits' },
+  { id: 'early-signal', num: '05', label: 'Early-Signal Terciles' },
+  { id: 'conditional-odds', num: '06', label: 'Wallet 24h Odds' },
+  { id: 'limits', num: '07', label: 'Limits' },
 ];
 
 export default function MethodologyPage() {
@@ -141,9 +143,34 @@ export default function MethodologyPage() {
             </p>
           </section>
 
-          <section id="limits" className="hl-card scroll-mt-20 space-y-3 p-5">
+          <section id="early-signal" className="scroll-mt-20 space-y-3 border-t border-black/10 pt-6">
             <div className="flex items-baseline gap-2.5">
               <span className="font-mono text-xs text-[#1f6b3a]">05</span>
+              <h2 className="text-lg font-medium tracking-tight text-[#0a0a0a]">Early-Signal Stratification</h2>
+            </div>
+            <ul className="list-disc space-y-2 pl-5 text-[#303030]">
+              <li>
+                At first sight (within 60 minutes of birth), each token&apos;s first-hour transaction count (buys + sells) is recorded. The followed cohort is split into three equal-count terciles: <strong>Low</strong>, <strong>Mid</strong>, and <strong>High</strong> first-hour activity, with a separate Kaplan-Meier curve per tercile.
+              </li>
+              <li>
+                <strong>Strict finding rule:</strong> A headline ratio is shown only when, at <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">t = 24h</code>, the 95% confidence intervals of the High and Low terciles do not overlap and both have at least 30 tokens at risk. Otherwise, the panel reports &ldquo;No clear difference yet (cohort still maturing)&rdquo;. This is descriptive, not causal.
+              </li>
+            </ul>
+          </section>
+
+          <section id="conditional-odds" className="scroll-mt-20 space-y-3 border-t border-black/10 pt-6">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-xs text-[#1f6b3a]">06</span>
+              <h2 className="text-lg font-medium tracking-tight text-[#0a0a0a]">Conditional 24h Wallet Odds</h2>
+            </div>
+            <p className="text-[#303030]">
+              For a held launchpad token of age <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">a</code> hours, the Wallet Check computes <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">P(alive at a + 24h | alive at a) = S(a + 24) / S(a)</code> using the launchpad&apos;s Default curve when at least 30 tokens remain at risk (falling back to the all-launchpads curve otherwise). If either <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">a</code> or <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">a + 24</code> lies outside the displayed curve or <code className="rounded bg-[#eeeeee] px-1 py-0.5 font-mono text-xs text-[#0a0a0a]">S(a) = 0</code>, it reports &ldquo;not enough history for this age&rdquo;.
+            </p>
+          </section>
+
+          <section id="limits" className="hl-card scroll-mt-20 space-y-3 p-5">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-xs text-[#1f6b3a]">07</span>
               <h2 className="text-lg font-medium tracking-tight text-[#0a0a0a]">What We Cannot See (Limits)</h2>
             </div>
             <ol className="list-decimal space-y-1.5 pl-5 text-[#303030]">

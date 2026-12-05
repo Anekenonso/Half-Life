@@ -200,7 +200,7 @@ export function DashboardClient({
       const res = await fetch(
         `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
           preset
-        )}&sort=${encodeURIComponent(nextSort)}&limit=50`,
+        )}&sort=${encodeURIComponent(nextSort)}&limit=50&offset=0`,
         { signal: controller.signal }
       );
       if (!res.ok) throw new Error('Could not sort survivors');
@@ -211,6 +211,35 @@ export function DashboardClient({
     } catch (err) {
       if ((err as Error)?.name === 'AbortError' || reqId !== reqIdRef.current) return;
       setError('Unable to update survivors list right now.');
+    } finally {
+      if (reqId === reqIdRef.current) {
+        setLoading(false);
+      }
+    }
+  }
+
+  async function refreshSurvivorsPage(nextOffset: number) {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const reqId = ++reqIdRef.current;
+
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(
+        `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
+          preset
+        )}&sort=${encodeURIComponent(sort)}&limit=50&offset=${Math.max(0, nextOffset)}`,
+        { signal: controller.signal }
+      );
+      if (!res.ok) throw new Error('Could not load survivors page');
+      const json = (await res.json()) as SurvivorsResponse;
+      if (reqId !== reqIdRef.current) return;
+      setSurvivors(json);
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError' || reqId !== reqIdRef.current) return;
+      setError('Unable to load survivors page right now.');
     } finally {
       if (reqId === reqIdRef.current) {
         setLoading(false);
@@ -389,7 +418,11 @@ export function DashboardClient({
         <StatCard
           label="Cohort Size"
           value={`${stats.n}`}
-          subtext={`${stats.launchpads.length} launchpads · ${formatTimeAgo(stats.updatedAt)}`}
+          subtext={
+            lp === 'all'
+              ? `${stats.launchpads.length} launchpads · ${formatTimeAgo(stats.updatedAt)}`
+              : `${lp} · ${formatTimeAgo(stats.updatedAt)}`
+          }
         />
       </section>
 
@@ -419,9 +452,12 @@ export function DashboardClient({
       <SurvivorsTable
         items={survivors.items}
         total={survivors.total}
+        limit={survivors.limit}
+        offset={survivors.offset}
         sort={sort}
         loading={loading}
         onSortChange={refreshSurvivorsSort}
+        onPageChange={refreshSurvivorsPage}
         onSelectToken={(mint) => setSelectedMint(mint)}
       />
 
