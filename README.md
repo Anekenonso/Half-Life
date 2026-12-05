@@ -6,7 +6,25 @@ Survival analytics for Solana launchpad tokens.
 - **Built:** 3–15 Dec 2026 (entirely during the hackathon window)
 - **Live:** https://halflife-protocol.vercel.app/ | **Video:** _Pending demo recording_
 
-![dashboard](docs/img/dashboard.png) ![wallet](docs/img/wallet.png) ![early-signal](docs/img/early.png)
+## Product tour
+
+### 1. Followed-From-Birth Survival Dashboard
+
+![Half-Life Survival Dashboard showing Kaplan-Meier curve, confidence bands, and preset controls](docs/img/dashboard.png)
+
+Most token analytics only show survivors. Half-Life samples fresh launches hourly from birth with no liquidity filters, tracks death at the token level across bonding-curve graduation, and plots Kaplan-Meier survival curves with 95% confidence bands across **Strict**, **Default**, and **Loose** alive definitions.
+
+### 2. Early-Signal Tercile Analysis
+
+![Half-Life Early-Signal Panel comparing 24h survival by first-hour transaction terciles](docs/img/early.png)
+
+Does first-hour traction actually predict survival? Half-Life splits the followed cohort into Low, Mid, and High terciles by first-hour transaction count and surfaces a headline ratio only when the 95% confidence bands separate with at least 30 tokens at risk.
+
+### 3. Read-Only Wallet Survival Check
+
+![Half-Life Wallet Survival Check showing held launchpad tokens and 24h conditional odds](docs/img/wallet.png)
+
+Connect a wallet, paste any public Solana address, or try the demo wallet—completely read-only with no signing required. Half-Life inspects SPL Token and Token-2022 holdings, flags alive vs. dead launchpad tokens, and computes conditional 24-hour survival odds $P(\text{alive at } a + 24\text{h} \mid \text{alive at } a)$ for each token's age.
 
 ## What it answers
 
@@ -64,3 +82,7 @@ npm run verify   # tsc --noEmit, eslint, vitest run, next build
 ## Roadmap (planned, not built)
 
 Full-history windows, CSV/JSON exports, alerting, and saved views.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
