@@ -13,12 +13,16 @@ import {
   YAxis,
 } from 'recharts';
 import type { KMPoint } from '@/lib/survival';
+import { Badge } from './ui/Badge';
+import { Card } from './ui/Card';
+import { ChartCard } from './ui/ChartCard';
 
 interface SurvivalChartProps {
   curve: KMPoint[];
   medianHours: number | null;
   truncatedAt: number | null;
   n: number;
+  loading?: boolean;
 }
 
 interface ChartRow {
@@ -31,36 +35,42 @@ interface ChartRow {
   deaths: number;
 }
 
-export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalChartProps) {
+export function SurvivalChart({
+  curve,
+  medianHours,
+  truncatedAt,
+  n,
+  loading = false,
+}: SurvivalChartProps) {
   const [showTable, setShowTable] = useState(false);
 
   if (n === 0) {
     return (
-      <div className="hl-card rounded p-6 text-center">
-        <p className="text-sm font-medium text-[#0a0a0a]">No tokens in this cohort yet</p>
-        <p className="mt-1 text-xs text-[#525252]">
+      <Card className="p-6 text-center">
+        <p className="text-sm font-medium text-foreground">No tokens in this cohort yet</p>
+        <p className="mt-1 text-xs text-muted">
           The hourly collector adds fresh launchpad tokens as they are created.
         </p>
-      </div>
+      </Card>
     );
   }
 
   if (curve.length === 0) {
     return (
-      <div className="hl-card rounded p-6">
+      <Card className="p-6" aria-busy={loading}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-[#0a0a0a]">Kaplan-Meier Survival Curve</h2>
-          <span className="rounded bg-[#e8f3ec] px-2.5 py-0.5 font-mono text-xs font-medium text-[#14532d]">
+          <h2 className="text-sm font-medium text-foreground">Kaplan-Meier Survival Curve</h2>
+          <Badge variant="success" mono>
             n = {n}
-          </span>
+          </Badge>
         </div>
-        <p className="mt-4 text-sm text-[#0a0a0a]">
+        <p className="mt-4 text-sm text-foreground">
           Cohort still maturing: no death events have occurred while at least 30 tokens are at risk.
         </p>
-        <p className="mt-1 text-xs text-[#525252]">
+        <p className="mt-1 text-xs text-muted">
           Half-Life only plots survival estimates when at least 30 tokens remain at risk, and always shows the 95% confidence band.
         </p>
-      </div>
+      </Card>
     );
   }
 
@@ -91,51 +101,36 @@ export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalCh
   ];
 
   return (
-    <section
-      aria-label="Kaplan-Meier survival curve with 95 percent confidence interval"
-      className="hl-card rounded p-4 sm:p-6"
+    <ChartCard
+      title="Kaplan-Meier Survival Curve (95% Confidence Band)"
+      subtitle="Step curve with Greenwood 95% intervals; truncated when fewer than 30 tokens remain at risk."
+      ariaLabel="Kaplan-Meier survival curve with 95 percent confidence interval"
+      showTable={showTable}
+      onToggleTable={() => setShowTable((prev) => !prev)}
+      loading={loading}
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-medium text-[#0a0a0a]">
-            Kaplan-Meier Survival Curve (95% Confidence Band)
-          </h2>
-          <p className="text-xs text-[#525252]">
-            Step curve with Greenwood 95% intervals; truncated when fewer than 30 tokens remain at risk.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowTable((prev) => !prev)}
-          aria-pressed={showTable}
-          className="hl-btn rounded-full border border-black/15 bg-[#f8f8f8] px-3.5 py-1.5 text-xs font-medium text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
-        >
-          {showTable ? 'Show as chart' : 'Show as table'}
-        </button>
-      </div>
-
       {showTable ? (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#0a0a0a]">
-            <thead className="border-b border-black/10 text-[#525252]">
+          <table className="w-full text-left text-xs text-foreground">
+            <thead className="border-b border-border text-muted">
               <tr>
-                <th className="py-2 pr-4 font-medium">Hours</th>
-                <th className="py-2 pr-4 font-medium">Survival S(t)</th>
-                <th className="py-2 pr-4 font-medium">95% CI</th>
-                <th className="py-2 pr-4 font-medium">At risk</th>
-                <th className="py-2 font-medium">Deaths</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Hours</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Survival S(t)</th>
+                <th scope="col" className="py-2 pr-4 font-medium">95% CI</th>
+                <th scope="col" className="py-2 pr-4 font-medium">At risk</th>
+                <th scope="col" className="py-2 font-medium">Deaths</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.07]">
+            <tbody className="divide-y divide-border-subtle">
               {rows.map((r) => (
                 <tr key={r.t}>
-                  <td className="py-2 pr-4 font-mono">{r.t}h</td>
-                  <td className="py-2 pr-4 font-mono">{r.sPct.toFixed(1)}%</td>
-                  <td className="py-2 pr-4 font-mono">
+                  <td className="hl-num py-2 pr-4">{r.t}h</td>
+                  <td className="hl-num py-2 pr-4">{r.sPct.toFixed(1)}%</td>
+                  <td className="hl-num py-2 pr-4">
                     {r.loPct.toFixed(1)}% – {r.hiPct.toFixed(1)}%
                   </td>
-                  <td className="py-2 pr-4 font-mono">{r.atRisk}</td>
-                  <td className="py-2 font-mono">{r.deaths}</td>
+                  <td className="hl-num py-2 pr-4">{r.atRisk}</td>
+                  <td className="hl-num py-2">{r.deaths}</td>
                 </tr>
               ))}
             </tbody>
@@ -163,11 +158,11 @@ export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalCh
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#ffffff',
-                  borderColor: 'rgba(10, 10, 10, 0.14)',
+                  backgroundColor: 'var(--card)',
+                  borderColor: 'var(--border)',
                   borderRadius: '4px',
                   fontSize: '12px',
-                  color: '#0a0a0a',
+                  color: 'var(--foreground)',
                   boxShadow: '0 12px 24px -12px rgba(10, 10, 10, 0.16)',
                 }}
                 formatter={(_value, _name, item) => {
@@ -184,14 +179,14 @@ export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalCh
                 type="stepAfter"
                 dataKey="band"
                 stroke="none"
-                fill="#1f6b3a"
+                fill="var(--accent)"
                 fillOpacity={0.14}
                 isAnimationActive={false}
               />
               <Line
                 type="stepAfter"
                 dataKey="sPct"
-                stroke="#1f6b3a"
+                stroke="var(--accent)"
                 strokeWidth={2.25}
                 dot={false}
                 isAnimationActive={false}
@@ -212,7 +207,7 @@ export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalCh
               {truncatedAt !== null && truncatedAt > 0 && (
                 <ReferenceLine
                   x={truncatedAt}
-                  stroke="#737373"
+                  stroke="#525252"
                   strokeDasharray="2 2"
                   label={{
                     value: 'n < 30',
@@ -226,6 +221,6 @@ export function SurvivalChart({ curve, medianHours, truncatedAt, n }: SurvivalCh
           </ResponsiveContainer>
         </div>
       )}
-    </section>
+    </ChartCard>
   );
 }

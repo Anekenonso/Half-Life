@@ -22,10 +22,10 @@ function NavLinksList({ pathname }: { pathname: string | null }) {
             key={item.href}
             href={item.href}
             aria-current={active ? 'page' : undefined}
-            className={`relative whitespace-nowrap py-1.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] focus-visible:ring-offset-2 ${
+            className={`relative whitespace-nowrap py-1.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
               active
-                ? 'font-medium text-[#0a0a0a] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#1f6b3a]'
-                : 'text-[#525252] hover:text-[#0a0a0a]'
+                ? 'font-medium text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent'
+                : 'text-muted hover:text-foreground'
             }`}
           >
             {item.label}
@@ -43,15 +43,21 @@ function ActiveNavLinks() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-black/10 bg-[#f8f8f8]/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2.5 focus:z-50 focus:rounded-full focus:bg-accent focus:px-3.5 focus:py-1.5 focus:text-xs focus:font-medium focus:text-accent-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        Skip to main content
+      </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-sm font-medium tracking-tight text-[#0a0a0a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] focus-visible:ring-offset-2"
+          className="flex items-center gap-2.5 text-sm font-medium tracking-tight text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <HalfLifeMark size={20} />
           <span>Half-Life</span>
-          <span className="hidden text-xs font-normal text-[#525252] sm:inline">
+          <span className="hidden text-xs font-normal text-muted sm:inline">
             Solana Launchpad Survival
           </span>
         </Link>

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { PresetKey } from '@/lib/config';
 import type { CompareRow, StatsResponse, SurvivorsResponse, SurvivorSortKey } from '@/lib/stats';
 import type { EarlySignalResult, WindowStat } from '@/lib/survival';
@@ -11,6 +11,9 @@ import { StatCard } from './StatCard';
 import { SurvivalChart } from './SurvivalChart';
 import { SurvivorsTable } from './SurvivorsTable';
 import { TokenDrawer } from './TokenDrawer';
+import { Button, buttonClassName } from './ui/Button';
+import { Card, StatusBanner } from './ui/Card';
+import { SegmentedControl } from './ui/SegmentedControl';
 
 type WindowKey = '24h' | '72h' | '7d';
 
@@ -19,6 +22,7 @@ interface DashboardClientProps {
   initialCompare: CompareRow[];
   initialEarlySignal: EarlySignalResult;
   initialSurvivors: SurvivorsResponse;
+  initialWindow?: WindowKey;
   dataSource: 'remote' | 'seed' | 'fallback-seed';
 }
 
@@ -68,11 +72,26 @@ function formatWindowCard(stat: WindowStat | null): { value: string; subtext: st
   };
 }
 
+function syncUrlParams(lp: string, preset: PresetKey, windowKey: WindowKey) {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams(window.location.search);
+  if (lp === 'all') params.delete('lp');
+  else params.set('lp', lp);
+  if (preset === 'default') params.delete('preset');
+  else params.set('preset', preset);
+  if (windowKey === '24h') params.delete('window');
+  else params.set('window', windowKey);
+  const qs = params.toString();
+  const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+  window.history.replaceState(null, '', nextUrl);
+}
+
 export function DashboardClient({
   initialStats,
   initialCompare,
   initialEarlySignal,
   initialSurvivors,
+  initialWindow = '24h',
   dataSource,
 }: DashboardClientProps) {
   const [stats, setStats] = useState<StatsResponse>(initialStats);
@@ -82,62 +101,67 @@ export function DashboardClient({
   const [lp, setLp] = useState<string>(initialStats.lp);
   const [preset, setPreset] = useState<PresetKey>(initialStats.preset);
   const [sort, setSort] = useState<SurvivorSortKey>(initialSurvivors.sort);
-  const [windowKey, setWindowKey] = useState<WindowKey>('24h');
+  const [windowKey, setWindowKey] = useState<WindowKey>(initialWindow);
   const [selectedMint, setSelectedMint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function refreshDashboard(
-    nextLp: string,
-    nextPreset: PresetKey,
-    nextSort: SurvivorSortKey = sort
-  ) {
-    const presetChanged = nextPreset !== preset;
-    setLp(nextLp);
-    setPreset(nextPreset);
-    setSort(nextSort);
-    setLoading(true);
-    setError(null);
-    try {
-      const requests: Promise<Response>[] = [
-        fetch(`/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`),
-        fetch(
-          `/api/survivors?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
-            nextPreset
-          )}&sort=${encodeURIComponent(nextSort)}&limit=50`
-        ),
-        fetch(
-          `/api/stats/early-signal?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
-            nextPreset
-          )}`
-        ),
-      ];
-      if (presetChanged) {
-        requests.push(fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`));
-      }
+  const refreshDashboard = useCallback(
+    async (
+      nextLp: string,
+      nextPreset: PresetKey,
+      nextSort: SurvivorSortKey = sort,
+      nextWindow: WindowKey = windowKey
+    ) => {
+      const presetChanged = nextPreset !== preset;
+      setLp(nextLp);
+      setPreset(nextPreset);
+      setSort(nextSort);
+      syncUrlParams(nextLp, nextPreset, nextWindow);
+      setLoading(true);
+      setError(null);
+      try {
+        const requests: Promise<Response>[] = [
+          fetch(`/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`),
+          fetch(
+            `/api/survivors?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
+              nextPreset
+            )}&sort=${encodeURIComponent(nextSort)}&limit=50`
+          ),
+          fetch(
+            `/api/stats/early-signal?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
+              nextPreset
+            )}`
+          ),
+        ];
+        if (presetChanged) {
+          requests.push(fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`));
+        }
 
-      const responses = await Promise.all(requests);
-      if (responses.some((r) => !r.ok)) {
-        throw new Error('Could not load cohort statistics');
-      }
+        const responses = await Promise.all(requests);
+        if (responses.some((r) => !r.ok)) {
+          throw new Error('Could not load cohort statistics');
+        }
 
-      const statsJson = (await responses[0].json()) as StatsResponse;
-      const survivorsJson = (await responses[1].json()) as SurvivorsResponse;
-      const earlyJson = (await responses[2].json()) as EarlySignalResult;
-      setStats(statsJson);
-      setSurvivors(survivorsJson);
-      setEarlySignal(earlyJson);
+        const statsJson = (await responses[0].json()) as StatsResponse;
+        const survivorsJson = (await responses[1].json()) as SurvivorsResponse;
+        const earlyJson = (await responses[2].json()) as EarlySignalResult;
+        setStats(statsJson);
+        setSurvivors(survivorsJson);
+        setEarlySignal(earlyJson);
 
-      if (presetChanged && responses[3]) {
-        const compareJson = (await responses[3].json()) as { rows: CompareRow[] };
-        setCompareRows(compareJson.rows);
+        if (presetChanged && responses[3]) {
+          const compareJson = (await responses[3].json()) as { rows: CompareRow[] };
+          setCompareRows(compareJson.rows);
+        }
+      } catch {
+        setError('Unable to update stats right now. Showing last loaded view.');
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      setError('Unable to update stats right now. Showing last loaded view.');
-    } finally {
-      setLoading(false);
-    }
-  }
+    },
+    [preset, sort, windowKey]
+  );
 
   async function refreshSurvivorsSort(nextSort: SurvivorSortKey) {
     setSort(nextSort);
@@ -159,6 +183,11 @@ export function DashboardClient({
     }
   }
 
+  function handleWindowChange(nextWindow: WindowKey) {
+    setWindowKey(nextWindow);
+    syncUrlParams(lp, preset, nextWindow);
+  }
+
   const activeWindowStat =
     windowKey === '24h'
       ? stats.headline.s24
@@ -177,35 +206,56 @@ export function DashboardClient({
 
   const activeStat = formatWindowCard(activeWindowStat);
 
+  const windowOptions: Array<{ key: WindowKey; label: string; title: string; muted: boolean }> = (
+    ['24h', '72h', '7d'] as WindowKey[]
+  ).map((w) => {
+    const supported =
+      w === '24h'
+        ? stats.headline.s24 !== null
+        : w === '72h'
+          ? stats.headline.s72 !== null
+          : stats.headline.s7d !== null;
+    return {
+      key: w,
+      label: w,
+      title: supported ? `Show ${w} survival` : `${w} cohort still maturing`,
+      muted: !supported,
+    };
+  });
+
+  const presetOptions = (['strict', 'default', 'loose'] as PresetKey[]).map((key) => ({
+    key,
+    label: PRESET_EXPLANATIONS[key].label,
+  }));
+
   return (
     <div className="hl-fade-in space-y-6">
       {dataSource === 'fallback-seed' && (
-        <div
-          role="status"
-          className="rounded border border-amber-700/25 bg-amber-50 px-4 py-2 text-xs text-amber-900"
-        >
+        <StatusBanner tone="warning">
           Live registry unreachable; showing saved snapshot.
-        </div>
+        </StatusBanner>
       )}
 
       {/* Header */}
-      <section className="flex flex-col gap-4 border-b border-black/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <section className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#1f6b3a]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accent">
             <span>Followed-from-birth cohort</span>
-            <span className="text-black/25" aria-hidden="true">/</span>
-            <span className="text-[#525252]">n = {stats.n} · Since {sinceDate}</span>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span className="text-muted">n = {stats.n} · Since {sinceDate}</span>
           </div>
-          <h1 className="text-2xl font-medium tracking-tight text-[#0a0a0a] sm:text-3xl">
+          <h1 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
             Solana Launchpad Survival
           </h1>
-          <p className="max-w-2xl text-sm text-[#525252]">
-            {headlineSentence}
-          </p>
+          <p className="max-w-2xl text-sm text-muted">{headlineSentence}</p>
         </div>
         <Link
           href={`/share/${encodeURIComponent(lp)}/${windowKey}?preset=${preset}`}
-          className="hl-btn inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#1f6b3a] px-4 py-2 text-xs font-medium text-white hover:bg-[#18572e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] focus-visible:ring-offset-2 sm:self-end"
+          className={buttonClassName({
+            variant: 'primary',
+            size: 'md',
+            className: 'shrink-0 self-start sm:self-end',
+          })}
         >
           <span>Share {windowKey} Card</span>
           <span aria-hidden="true">&rarr;</span>
@@ -213,20 +263,21 @@ export function DashboardClient({
       </section>
 
       {/* Controls */}
-      <section
+      <Card
         aria-label="Cohort filters"
-        className="hl-card flex flex-col gap-3.5 p-4 lg:flex-row lg:items-center lg:justify-between"
+        aria-busy={loading}
+        className="flex flex-col gap-3.5 !p-4 lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-[#0a0a0a]">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#525252]">
+          <label className="flex items-center gap-2 text-xs text-foreground">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
               Launchpad
             </span>
             <select
               value={lp}
               disabled={loading}
               onChange={(e) => refreshDashboard(e.target.value, preset)}
-              className="rounded border border-black/15 bg-[#f8f8f8] px-2.5 py-1.5 font-mono text-xs text-[#0a0a0a] focus:border-[#1f6b3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
+              className="rounded border border-border-strong bg-background px-2.5 py-1.5 font-mono text-xs text-foreground focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
               <option value="all">All launchpads</option>
               {stats.launchpads.map((id) => (
@@ -237,74 +288,58 @@ export function DashboardClient({
             </select>
           </label>
 
-          <div className="flex items-center gap-1" role="group" aria-label="Time window">
-            {(['24h', '72h', '7d'] as WindowKey[]).map((w) => {
-              const supported =
-                w === '24h'
-                  ? stats.headline.s24 !== null
-                  : w === '72h'
-                    ? stats.headline.s72 !== null
-                    : stats.headline.s7d !== null;
-              const active = windowKey === w;
-              return (
-                <button
-                  key={w}
-                  type="button"
-                  onClick={() => setWindowKey(w)}
-                  aria-pressed={active}
-                  title={supported ? `Show ${w} survival` : `${w} cohort still maturing`}
-                  className={`hl-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
-                    active
-                      ? 'bg-[#1f6b3a] text-white'
-                      : supported
-                        ? 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee]'
-                        : 'border border-black/10 bg-[#f8f8f8] text-[#737373] hover:text-[#0a0a0a]'
-                  }`}
-                >
-                  {w}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            label="Time window"
+            options={windowOptions}
+            value={windowKey}
+            onChange={handleWindowChange}
+            mono
+          />
+
+          {lp !== 'all' && (
+            <Button
+              variant="secondary"
+              size="xs"
+              disabled={loading}
+              onClick={() => refreshDashboard('all', preset)}
+              aria-label={`Clear launchpad filter ${lp}`}
+            >
+              <span className="font-mono">{lp}</span>
+              <span aria-hidden="true">×</span>
+            </Button>
+          )}
+
+          {loading && (
+            <span role="status" className="font-mono text-[11px] text-muted">
+              Updating…
+            </span>
+          )}
         </div>
 
         <div className="flex flex-col gap-1.5 lg:items-end">
-          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Alive definition preset">
-            <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-[#525252]">
-              Alive rule:
-            </span>
-            {(['strict', 'default', 'loose'] as PresetKey[]).map((key) => {
-              const active = preset === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  disabled={loading}
-                  onClick={() => refreshDashboard(lp, key)}
-                  aria-pressed={active}
-                  className={`hl-btn rounded-full px-3.5 py-1.5 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
-                    active
-                      ? 'bg-[#0a0a0a] text-white'
-                      : 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee]'
-                  }`}
-                >
-                  {PRESET_EXPLANATIONS[key].label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="text-xs text-[#525252]">{PRESET_EXPLANATIONS[preset].detail}</p>
+          <SegmentedControl
+            label="Alive rule"
+            showLabel
+            options={presetOptions}
+            value={preset}
+            onChange={(nextPreset) => refreshDashboard(lp, nextPreset)}
+            disabled={loading}
+            activeTone="dark"
+          />
+          <p className="text-xs text-muted">{PRESET_EXPLANATIONS[preset].detail}</p>
         </div>
-      </section>
+      </Card>
 
-      {error && (
-        <div role="alert" className="rounded border border-red-700/25 bg-red-50 px-4 py-2 text-xs text-red-900">
-          {error}
-        </div>
-      )}
+      {error && <StatusBanner tone="danger">{error}</StatusBanner>}
 
       {/* Balanced 4-column Headline Metrics */}
-      <section aria-label="Headline survival metrics" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section
+        aria-label="Headline survival metrics"
+        aria-busy={loading}
+        className={`grid grid-cols-2 gap-3 transition-opacity duration-150 lg:grid-cols-4 ${
+          loading ? 'opacity-70' : 'opacity-100'
+        }`}
+      >
         <StatCard label={`S(${windowKey})`} value={activeStat.value} subtext={activeStat.subtext} />
         <StatCard
           label="Graduated"
@@ -329,6 +364,7 @@ export function DashboardClient({
         medianHours={stats.medianHours}
         truncatedAt={stats.truncatedAt}
         n={stats.n}
+        loading={loading}
       />
 
       {/* Launchpad Comparison Table */}
@@ -337,6 +373,7 @@ export function DashboardClient({
         selectedLp={lp}
         preset={preset}
         windowKey={windowKey}
+        loading={loading}
         onSelectLp={(nextLp) => refreshDashboard(nextLp, preset)}
       />
 
@@ -354,7 +391,7 @@ export function DashboardClient({
       />
 
       {/* Data freshness line */}
-      <p className="text-xs text-[#525252]">
+      <p className="text-xs text-muted">
         Registry updated {formatTimeAgo(stats.updatedAt)}; {stats.n} tokens followed since{' '}
         {sinceDate}; sampled {stats.samplePerRunPerDex} launches per hour per launchpad.
       </p>

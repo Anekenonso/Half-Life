@@ -12,6 +12,8 @@ import {
   YAxis,
 } from 'recharts';
 import type { EarlySignalResult, TercileResult } from '@/lib/survival';
+import { Badge, type BadgeVariant } from './ui/Badge';
+import { ChartCard } from './ui/ChartCard';
 
 interface EarlySignalPanelProps {
   data: EarlySignalResult;
@@ -27,25 +29,25 @@ interface MergedRow {
 
 const TERCILE_META: Record<
   TercileResult['label'],
-  { title: string; color: string; dash?: string; badgeClass: string }
+  { title: string; color: string; dash?: string; badgeVariant: BadgeVariant }
 > = {
   high: {
     title: 'High 1h activity',
     color: '#1f6b3a',
     dash: undefined,
-    badgeClass: 'border-[#1f6b3a]/25 bg-[#e8f3ec] text-[#14532d]',
+    badgeVariant: 'success',
   },
   mid: {
     title: 'Mid 1h activity',
     color: '#b45309',
     dash: '6 3',
-    badgeClass: 'border-amber-700/25 bg-amber-50 text-amber-900',
+    badgeVariant: 'warning',
   },
   low: {
     title: 'Low 1h activity',
-    color: '#737373',
+    color: '#525252',
     dash: '2 3',
-    badgeClass: 'border-black/15 bg-[#eeeeee] text-[#525252]',
+    badgeVariant: 'neutral',
   },
 };
 
@@ -103,46 +105,26 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
   const merged = hasCurves ? buildMergedSeries(data.terciles) : [];
   const isPositiveFinding = !data.finding.startsWith('No clear difference yet');
 
-  // Display high -> mid -> low order for readability
   const orderedTerciles = [...data.terciles].sort((a, b) => {
     const order = { high: 0, mid: 1, low: 2 };
     return order[a.label] - order[b.label];
   });
 
   return (
-    <section
-      aria-label="Early traction survival signal"
-      className={`hl-card rounded p-4 sm:p-6 ${
-        loading ? 'opacity-70 transition-opacity' : ''
-      }`}
+    <ChartCard
+      title="Does early traction predict survival?"
+      subtitle="Tokens seen within 60 minutes of birth, split into terciles by first-hour transactions."
+      ariaLabel="Early traction survival signal"
+      showTable={showTable}
+      onToggleTable={() => setShowTable((prev) => !prev)}
+      loading={loading}
     >
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
-          <h2 className="text-sm font-medium text-[#0a0a0a]">
-            Does early traction predict survival?
-          </h2>
-          <p className="text-xs text-[#525252]">
-            Tokens seen within 60 minutes of birth, split into terciles by first-hour transactions.
-          </p>
-        </div>
-        {hasCurves && (
-          <button
-            type="button"
-            onClick={() => setShowTable((prev) => !prev)}
-            aria-pressed={showTable}
-            className="hl-btn rounded-full border border-black/15 bg-[#f8f8f8] px-3.5 py-1.5 text-xs font-medium text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
-          >
-            {showTable ? 'Show as chart' : 'Show as table'}
-          </button>
-        )}
-      </div>
-
       <div
         role="status"
         className={`mb-4 rounded border px-3.5 py-2.5 text-xs font-medium ${
           isPositiveFinding
-            ? 'border-[#1f6b3a]/25 bg-[#e8f3ec] text-[#14532d]'
-            : 'border-black/10 bg-[#f8f8f8] text-[#525252]'
+            ? 'border-accent/25 bg-accent-soft text-accent-soft-ink'
+            : 'border-border bg-background text-muted'
         }`}
       >
         {data.finding}
@@ -155,20 +137,16 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
             return (
               <div
                 key={t.label}
-                className="rounded border border-black/10 bg-[#f8f8f8] px-3 py-2.5"
+                className="hl-kv px-3 py-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
-                  >
-                    {meta.title}
-                  </span>
-                  <span className="font-mono text-xs text-[#525252]">n = {t.n}</span>
+                  <Badge variant={meta.badgeVariant}>{meta.title}</Badge>
+                  <span className="hl-num text-xs text-muted">n = {t.n}</span>
                 </div>
-                <p className="mt-2 font-mono text-sm font-medium text-[#0a0a0a]">
+                <p className="hl-num mt-2 text-sm font-medium text-foreground">
                   S(24h): {formatS24(t)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#525252]">
+                <p className="mt-0.5 text-[11px] text-muted">
                   1h tx range: {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()}
                 </p>
               </div>
@@ -178,33 +156,33 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
       )}
 
       {!hasCurves ? (
-        <p className="text-xs text-[#525252]">
+        <p className="text-xs text-muted">
           Curves will appear once at least 30 tokens in a tercile are at risk with observed death events.
         </p>
       ) : showTable ? (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#0a0a0a]">
-            <thead className="border-b border-black/10 text-[#525252]">
+          <table className="w-full text-left text-xs text-foreground">
+            <thead className="border-b border-border text-muted">
               <tr>
-                <th className="py-2 pr-4 font-medium">Tercile</th>
-                <th className="py-2 pr-4 font-medium">n</th>
-                <th className="py-2 pr-4 font-medium">1h tx range</th>
-                <th className="py-2 pr-4 font-medium">S(24h) (95% CI)</th>
-                <th className="py-2 font-medium">Truncated at</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Tercile</th>
+                <th scope="col" className="py-2 pr-4 font-medium">n</th>
+                <th scope="col" className="py-2 pr-4 font-medium">1h tx range</th>
+                <th scope="col" className="py-2 pr-4 font-medium">S(24h) (95% CI)</th>
+                <th scope="col" className="py-2 font-medium">Truncated at</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.07]">
+            <tbody className="divide-y divide-border-subtle">
               {orderedTerciles.map((t) => (
                 <tr key={t.label}>
-                  <td className="py-2 pr-4 font-medium text-[#0a0a0a]">
+                  <td className="py-2 pr-4 font-medium text-foreground">
                     {TERCILE_META[t.label].title}
                   </td>
-                  <td className="py-2 pr-4 font-mono">{t.n}</td>
-                  <td className="py-2 pr-4 font-mono">
+                  <td className="hl-num py-2 pr-4">{t.n}</td>
+                  <td className="hl-num py-2 pr-4">
                     {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()}
                   </td>
-                  <td className="py-2 pr-4 font-mono">{formatS24(t)}</td>
-                  <td className="py-2 font-mono">
+                  <td className="hl-num py-2 pr-4">{formatS24(t)}</td>
+                  <td className="hl-num py-2">
                     {t.truncatedAt !== null ? `${t.truncatedAt.toFixed(1)}h` : '—'}
                   </td>
                 </tr>
@@ -238,11 +216,11 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#ffffff',
-                  borderColor: 'rgba(10, 10, 10, 0.14)',
+                  backgroundColor: 'var(--card)',
+                  borderColor: 'var(--border)',
                   borderRadius: '4px',
                   fontSize: '12px',
-                  color: '#0a0a0a',
+                  color: 'var(--foreground)',
                   boxShadow: '0 12px 24px -12px rgba(10, 10, 10, 0.16)',
                 }}
                 formatter={(value, name) => {
@@ -251,7 +229,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
                 }}
                 labelFormatter={(label) => `Age: ${label} hours`}
               />
-              <Legend wrapperStyle={{ fontSize: '12px', color: '#0a0a0a' }} />
+              <Legend wrapperStyle={{ fontSize: '12px', color: 'var(--foreground)' }} />
               <Line
                 type="stepAfter"
                 dataKey="high"
@@ -288,6 +266,6 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
           </ResponsiveContainer>
         </div>
       )}
-    </section>
+    </ChartCard>
   );
 }
