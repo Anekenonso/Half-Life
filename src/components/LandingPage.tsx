@@ -372,7 +372,6 @@ export function LandingPage({
         <section
           className="section"
           id="chapters"
-          style={{ '--h': 2 } as React.CSSProperties}
           data-moment="pinned-chapters"
           aria-labelledby="chapters-h"
         >

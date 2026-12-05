@@ -26,13 +26,13 @@
 }
 
 /* Prevent desktop sections & closing footer from overflowing fixed 100svh height */
-main > :is(section, .section):not(.hero):not(.hero--collage),
+main > :is(section, .section):not(.hero):not(.hero--collage):not([data-moment="pinned-chapters"]),
 footer.closing.footer {
   height: auto;
   min-height: calc(var(--h, 1) * 100svh);
 }
 
-main > :is(section, .section):not(.hero):not(.hero--collage) > :is(.wrap, .container),
+main > :is(section, .section):not(.hero):not(.hero--collage):not([data-moment="pinned-chapters"]) > :is(.wrap, .container),
 footer.closing.footer > .wrap {
   height: auto;
   flex: 1 0 auto;
@@ -259,6 +259,10 @@ footer.closing.footer .closing__cta {
 }
 
 /* Section 2: app-frame */
+#app {
+  min-height: 0;
+}
+
 .app.ui {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -365,6 +369,12 @@ footer.closing.footer .closing__cta {
 /* Stack, Limits, FAQ visual helpers */
 #chapters {
   display: block;
+}
+
+main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
+  padding-top: var(--padt, 120px);
+  padding-bottom: var(--padb, 72px);
+  align-content: start;
 }
 
 .hl-mono {
