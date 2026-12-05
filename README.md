@@ -55,7 +55,7 @@ Every statistic on the site comes from this data. Data by [CoinGecko API](https:
 
 ## Method (short)
 
-Kaplan-Meier survival estimation with right-censoring and 95% Greenwood confidence intervals; token-level death (following graduates across pools); two-strike hourly confirmation rule; and three published alive definitions (**Strict**, **Default**, **Loose**). Curves and headline stats are truncated/hidden whenever fewer than 30 tokens remain at risk. Full details are at `/methodology` and in [Build-plan/03-METHODOLOGY.md](Build-plan/03-METHODOLOGY.md).
+Kaplan-Meier survival estimation with right-censoring and 95% Greenwood confidence intervals; token-level death (following graduates across pools); two-strike hourly confirmation rule; and three published alive definitions (**Strict**, **Default**, **Loose**). Curves and headline stats are truncated/hidden whenever fewer than 30 tokens remain at risk. Full details are at `/methodology` and in [METHODOLOGY](https://halflife-protocol.vercel.app/methodology).
 
 ## Data pipeline
 
