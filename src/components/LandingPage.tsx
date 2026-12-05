@@ -121,7 +121,7 @@ export function LandingPage({
         {/* 1. HERO (collage) */}
         <section
           className="hero hero--collage"
-          data-enter=""
+          data-enter="off"
           aria-labelledby="hero-h"
         >
           <div className="wrap">

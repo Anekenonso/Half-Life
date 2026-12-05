@@ -14,11 +14,18 @@ const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'h-10 w-10 text-sm',
 };
 
+const SIZE_PX: Record<'sm' | 'md' | 'lg', number> = {
+  sm: 24,
+  md: 32,
+  lg: 40,
+};
+
 export function TokenAvatar({ src, symbol, size = 'sm' }: TokenAvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const validSrc = src && src !== failedSrc ? src : null;
   const fallbackChar = (symbol?.trim()?.[0] ?? '?').toUpperCase();
   const sizeClass = SIZE_CLASSES[size];
+  const sizePx = SIZE_PX[size];
 
   if (validSrc) {
     return (
@@ -26,7 +33,10 @@ export function TokenAvatar({ src, symbol, size = 'sm' }: TokenAvatarProps) {
       <img
         src={validSrc}
         alt={symbol ? `${symbol} logo` : 'Token logo'}
+        width={sizePx}
+        height={sizePx}
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailedSrc(validSrc)}
         className={`${sizeClass} shrink-0 rounded-full border border-black/15 bg-[#eeeeee] object-cover`}

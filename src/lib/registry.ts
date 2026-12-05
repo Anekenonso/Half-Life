@@ -121,8 +121,12 @@ export interface LoadedRegistry {
   source: 'remote' | 'seed' | 'fallback-seed';
 }
 
+const MEMORY_CACHE_TTL_MS = 60_000;
+let memoryCache: { key: string; expiresAt: number; value: LoadedRegistry } | null = null;
+
 /**
  * Load the registry for the web app (server-side).
+ * Uses a 60s in-memory TTL cache on warm instances to avoid re-fetching or re-parsing on every request.
  * DATA_SOURCE=remote fetches REGISTRY_REMOTE_URL (revalidate 300s) and falls back to data/registry.seed.json.
  * DATA_SOURCE=local reads data/registry.seed.json.
  */
@@ -131,6 +135,12 @@ export async function loadAppRegistry(
   remoteUrl: string,
   remoteToken: string = process.env.REGISTRY_REMOTE_TOKEN || process.env.GITHUB_TOKEN || ''
 ): Promise<LoadedRegistry> {
+  const cacheKey = `${dataSource}:${remoteUrl}`;
+  const now = Date.now();
+  if (memoryCache && memoryCache.key === cacheKey && memoryCache.expiresAt > now) {
+    return memoryCache.value;
+  }
+
   const seedPath = path.resolve(process.cwd(), 'data/registry.seed.json');
 
   if (dataSource === 'remote' && remoteUrl) {
@@ -147,16 +157,22 @@ export async function loadAppRegistry(
       if (res.ok) {
         const json = (await res.json()) as Registry;
         if (json && json.v === 1 && json.tokens) {
-          return { registry: json, source: 'remote' };
+          const loaded: LoadedRegistry = { registry: json, source: 'remote' };
+          memoryCache = { key: cacheKey, expiresAt: now + MEMORY_CACHE_TTL_MS, value: loaded };
+          return loaded;
         }
       }
     } catch {
       // Fall back to seed snapshot
     }
     const raw = await fs.readFile(seedPath, 'utf8');
-    return { registry: JSON.parse(raw) as Registry, source: 'fallback-seed' };
+    const loaded: LoadedRegistry = { registry: JSON.parse(raw) as Registry, source: 'fallback-seed' };
+    memoryCache = { key: cacheKey, expiresAt: now + MEMORY_CACHE_TTL_MS, value: loaded };
+    return loaded;
   }
 
   const raw = await fs.readFile(seedPath, 'utf8');
-  return { registry: JSON.parse(raw) as Registry, source: 'seed' };
+  const loaded: LoadedRegistry = { registry: JSON.parse(raw) as Registry, source: 'seed' };
+  memoryCache = { key: cacheKey, expiresAt: now + MEMORY_CACHE_TTL_MS, value: loaded };
+  return loaded;
 }

@@ -64,14 +64,14 @@ export default function HomePage() {
   return (
     <>
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-      <link rel="stylesheet" href="/assets/system.css" />
-      <link rel="stylesheet" href="/assets/ui/cards.css" />
-      <link rel="stylesheet" href="/assets/motion/motion.css" />
-      <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-      <link rel="stylesheet" href="/assets/layout/layout.css" />
-      <link rel="stylesheet" href="/assets/icons/icon.css" />
-      <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
-      <style dangerouslySetInnerHTML={{ __html: PALETTE_CSS }} />
+      <link rel="stylesheet" href="/assets/system.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/ui/cards.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/motion/motion.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/layout/layout.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/icons/icon.css" data-hl-landing-style="true" />
+      <link rel="stylesheet" href="/assets/diagrams/diagram.css" data-hl-landing-style="true" />
+      <style data-hl-landing-style="true" dangerouslySetInnerHTML={{ __html: PALETTE_CSS }} />
 
       <script
         dangerouslySetInnerHTML={{

@@ -2,8 +2,19 @@
 
 import { useEffect } from 'react';
 
+function setLandingStylesDisabled(disabled: boolean) {
+  const nodes = document.querySelectorAll<HTMLLinkElement | HTMLStyleElement>(
+    'link[rel="stylesheet"][href*="/assets/"], style[data-hl-landing-style]'
+  );
+  for (const node of nodes) {
+    node.disabled = disabled;
+  }
+}
+
 export function LandingRuntime() {
   useEffect(() => {
+    setLandingStylesDisabled(false);
+
     const scripts = [
       '/assets/system.js',
       '/assets/motion/motion.js',
@@ -57,6 +68,8 @@ export function LandingRuntime() {
 
     return () => {
       observer?.disconnect();
+      setLandingStylesDisabled(true);
+      document.documentElement.classList.remove('m-enter', 'm-enter-done', 'mo-js', 'mo-safe');
       for (const el of added) {
         el.remove();
       }

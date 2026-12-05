@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HalfLifeMark } from './HalfLifeMark';
@@ -38,6 +38,15 @@ function NavLinksList({ pathname }: { pathname: string | null }) {
 
 function ActiveNavLinks() {
   const pathname = usePathname();
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLLinkElement | HTMLStyleElement>(
+      'link[rel="stylesheet"][href*="/assets/"], style[data-hl-landing-style]'
+    );
+    for (const node of nodes) {
+      node.disabled = true;
+    }
+    document.documentElement.classList.remove('m-enter', 'm-enter-done', 'mo-js', 'mo-safe');
+  }, [pathname]);
   return <NavLinksList pathname={pathname} />;
 }
 

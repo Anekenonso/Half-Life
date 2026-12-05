@@ -17,6 +17,39 @@
   gap: 8px;
 }
 
+.rows__name small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Prevent desktop sections & closing footer from overflowing fixed 100svh height */
+main > :is(section, .section):not(.hero):not(.hero--collage),
+footer.closing.footer {
+  height: auto;
+  min-height: calc(var(--h, 1) * 100svh);
+}
+
+main > :is(section, .section):not(.hero):not(.hero--collage) > :is(.wrap, .container),
+footer.closing.footer > .wrap {
+  height: auto;
+  flex: 1 0 auto;
+}
+
+footer.closing.footer > .wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-8, 48px);
+}
+
+footer.closing.footer .closing__cta {
+  min-height: auto;
+  flex: 0 0 auto;
+}
+
 .faq,
 .faq__item:first-child,
 #faq h2,
@@ -484,6 +517,12 @@
     grid-template-columns: minmax(0, 1fr);
     min-height: 170px;
   }
+  .hero__art.hl-hero-art > .ly-piece--main {
+    left: var(--s-3, 12px);
+    right: var(--s-3, 12px);
+    top: var(--s-3, 12px);
+    width: auto;
+  }
   .hl-win__side {
     display: none;
   }
@@ -494,7 +533,7 @@
     display: none;
   }
   .hl-win__row {
-    grid-template-columns: minmax(0, 1fr) 72px 64px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
   .hl-win__row .hl-hide-sm {
     display: none;

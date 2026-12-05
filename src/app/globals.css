@@ -60,6 +60,12 @@
     scroll-padding-top: 4.5rem;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
@@ -177,8 +183,21 @@
   }
 }
 
+@keyframes hl-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .hl-fade-in {
-  animation: hl-fade-up 320ms var(--m-ease-enter) both;
+  animation: hl-fade-up 220ms var(--m-ease-enter) both;
+}
+
+.hl-backdrop-in {
+  animation: hl-backdrop-in 180ms var(--m-ease) both;
 }
 
 .hl-drawer-in {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 interface DrawerProps {
   open: boolean;
@@ -63,11 +64,11 @@ export function Drawer({ open, onClose, ariaLabel, children }: DrawerProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs"
+      className="hl-backdrop-in fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs"
       onClick={onClose}
     >
       <aside
@@ -81,6 +82,7 @@ export function Drawer({ open, onClose, ariaLabel, children }: DrawerProps) {
       >
         {children}
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 }
