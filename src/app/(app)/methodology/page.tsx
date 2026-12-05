@@ -87,7 +87,7 @@ export default function MethodologyPage() {
             </p>
             <div className="hl-card overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-black/10 bg-[#f8f8f8] text-[#525252]">
+                <thead className="border-b border-black/10 bg-[#f8f8f8] text-[11px] uppercase tracking-wider text-[#525252]">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">Preset</th>
                     <th className="px-4 py-2.5 font-medium">Minimum Reserve (USD)</th>

@@ -94,10 +94,10 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
     <div className="hl-fade-in mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#1f6b3a]">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#1f6b3a]">
             Shareable Cohort Card
           </p>
-          <h1 className="mt-1 text-xl font-medium tracking-tight text-[#0a0a0a]">
+          <h1 className="mt-1 text-2xl font-medium tracking-tight text-[#0a0a0a] sm:text-3xl">
             {label} — {win} Survival
           </h1>
         </div>
