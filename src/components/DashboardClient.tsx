@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { PresetKey } from '@/lib/config';
 import type { CompareRow, StatsResponse, SurvivorsResponse, SurvivorSortKey } from '@/lib/stats';
 import type { EarlySignalResult, WindowStat } from '@/lib/survival';
@@ -105,6 +105,8 @@ export function DashboardClient({
   const [selectedMint, setSelectedMint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const reqIdRef = useRef(0);
 
   const refreshDashboard = useCallback(
     async (
@@ -113,29 +115,39 @@ export function DashboardClient({
       nextSort: SurvivorSortKey = sort,
       nextWindow: WindowKey = windowKey
     ) => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const reqId = ++reqIdRef.current;
+
       const presetChanged = nextPreset !== preset;
-      setLp(nextLp);
-      setPreset(nextPreset);
-      setSort(nextSort);
-      syncUrlParams(nextLp, nextPreset, nextWindow);
       setLoading(true);
       setError(null);
       try {
         const requests: Promise<Response>[] = [
-          fetch(`/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`),
+          fetch(
+            `/api/stats?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(nextPreset)}`,
+            { signal: controller.signal }
+          ),
           fetch(
             `/api/survivors?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
               nextPreset
-            )}&sort=${encodeURIComponent(nextSort)}&limit=50`
+            )}&sort=${encodeURIComponent(nextSort)}&limit=50`,
+            { signal: controller.signal }
           ),
           fetch(
             `/api/stats/early-signal?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
               nextPreset
-            )}`
+            )}`,
+            { signal: controller.signal }
           ),
         ];
         if (presetChanged) {
-          requests.push(fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`));
+          requests.push(
+            fetch(`/api/stats/compare?preset=${encodeURIComponent(nextPreset)}`, {
+              signal: controller.signal,
+            })
+          );
         }
 
         const responses = await Promise.all(requests);
@@ -146,40 +158,63 @@ export function DashboardClient({
         const statsJson = (await responses[0].json()) as StatsResponse;
         const survivorsJson = (await responses[1].json()) as SurvivorsResponse;
         const earlyJson = (await responses[2].json()) as EarlySignalResult;
+        const compareJson =
+          presetChanged && responses[3]
+            ? ((await responses[3].json()) as { rows: CompareRow[] })
+            : null;
+
+        if (reqId !== reqIdRef.current) return;
+
+        setLp(nextLp);
+        setPreset(nextPreset);
+        setSort(nextSort);
+        syncUrlParams(nextLp, nextPreset, nextWindow);
         setStats(statsJson);
         setSurvivors(survivorsJson);
         setEarlySignal(earlyJson);
 
-        if (presetChanged && responses[3]) {
-          const compareJson = (await responses[3].json()) as { rows: CompareRow[] };
+        if (compareJson) {
           setCompareRows(compareJson.rows);
         }
-      } catch {
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError' || reqId !== reqIdRef.current) return;
         setError('Unable to update stats right now. Showing last loaded view.');
       } finally {
-        setLoading(false);
+        if (reqId === reqIdRef.current) {
+          setLoading(false);
+        }
       }
     },
     [preset, sort, windowKey]
   );
 
   async function refreshSurvivorsSort(nextSort: SurvivorSortKey) {
-    setSort(nextSort);
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const reqId = ++reqIdRef.current;
+
     setLoading(true);
     setError(null);
     try {
       const res = await fetch(
         `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
           preset
-        )}&sort=${encodeURIComponent(nextSort)}&limit=50`
+        )}&sort=${encodeURIComponent(nextSort)}&limit=50`,
+        { signal: controller.signal }
       );
       if (!res.ok) throw new Error('Could not sort survivors');
       const json = (await res.json()) as SurvivorsResponse;
+      if (reqId !== reqIdRef.current) return;
+      setSort(nextSort);
       setSurvivors(json);
-    } catch {
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError' || reqId !== reqIdRef.current) return;
       setError('Unable to update survivors list right now.');
     } finally {
-      setLoading(false);
+      if (reqId === reqIdRef.current) {
+        setLoading(false);
+      }
     }
   }
 

@@ -6,9 +6,7 @@ Survival analytics for Solana launchpad tokens.
 - **Built:** 3–15 Dec 2026 (entirely during the hackathon window)
 - **Live:** https://halflife-protocol.vercel.app/ | **Video:** _Pending demo recording_
 
-<!-- Add 2–4 screenshots under docs/img/ before final submission:
 ![dashboard](docs/img/dashboard.png) ![wallet](docs/img/wallet.png) ![early-signal](docs/img/early.png)
--->
 
 ## What it answers
 
