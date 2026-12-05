@@ -31,21 +31,21 @@ const TERCILE_META: Record<
 > = {
   high: {
     title: 'High 1h activity',
-    color: '#10b981',
+    color: '#1f6b3a',
     dash: undefined,
-    badgeClass: 'border-emerald-700/60 bg-emerald-950/50 text-emerald-300',
+    badgeClass: 'border-[#1f6b3a]/25 bg-[#e8f3ec] text-[#14532d]',
   },
   mid: {
     title: 'Mid 1h activity',
-    color: '#f59e0b',
+    color: '#b45309',
     dash: '6 3',
-    badgeClass: 'border-amber-700/60 bg-amber-950/50 text-amber-300',
+    badgeClass: 'border-amber-700/25 bg-amber-50 text-amber-900',
   },
   low: {
     title: 'Low 1h activity',
-    color: '#a1a1aa',
+    color: '#737373',
     dash: '2 3',
-    badgeClass: 'border-zinc-700 bg-zinc-800/80 text-zinc-300',
+    badgeClass: 'border-black/15 bg-[#eeeeee] text-[#525252]',
   },
 };
 
@@ -112,16 +112,16 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
   return (
     <section
       aria-label="Early traction survival signal"
-      className={`rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-6 ${
+      className={`hl-card rounded p-4 sm:p-6 ${
         loading ? 'opacity-70 transition-opacity' : ''
       }`}
     >
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-sm font-semibold text-zinc-100">
+          <h2 className="text-sm font-medium text-[#0a0a0a]">
             Does early traction predict survival?
           </h2>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-[#525252]">
             Tokens seen within 60 minutes of birth, split into terciles by first-hour transactions.
           </p>
         </div>
@@ -130,7 +130,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
             type="button"
             onClick={() => setShowTable((prev) => !prev)}
             aria-pressed={showTable}
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="hl-btn rounded-full border border-black/15 bg-[#f8f8f8] px-3.5 py-1.5 text-xs font-medium text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
           >
             {showTable ? 'Show as chart' : 'Show as table'}
           </button>
@@ -139,10 +139,10 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
 
       <div
         role="status"
-        className={`mb-4 rounded-lg border px-3.5 py-2.5 text-xs font-medium ${
+        className={`mb-4 rounded border px-3.5 py-2.5 text-xs font-medium ${
           isPositiveFinding
-            ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-200'
-            : 'border-zinc-800 bg-zinc-950/60 text-zinc-300'
+            ? 'border-[#1f6b3a]/25 bg-[#e8f3ec] text-[#14532d]'
+            : 'border-black/10 bg-[#f8f8f8] text-[#525252]'
         }`}
       >
         {data.finding}
@@ -155,20 +155,20 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
             return (
               <div
                 key={t.label}
-                className="rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2.5"
+                className="rounded border border-black/10 bg-[#f8f8f8] px-3 py-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
+                    className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
                   >
                     {meta.title}
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">n = {t.n}</span>
+                  <span className="font-mono text-xs text-[#525252]">n = {t.n}</span>
                 </div>
-                <p className="mt-2 font-mono text-sm font-semibold text-zinc-100">
+                <p className="mt-2 font-mono text-sm font-medium text-[#0a0a0a]">
                   S(24h): {formatS24(t)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">
+                <p className="mt-0.5 text-[11px] text-[#525252]">
                   1h tx range: {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()}
                 </p>
               </div>
@@ -178,13 +178,13 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
       )}
 
       {!hasCurves ? (
-        <p className="text-xs text-zinc-400">
+        <p className="text-xs text-[#525252]">
           Curves will appear once at least 30 tokens in a tercile are at risk with observed death events.
         </p>
       ) : showTable ? (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-zinc-300">
-            <thead className="border-b border-zinc-800 text-zinc-400">
+          <table className="w-full text-left text-xs text-[#0a0a0a]">
+            <thead className="border-b border-black/10 text-[#525252]">
               <tr>
                 <th className="py-2 pr-4 font-medium">Tercile</th>
                 <th className="py-2 pr-4 font-medium">n</th>
@@ -193,10 +193,10 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
                 <th className="py-2 font-medium">Truncated at</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/70">
+            <tbody className="divide-y divide-black/[0.07]">
               {orderedTerciles.map((t) => (
                 <tr key={t.label}>
-                  <td className="py-2 pr-4 font-medium text-zinc-100">
+                  <td className="py-2 pr-4 font-medium text-[#0a0a0a]">
                     {TERCILE_META[t.label].title}
                   </td>
                   <td className="py-2 pr-4 font-mono">{t.n}</td>
@@ -220,29 +220,30 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={merged} margin={{ top: 10, right: 16, left: 0, bottom: 12 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
               <XAxis
                 dataKey="t"
                 type="number"
                 domain={[0, 'dataMax']}
                 tickFormatter={(v) => `${v}h`}
-                stroke="#a1a1aa"
+                stroke="#525252"
                 fontSize={12}
               />
               <YAxis
                 domain={[0, 100]}
                 tickFormatter={(v) => `${v}%`}
-                stroke="#a1a1aa"
+                stroke="#525252"
                 fontSize={12}
                 width={44}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#18181b',
-                  borderColor: '#3f3f46',
-                  borderRadius: '0.5rem',
+                  backgroundColor: '#ffffff',
+                  borderColor: 'rgba(10, 10, 10, 0.14)',
+                  borderRadius: '4px',
                   fontSize: '12px',
-                  color: '#f4f4f5',
+                  color: '#0a0a0a',
+                  boxShadow: '0 12px 24px -12px rgba(10, 10, 10, 0.16)',
                 }}
                 formatter={(value, name) => {
                   const pct = typeof value === 'number' ? `${value.toFixed(1)}%` : '—';
@@ -250,7 +251,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
                 }}
                 labelFormatter={(label) => `Age: ${label} hours`}
               />
-              <Legend wrapperStyle={{ fontSize: '12px', color: '#d4d4d8' }} />
+              <Legend wrapperStyle={{ fontSize: '12px', color: '#0a0a0a' }} />
               <Line
                 type="stepAfter"
                 dataKey="high"

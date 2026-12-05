@@ -119,21 +119,21 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="hl-fade-in space-y-6">
       {/* Header */}
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+      <section className="flex flex-col gap-4 border-b border-black/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#1f6b3a]">
             Read-only public key lookup
           </p>
-          <h1 className="text-xl font-semibold text-zinc-100 sm:text-2xl">
+          <h1 className="text-2xl font-medium tracking-tight text-[#0a0a0a] sm:text-3xl">
             Wallet Survival Check
           </h1>
-          <p className="text-xs text-zinc-400">
+          <p className="max-w-2xl text-sm text-[#525252]">
             Inspect held SPL and Token-2022 tokens against the followed-from-birth survival cohort. Half-Life never requests signatures or transactions.
           </p>
         </div>
-        <div className="shrink-0">
+        <div className="hl-wallet-adapter shrink-0 self-start sm:self-end">
           <WalletMultiButton />
         </div>
       </section>
@@ -141,14 +141,14 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
       {!rpcConfigured && (
         <div
           role="status"
-          className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2.5 text-xs text-amber-200"
+          className="rounded border border-amber-700/25 bg-amber-50 px-4 py-2.5 text-xs text-amber-900"
         >
           Server Solana RPC (`SOLANA_RPC_URL`) is not configured yet. Set it in `.env` to enable live wallet checks.
         </div>
       )}
 
       {/* Search + Preset Controls */}
-      <section className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+      <section className="hl-card space-y-4 rounded p-4">
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
           <label className="sr-only" htmlFor="wallet-address-input">
             Solana wallet address
@@ -159,13 +159,13 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
             value={addressInput}
             onChange={(e) => setAddressInput(e.target.value)}
             placeholder="Paste a Solana wallet address (base58)…"
-            className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="flex-1 rounded border border-black/15 bg-[#f8f8f8] px-3 py-2 font-mono text-xs text-[#0a0a0a] placeholder:text-[#737373] focus:border-[#1f6b3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
           />
           <div className="flex items-center gap-2">
             <button
               type="submit"
               disabled={loading || !rpcConfigured}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-medium text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="hl-btn rounded-full bg-[#1f6b3a] px-5 py-2 text-xs font-medium text-white hover:bg-[#18572e] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
             >
               {loading ? 'Checking…' : 'Check Wallet'}
             </button>
@@ -177,7 +177,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                   setAddressInput(demoWallet);
                   void runCheck(demoWallet, preset);
                 }}
-                className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-500 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="hl-btn rounded-full border border-black/15 bg-[#f8f8f8] px-4 py-2 text-xs font-medium text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
               >
                 Demo Wallet
               </button>
@@ -186,7 +186,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
         </form>
 
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Alive definition preset">
-          <span className="mr-1 text-xs font-medium text-zinc-400">Alive rule:</span>
+          <span className="mr-1 text-xs font-medium text-[#525252]">Alive rule:</span>
           {(['strict', 'default', 'loose'] as PresetKey[]).map((key) => {
             const active = preset === key;
             return (
@@ -196,10 +196,10 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                 disabled={loading}
                 onClick={() => handlePresetChange(key)}
                 aria-pressed={active}
-                className={`rounded-lg px-3 py-1 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                className={`hl-btn rounded-full px-3.5 py-1 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
                   active
-                    ? 'bg-zinc-100 text-zinc-950'
-                    : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                    ? 'bg-[#0a0a0a] text-white'
+                    : 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee]'
                 }`}
               >
                 {PRESET_LABELS[key]}
@@ -210,7 +210,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
       </section>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-800/60 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
+        <div role="alert" className="rounded border border-red-700/25 bg-red-50 px-4 py-2.5 text-xs text-red-900">
           {error}
         </div>
       )}
@@ -220,7 +220,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
           {result.notes && result.notes.length > 0 && (
             <div
               role="status"
-              className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2 text-xs text-amber-200"
+              className="rounded border border-amber-700/25 bg-amber-50 px-4 py-2 text-xs text-amber-900"
             >
               {result.notes.join(' ')}
             </div>
@@ -251,19 +251,19 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
           </section>
 
           {/* Holdings Table */}
-          <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+          <section className="hl-card rounded p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-zinc-100">
+                <h2 className="text-sm font-medium text-[#0a0a0a]">
                   Launchpad Holdings ({result.items.filter((i) => i.isLaunchpadToken).length})
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[#525252]">
                   Launchpad tokens include conditional 24h survival odds when &ge; 30 cohort tokens are at risk at that age.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1" role="group" aria-label="Sort wallet tokens by">
-                  <span className="mr-1 text-xs text-zinc-400">Sort:</span>
+                  <span className="mr-1 text-xs text-[#525252]">Sort:</span>
                   {SORT_OPTIONS.map((opt) => {
                     const active = sortBy === opt.key;
                     return (
@@ -272,10 +272,10 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                         type="button"
                         onClick={() => setSortBy(opt.key)}
                         aria-pressed={active}
-                        className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                        className={`hl-btn rounded-full px-2.5 py-1 text-[11px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
                           active
-                            ? 'bg-emerald-600 text-white'
-                            : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                            ? 'bg-[#1f6b3a] text-white'
+                            : 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30'
                         }`}
                       >
                         {opt.label}
@@ -283,7 +283,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                     );
                   })}
                 </div>
-                <span className="font-mono text-[11px] text-zinc-400">
+                <span className="font-mono text-[11px] text-[#525252]">
                   {truncateMint(result.address)}
                 </span>
               </div>
@@ -313,17 +313,99 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
 
               if (launchpadItems.length === 0) {
                 return (
-                  <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 px-4 py-8 text-center text-xs text-zinc-400">
+                  <div className="rounded border border-black/10 bg-[#f8f8f8] px-4 py-8 text-center text-xs text-[#525252]">
                     No launchpad tokens found in this wallet.
                   </div>
                 );
               }
 
               return (
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+                <>
+                  {/* Mobile responsive cards (retains TokenAvatar coin logos) */}
+                  <div className="divide-y divide-black/[0.08] sm:hidden">
+                    {launchpadItems.map((item) => {
+                      const statusChip =
+                        item.status === 'alive'
+                          ? 'hl-chip'
+                          : item.status === 'dead'
+                            ? 'hl-chip hl-chip--dead'
+                            : 'hl-chip hl-chip--muted';
+                      const statusText =
+                        item.status === 'alive'
+                          ? 'Alive'
+                          : item.status === 'dead'
+                            ? 'Dead'
+                            : 'Unknown';
+                      const cardBody = (
+                        <div className="flex flex-col gap-2.5 py-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <TokenAvatar src={item.img} symbol={item.sym} size="md" />
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="truncate text-sm font-medium text-[#0a0a0a]">
+                                    {item.sym ?? 'Unknown'}
+                                  </span>
+                                  {item.inCohort && (
+                                    <span className="rounded bg-[#e8f3ec] px-1.5 py-0.5 text-[10px] font-medium text-[#14532d]">
+                                      Cohort
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="truncate font-mono text-[11px] text-[#525252]">
+                                  {item.dex ?? (item.program === 'token-2022' ? 'Token-2022' : 'SPL')} · {truncateMint(item.mint)}
+                                </p>
+                              </div>
+                            </div>
+                            <span className={`${statusChip} shrink-0`}>{statusText}</span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2 text-xs">
+                            <div className="hl-kv px-2.5 py-1.5">
+                              <span className="block font-mono text-[10px] text-[#525252]">24h Odds</span>
+                              <span className="hl-num font-medium text-[#1f6b3a]">
+                                {item.conditional24hOdds !== null
+                                  ? `${(item.conditional24hOdds * 100).toFixed(1)}%`
+                                  : item.inCohort && item.status === 'alive'
+                                    ? 'Maturing'
+                                    : '—'}
+                              </span>
+                            </div>
+                            <div className="hl-kv px-2.5 py-1.5">
+                              <span className="block font-mono text-[10px] text-[#525252]">Reserve</span>
+                              <span className="hl-num font-medium text-[#0a0a0a]">
+                                {formatUsd(item.res)}
+                              </span>
+                            </div>
+                            <div className="hl-kv px-2.5 py-1.5">
+                              <span className="block font-mono text-[10px] text-[#525252]">Balance</span>
+                              <span className="hl-num font-medium text-[#0a0a0a]">
+                                {formatBalance(item.uiAmount)}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+
+                      return item.inCohort ? (
+                        <button
+                          key={item.mint}
+                          type="button"
+                          onClick={() => setSelectedMint(item.mint)}
+                          className="w-full text-left transition-colors hover:bg-[#f8f8f8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
+                        >
+                          {cardBody}
+                        </button>
+                      ) : (
+                        <div key={item.mint}>{cardBody}</div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop table (retains TokenAvatar coin logos) */}
+                  <div className="hidden overflow-x-auto sm:block">
+                    <table className="w-full min-w-[720px] border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-400">
+                      <tr className="border-b border-black/10 text-[11px] uppercase tracking-wider text-[#525252]">
                         <th scope="col" className="py-2 pr-3 font-medium">Token</th>
                         <th scope="col" className="px-3 py-2 font-medium text-right">Balance</th>
                         <th scope="col" className="px-3 py-2 font-medium">Source / DEX</th>
@@ -333,11 +415,11 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                         <th scope="col" className="py-2 pl-3 font-medium text-right">24h Survival Odds</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-800/70">
+                    <tbody className="divide-y divide-black/[0.07]">
                       {launchpadItems.map((item) => (
                         <tr
                           key={item.mint}
-                          className={item.inCohort ? 'cursor-pointer hover:bg-zinc-900/80' : 'hover:bg-zinc-900/40'}
+                          className={item.inCohort ? 'cursor-pointer transition-colors duration-150 hover:bg-[#f8f8f8]' : 'transition-colors duration-150 hover:bg-[#f8f8f8]'}
                           onClick={() => {
                             if (item.inCohort) setSelectedMint(item.mint);
                           }}
@@ -353,47 +435,47 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                 className="flex items-center gap-2 text-left focus:outline-none focus-visible:underline"
                               >
                                 <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
-                                <span className="font-medium text-zinc-100">
+                                <span className="font-medium text-[#0a0a0a]">
                                   {item.sym ?? 'Unknown'}
                                 </span>
-                                <span className="font-mono text-[11px] text-zinc-400">
+                                <span className="font-mono text-[11px] text-[#525252]">
                                   {truncateMint(item.mint)}
                                 </span>
-                                <span className="rounded bg-emerald-950/70 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                                <span className="rounded bg-[#e8f3ec] px-1.5 py-0.5 text-[10px] font-medium text-[#14532d]">
                                   Cohort
                                 </span>
                               </button>
                             ) : (
                               <div className="flex items-center gap-2">
                                 <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
-                                <span className="font-medium text-zinc-100">
+                                <span className="font-medium text-[#0a0a0a]">
                                   {item.sym ?? 'Unknown'}
                                 </span>
-                                <span className="font-mono text-[11px] text-zinc-400">
+                                <span className="font-mono text-[11px] text-[#525252]">
                                   {truncateMint(item.mint)}
                                 </span>
                               </div>
                             )}
                           </td>
-                          <td className="px-3 py-2.5 text-right font-mono text-zinc-200">
+                          <td className="px-3 py-2.5 text-right font-mono text-[#0a0a0a]">
                             {formatBalance(item.uiAmount)}
                           </td>
-                          <td className="px-3 py-2.5 font-mono text-zinc-300">
+                          <td className="px-3 py-2.5 font-mono text-[#525252]">
                             {item.dex ?? (item.program === 'token-2022' ? 'Token-2022' : 'SPL')}
                             {item.ageHours !== null && (
-                              <span className="ml-1.5 text-[11px] text-zinc-500">
+                              <span className="ml-1.5 text-[11px] text-[#737373]">
                                 ({formatAgeHours(item.ageHours)})
                               </span>
                             )}
                           </td>
                           <td className="px-3 py-2.5">
                             <span
-                              className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                              className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-[11px] font-medium ${
                                 item.status === 'alive'
-                                  ? 'bg-emerald-950/70 text-emerald-300'
+                                  ? 'bg-[#e8f3ec] text-[#14532d]'
                                   : item.status === 'dead'
-                                    ? 'bg-red-950/70 text-red-300'
-                                    : 'bg-zinc-800 text-zinc-400'
+                                    ? 'bg-[#fbeae8] text-[#8c1d13]'
+                                    : 'bg-[#eeeeee] text-[#525252]'
                               }`}
                             >
                               {item.status === 'alive'
@@ -403,21 +485,21 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   : 'Unknown'}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 text-right font-mono text-zinc-200">
+                          <td className="px-3 py-2.5 text-right font-mono text-[#0a0a0a]">
                             {formatUsd(item.res)}
                           </td>
-                          <td className="px-3 py-2.5 text-right font-mono text-zinc-200">
+                          <td className="px-3 py-2.5 text-right font-mono text-[#0a0a0a]">
                             {formatUsd(item.vol24)}
                           </td>
                           <td className="py-2.5 pl-3 text-right font-mono">
                             {item.conditional24hOdds !== null ? (
-                              <span className="text-emerald-400">
+                              <span className="font-medium text-[#1f6b3a]">
                                 {(item.conditional24hOdds * 100).toFixed(1)}%
                               </span>
                             ) : item.inCohort && item.status === 'alive' ? (
-                              <span className="text-xs text-zinc-500">Maturing</span>
+                              <span className="text-xs text-[#737373]">Maturing</span>
                             ) : (
-                              <span className="text-zinc-600">—</span>
+                              <span className="text-[#737373]">—</span>
                             )}
                           </td>
                         </tr>
@@ -425,6 +507,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                     </tbody>
                   </table>
                 </div>
+                </>
               );
             })()}
           </section>
@@ -434,48 +517,70 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
             const otherItems = result.items.filter((i) => !i.isLaunchpadToken);
             if (otherItems.length === 0) return null;
             return (
-              <section className="rounded-xl border border-zinc-800 bg-zinc-900/30 p-4">
+              <section className="hl-card rounded p-4">
                 <button
                   type="button"
                   onClick={() => setShowOtherTokens((prev) => !prev)}
                   aria-expanded={showOtherTokens}
-                  className="flex w-full items-center justify-between text-left text-xs font-medium text-zinc-300 hover:text-zinc-100 focus:outline-none focus-visible:underline"
+                  className="flex w-full items-center justify-between text-left text-xs font-medium text-[#0a0a0a] hover:text-[#1f6b3a] focus:outline-none focus-visible:underline"
                 >
                   <span>Other tokens ({otherItems.length}) — not launchpad-matched</span>
-                  <span className="font-mono text-zinc-400">{showOtherTokens ? 'Hide' : 'Show'}</span>
+                  <span className="font-mono text-[#525252]">{showOtherTokens ? 'Hide' : 'Show'}</span>
                 </button>
                 {showOtherTokens && (
-                  <div className="mt-3 overflow-x-auto">
-                    <table className="w-full min-w-[560px] border-collapse text-left text-xs">
+                  <>
+                    <div className="mt-3 divide-y divide-black/[0.08] sm:hidden">
+                      {otherItems.map((item) => (
+                        <div key={item.mint} className="flex items-center justify-between gap-3 py-2.5">
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-medium text-[#0a0a0a]">
+                                {item.sym ?? 'Unknown'}
+                              </p>
+                              <p className="truncate font-mono text-[11px] text-[#525252]">
+                                {item.program === 'token-2022' ? 'Token-2022' : 'SPL'} · {truncateMint(item.mint)}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right text-xs">
+                            <p className="hl-num font-medium text-[#0a0a0a]">{formatBalance(item.uiAmount)}</p>
+                            <p className="hl-num text-[11px] text-[#525252]">{formatUsd(item.res)}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-3 hidden overflow-x-auto sm:block">
+                      <table className="w-full min-w-[560px] border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-400">
+                        <tr className="border-b border-black/10 text-[11px] uppercase tracking-wider text-[#525252]">
                           <th scope="col" className="py-2 pr-3 font-medium">Token</th>
                           <th scope="col" className="px-3 py-2 font-medium text-right">Balance</th>
                           <th scope="col" className="px-3 py-2 font-medium">Program</th>
                           <th scope="col" className="py-2 pl-3 font-medium text-right">Reserve</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-800/70">
+                      <tbody className="divide-y divide-black/[0.07]">
                         {otherItems.map((item) => (
                           <tr key={item.mint}>
                             <td className="py-2 pr-3">
                               <div className="flex items-center gap-2">
                                 <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
-                                <span className="font-medium text-zinc-200">
+                                <span className="font-medium text-[#0a0a0a]">
                                   {item.sym ?? 'Unknown'}
                                 </span>
-                                <span className="font-mono text-[11px] text-zinc-400">
+                                <span className="font-mono text-[11px] text-[#525252]">
                                   {truncateMint(item.mint)}
                                 </span>
                               </div>
                             </td>
-                            <td className="px-3 py-2 text-right font-mono text-zinc-300">
+                            <td className="px-3 py-2 text-right font-mono text-[#0a0a0a]">
                               {formatBalance(item.uiAmount)}
                             </td>
-                            <td className="px-3 py-2 font-mono text-zinc-400">
+                            <td className="px-3 py-2 font-mono text-[#525252]">
                               {item.program === 'token-2022' ? 'Token-2022' : 'SPL'}
                             </td>
-                            <td className="py-2 pl-3 text-right font-mono text-zinc-300">
+                            <td className="py-2 pl-3 text-right font-mono text-[#0a0a0a]">
                               {formatUsd(item.res)}
                             </td>
                           </tr>
@@ -483,6 +588,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                       </tbody>
                     </table>
                   </div>
+                  </>
                 )}
               </section>
             );

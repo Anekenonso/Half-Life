@@ -19,7 +19,7 @@ export function CopyShareUrlButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+      className="hl-btn rounded-full bg-[#1f6b3a] px-4 py-2 text-xs font-medium text-white hover:bg-[#18572e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
     >
       {copied ? 'Link Copied' : 'Copy Share Link'}
     </button>

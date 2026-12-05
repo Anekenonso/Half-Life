@@ -175,52 +175,58 @@ export function DashboardClient({
       ).toFixed(1)} to ${(activeWindowStat.hi * 100).toFixed(1)}%).`
     : `Cohort still maturing: ${stats.n} tokens followed since ${sinceDate}, ${windowKey} not yet measurable (requires >= 30 at risk).`;
 
-  const s24Card = formatWindowCard(stats.headline.s24);
-  const s72Card = formatWindowCard(stats.headline.s72);
-  const s7dCard = formatWindowCard(stats.headline.s7d);
+  const activeStat = formatWindowCard(activeWindowStat);
 
   return (
-    <div className="space-y-6">
+    <div className="hl-fade-in space-y-6">
       {dataSource === 'fallback-seed' && (
         <div
           role="status"
-          className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2 text-xs text-amber-200"
+          className="rounded border border-amber-700/25 bg-amber-50 px-4 py-2 text-xs text-amber-900"
         >
           Live registry unreachable; showing saved snapshot.
         </div>
       )}
 
-      {/* Headline */}
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
-            Followed-from-birth cohort
-          </p>
-          <h1 className="text-xl font-semibold leading-snug text-zinc-100 sm:text-2xl">
-            {headlineSentence}
+      {/* Header */}
+      <section className="flex flex-col gap-4 border-b border-black/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#1f6b3a]">
+            <span>Followed-from-birth cohort</span>
+            <span className="text-black/25" aria-hidden="true">/</span>
+            <span className="text-[#525252]">n = {stats.n} · Since {sinceDate}</span>
+          </div>
+          <h1 className="text-2xl font-medium tracking-tight text-[#0a0a0a] sm:text-3xl">
+            Solana Launchpad Survival
           </h1>
+          <p className="max-w-2xl text-sm text-[#525252]">
+            {headlineSentence}
+          </p>
         </div>
         <Link
           href={`/share/${encodeURIComponent(lp)}/${windowKey}?preset=${preset}`}
-          className="shrink-0 self-start rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-500 hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          className="hl-btn inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#1f6b3a] px-4 py-2 text-xs font-medium text-white hover:bg-[#18572e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] focus-visible:ring-offset-2 sm:self-end"
         >
-          Share {windowKey} Card
+          <span>Share {windowKey} Card</span>
+          <span aria-hidden="true">&rarr;</span>
         </Link>
       </section>
 
       {/* Controls */}
       <section
         aria-label="Cohort filters"
-        className="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 lg:flex-row lg:items-center lg:justify-between"
+        className="hl-card flex flex-col gap-3.5 p-4 lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-zinc-300">
-            <span className="font-medium text-zinc-400">Launchpad</span>
+          <label className="flex items-center gap-2 text-xs text-[#0a0a0a]">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#525252]">
+              Launchpad
+            </span>
             <select
               value={lp}
               disabled={loading}
               onChange={(e) => refreshDashboard(e.target.value, preset)}
-              className="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              className="rounded border border-black/15 bg-[#f8f8f8] px-2.5 py-1.5 font-mono text-xs text-[#0a0a0a] focus:border-[#1f6b3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
             >
               <option value="all">All launchpads</option>
               {stats.launchpads.map((id) => (
@@ -247,12 +253,12 @@ export function DashboardClient({
                   onClick={() => setWindowKey(w)}
                   aria-pressed={active}
                   title={supported ? `Show ${w} survival` : `${w} cohort still maturing`}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                  className={`hl-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
                     active
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-[#1f6b3a] text-white'
                       : supported
-                        ? 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
-                        : 'border border-zinc-800 bg-zinc-950 text-zinc-500 hover:text-zinc-300'
+                        ? 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee]'
+                        : 'border border-black/10 bg-[#f8f8f8] text-[#737373] hover:text-[#0a0a0a]'
                   }`}
                 >
                   {w}
@@ -262,9 +268,11 @@ export function DashboardClient({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 lg:items-end">
           <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Alive definition preset">
-            <span className="mr-1 text-xs font-medium text-zinc-400">Alive rule:</span>
+            <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-[#525252]">
+              Alive rule:
+            </span>
             {(['strict', 'default', 'loose'] as PresetKey[]).map((key) => {
               const active = preset === key;
               return (
@@ -274,10 +282,10 @@ export function DashboardClient({
                   disabled={loading}
                   onClick={() => refreshDashboard(lp, key)}
                   aria-pressed={active}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                  className={`hl-btn rounded-full px-3.5 py-1.5 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a] ${
                     active
-                      ? 'bg-zinc-100 text-zinc-950'
-                      : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                      ? 'bg-[#0a0a0a] text-white'
+                      : 'border border-black/15 bg-[#f8f8f8] text-[#0a0a0a] hover:border-black/30 hover:bg-[#eeeeee]'
                   }`}
                 >
                   {PRESET_EXPLANATIONS[key].label}
@@ -285,15 +293,35 @@ export function DashboardClient({
               );
             })}
           </div>
-          <p className="text-xs text-zinc-400">{PRESET_EXPLANATIONS[preset].detail}</p>
+          <p className="text-xs text-[#525252]">{PRESET_EXPLANATIONS[preset].detail}</p>
         </div>
       </section>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-800/60 bg-red-950/40 px-4 py-2 text-xs text-red-200">
+        <div role="alert" className="rounded border border-red-700/25 bg-red-50 px-4 py-2 text-xs text-red-900">
           {error}
         </div>
       )}
+
+      {/* Balanced 4-column Headline Metrics */}
+      <section aria-label="Headline survival metrics" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard label={`S(${windowKey})`} value={activeStat.value} subtext={activeStat.subtext} />
+        <StatCard
+          label="Graduated"
+          value={`${stats.gradPct.toFixed(1)}%`}
+          subtext={`Completed curve (n = ${stats.n})`}
+        />
+        <StatCard
+          label="Median Life"
+          value={stats.medianHours !== null ? `${stats.medianHours.toFixed(1)}h` : 'Not reached'}
+          subtext={stats.medianHours !== null ? '50% survival threshold' : 'S(t) > 50% so far'}
+        />
+        <StatCard
+          label="Cohort Size"
+          value={`${stats.n}`}
+          subtext={`${stats.launchpads.length} launchpads · ${formatTimeAgo(stats.updatedAt)}`}
+        />
+      </section>
 
       {/* Survival Curve */}
       <SurvivalChart
@@ -302,23 +330,6 @@ export function DashboardClient({
         truncatedAt={stats.truncatedAt}
         n={stats.n}
       />
-
-      {/* Stat Cards */}
-      <section aria-label="Headline survival metrics" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <StatCard label="S(24h)" value={s24Card.value} subtext={s24Card.subtext} />
-        <StatCard label="S(72h)" value={s72Card.value} subtext={s72Card.subtext} />
-        <StatCard label="S(7d)" value={s7dCard.value} subtext={s7dCard.subtext} />
-        <StatCard
-          label="Graduated"
-          value={`${stats.gradPct.toFixed(1)}%`}
-          subtext={`Tokens completed curve (n = ${stats.n})`}
-        />
-        <StatCard
-          label="Median Life"
-          value={stats.medianHours !== null ? `${stats.medianHours.toFixed(1)}h` : 'Not reached'}
-          subtext={stats.medianHours !== null ? '50% survival threshold' : 'S(t) > 50% so far'}
-        />
-      </section>
 
       {/* Launchpad Comparison Table */}
       <LaunchpadTable
@@ -343,7 +354,7 @@ export function DashboardClient({
       />
 
       {/* Data freshness line */}
-      <p className="text-xs text-zinc-400">
+      <p className="text-xs text-[#525252]">
         Registry updated {formatTimeAgo(stats.updatedAt)}; {stats.n} tokens followed since{' '}
         {sinceDate}; sampled {stats.samplePerRunPerDex} launches per hour per launchpad.
       </p>

@@ -2,20 +2,20 @@ import Link from 'next/link';
 
 export function AttributionFooter() {
   return (
-    <footer className="mt-auto border-t border-zinc-800 bg-zinc-950 py-6 text-xs text-zinc-400">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+    <footer className="mt-auto border-t border-black/10 bg-[#eeeeee] py-6 text-xs text-[#525252]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
           <a
             href="https://www.coingecko.com/en/api"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 hover:text-emerald-400"
+            className="font-medium text-[#0a0a0a] underline decoration-black/25 underline-offset-4 transition-colors duration-150 hover:text-[#1f6b3a] hover:decoration-[#1f6b3a]"
           >
             Data by CoinGecko API
           </a>
           <Link
             href="/methodology"
-            className="text-zinc-300 underline decoration-zinc-700 underline-offset-4 hover:text-emerald-400"
+            className="text-[#0a0a0a] underline decoration-black/25 underline-offset-4 transition-colors duration-150 hover:text-[#1f6b3a] hover:decoration-[#1f6b3a]"
           >
             Methodology &amp; Limits
           </Link>
@@ -23,12 +23,12 @@ export function AttributionFooter() {
             href="https://github.com/Anekenonso/Half-Life"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-zinc-200"
+            className="text-[#525252] transition-colors duration-150 hover:text-[#0a0a0a]"
           >
             Source
           </a>
         </div>
-        <p className="text-zinc-400">
+        <p className="text-[#525252]">
           Descriptive survival analytics only. Not financial advice.
         </p>
       </div>

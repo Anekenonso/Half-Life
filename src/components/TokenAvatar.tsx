@@ -29,7 +29,7 @@ export function TokenAvatar({ src, symbol, size = 'sm' }: TokenAvatarProps) {
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailedSrc(validSrc)}
-        className={`${sizeClass} shrink-0 rounded-full border border-zinc-700/80 bg-zinc-900 object-cover`}
+        className={`${sizeClass} shrink-0 rounded-full border border-black/15 bg-[#eeeeee] object-cover`}
       />
     );
   }
@@ -37,7 +37,7 @@ export function TokenAvatar({ src, symbol, size = 'sm' }: TokenAvatarProps) {
   return (
     <span
       aria-hidden="true"
-      className={`${sizeClass} inline-flex shrink-0 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-800 font-mono font-semibold text-zinc-300`}
+      className={`${sizeClass} inline-flex shrink-0 items-center justify-center rounded-full border border-black/15 bg-[#eeeeee] font-mono font-semibold text-[#0a0a0a]`}
     >
       {fallbackChar}
     </span>

@@ -1,21 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #f8f8f8;
+  --foreground: #0a0a0a;
+  --surface: #eeeeee;
+  --card: #ffffff;
+  --muted: #525252;
+  --accent: #1f6b3a;
+  --accent-ink: #ffffff;
+  --border: rgb(10 10 10 / 0.12);
+  --border-strong: rgb(10 10 10 / 0.22);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Motion layer aligned with design-studio motion.css */
+.hl-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: transform var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+}
+
+.hl-kv {
+  background: var(--background);
+  border: 1px solid rgb(10 10 10 / 0.08);
+  border-radius: 4px;
+}
+
+.hl-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #e8f3ec;
+  color: #14532d;
+}
+
+.hl-chip--dead {
+  background: #fbeae8;
+  color: #8c1d13;
+}
+
+.hl-chip--muted {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.hl-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(10 10 10 / 0.08);
+  margin-bottom: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hl-card--interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 28px -18px rgb(10 10 10 / 0.22);
+    transition-duration: 180ms;
+  }
+}
+
+.hl-btn {
+  transition: background-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    transform var(--m-press) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hl-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-press);
+  }
+}
+
+.hl-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+@keyframes hl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hl-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hl-fade-in {
+  animation: hl-fade-up 320ms var(--m-ease-enter) both;
+}
+
+.hl-drawer-in {
+  animation: hl-drawer-in 240ms var(--m-ease-enter) both;
+}
+
+/* Solana wallet-adapter button light-theme integration */
+.hl-wallet-adapter .wallet-adapter-button {
+  background-color: #1f6b3a !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+}
+
+.hl-wallet-adapter .wallet-adapter-button:hover:not([disabled]) {
+  background-color: #18572e !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

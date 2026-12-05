@@ -1,25 +1,63 @@
-import type { Metadata } from 'next';
-import { SiteHeader } from '@/components/SiteHeader';
-import { AttributionFooter } from '@/components/AttributionFooter';
-import './globals.css';
+import type { Metadata, Viewport } from 'next';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
-export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: 'Half-Life | Solana Launchpad Token Survival Analytics',
-  description:
-    'Kaplan-Meier survival analytics for Solana launchpad tokens followed from birth, with 95% confidence intervals and wallet survival checks.',
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#f8f8f8',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: 'Half-Life: Solana launchpad token survival analytics',
+  description:
+    'Kaplan-Meier survival curves with 95% confidence intervals, early-signal stratification, and read-only wallet checks for Solana launchpad tokens.',
+  openGraph: {
+    type: 'website',
+    title: 'Half-Life: Solana launchpad token survival analytics',
+    description:
+      'Kaplan-Meier survival curves with 95% confidence intervals, early-signal stratification, and read-only wallet checks for Solana launchpad tokens.',
+    images: [
+      {
+        url: '/share/all/24h/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Half-Life — Solana Launchpad Token Survival Analytics',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/share/all/24h/opengraph-image'],
+  },
+  other: {
+    'site-kind': 'software',
+    'page-type': 'software',
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
-        <AttributionFooter />
-      </body>
+    <html
+      lang="en"
+      data-type="software"
+      data-radius="sharp"
+      data-buttons="pill"
+      data-motion=""
+      className="h-full antialiased"
+    >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
