@@ -6,12 +6,12 @@ export function AttributionFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
           <a
-            href="https://www.coingecko.com/en/api"
+            href="https://www.coingecko.com/en/api/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-[#0a0a0a] underline decoration-black/25 underline-offset-4 transition-colors duration-150 hover:text-[#1f6b3a] hover:decoration-[#1f6b3a]"
           >
-            Data by CoinGecko API
+            Powered by CoinGecko API
           </a>
           <Link
             href="/methodology"

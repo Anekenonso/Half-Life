@@ -121,7 +121,7 @@ export async function renderShareOgImage(
               Median: {stats.medianHours !== null ? `${stats.medianHours.toFixed(1)}h` : 'Not reached'}
             </span>
           </div>
-          <span style={{ color: '#71717a' }}>Data by CoinGecko API</span>
+          <span style={{ color: '#71717a' }}>Powered by CoinGecko API</span>
         </div>
       </div>
     ),

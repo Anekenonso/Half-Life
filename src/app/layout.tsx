@@ -21,7 +21,7 @@ export const metadata: Metadata = {
       'Kaplan-Meier survival curves with 95% confidence intervals, early-signal stratification, and read-only wallet checks for Solana launchpad tokens.',
     images: [
       {
-        url: '/share/all/24h/opengraph-image',
+        url: '/api/og?lp=all&window=24h&preset=default',
         width: 1200,
         height: 630,
         alt: 'Half-Life — Solana Launchpad Token Survival Analytics',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/share/all/24h/opengraph-image'],
+    images: ['/api/og?lp=all&window=24h&preset=default'],
   },
   other: {
     'site-kind': 'software',

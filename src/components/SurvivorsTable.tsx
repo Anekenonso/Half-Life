@@ -77,6 +77,7 @@ export function SurvivorsTable({
             </label>
             <input
               id="survivors-search"
+              name="survivors-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -213,29 +214,33 @@ export function SurvivorsTable({
             </table>
           </div>
 
-          {total > limit && (
+          {(total > limit || query.trim()) && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs text-muted">
               <span className="hl-num">
-                Showing {offset + 1}–{Math.min(offset + items.length, total)} of {total}
+                {query.trim()
+                  ? `Showing ${filteredItems.length} matching on this page (${total} total)`
+                  : `Showing ${offset + 1}–${Math.min(offset + items.length, total)} of ${total}`}
               </span>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="secondary"
-                  size="xs"
-                  disabled={loading || offset <= 0}
-                  onClick={() => onPageChange(Math.max(0, offset - limit))}
-                >
-                  Previous
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="xs"
-                  disabled={loading || offset + items.length >= total}
-                  onClick={() => onPageChange(offset + limit)}
-                >
-                  Next
-                </Button>
-              </div>
+              {!query.trim() && total > limit && (
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    disabled={loading || offset <= 0}
+                    onClick={() => onPageChange(Math.max(0, offset - limit))}
+                  >
+                    Previous
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    disabled={loading || offset + items.length >= total}
+                    onClick={() => onPageChange(offset + limit)}
+                  >
+                    Next
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </>

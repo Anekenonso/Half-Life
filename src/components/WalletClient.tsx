@@ -170,6 +170,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
           </label>
           <input
             id="wallet-address-input"
+            name="wallet-address"
             type="text"
             value={addressInput}
             onChange={(e) => setAddressInput(e.target.value)}
