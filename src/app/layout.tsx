@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const DEFAULT_SITE_URL = 'https://halflife-protocol.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_URL;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -10,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: 'Half-Life: Solana launchpad token survival analytics',
   description:
     'Kaplan Meier survival curves with 95% confidence intervals, early signal stratification, and read only wallet checks for Solana launchpad tokens.',

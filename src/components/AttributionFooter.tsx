@@ -11,7 +11,7 @@ export function AttributionFooter() {
             rel="noopener noreferrer"
             className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-[#1f6b3a]"
           >
-            Powered by CoinGecko API
+            Data by CoinGecko API
           </a>
           <Link
             href="/methodology"
