@@ -33,19 +33,19 @@ const TERCILE_META: Record<
 > = {
   high: {
     title: 'High 1h activity',
-    color: '#1f6b3a',
+    color: 'var(--accent)',
     dash: undefined,
     badgeVariant: 'success',
   },
   mid: {
     title: 'Mid 1h activity',
-    color: '#b45309',
+    color: 'var(--warning)',
     dash: '6 3',
     badgeVariant: 'warning',
   },
   low: {
     title: 'Low 1h activity',
-    color: '#525252',
+    color: 'var(--muted)',
     dash: '2 3',
     badgeVariant: 'neutral',
   },
@@ -146,7 +146,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
                 <p className="hl-num mt-2 text-sm font-medium text-foreground">
                   S(24h): {formatS24(t)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <p className="mt-0.5 text-xs text-muted">
                   1h tx range: {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()}
                 </p>
               </div>
@@ -162,6 +162,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
       ) : showTable ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-foreground">
+            <caption className="sr-only">Early signal tercile thresholds</caption>
             <thead className="border-b border-border text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">Tercile</th>
@@ -194,23 +195,23 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
         <div
           className="h-64 w-full sm:h-72"
           role="img"
-          aria-label="Kaplan-Meier survival curves split by first-hour transaction tercile"
+          aria-label="Kaplan-Meier survival curves split by first-hour transaction tercile, with median and truncation markers"
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={merged} margin={{ top: 10, right: 16, left: 0, bottom: 12 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
               <XAxis
                 dataKey="t"
                 type="number"
                 domain={[0, 'dataMax']}
                 tickFormatter={(v) => `${v}h`}
-                stroke="#525252"
+                stroke="var(--muted)"
                 fontSize={12}
               />
               <YAxis
                 domain={[0, 100]}
                 tickFormatter={(v) => `${v}%`}
-                stroke="#525252"
+                stroke="var(--muted)"
                 fontSize={12}
                 width={44}
               />

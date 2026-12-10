@@ -112,6 +112,7 @@ export function SurvivalChart({
       {showTable ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-foreground">
+            <caption className="sr-only">Kaplan-Meier curve data</caption>
             <thead className="border-b border-border text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">Hours</th>
@@ -137,22 +138,22 @@ export function SurvivalChart({
           </table>
         </div>
       ) : (
-        <div className="h-60 w-full sm:h-80" role="img" aria-label={`Survival curve for ${n} tokens`}>
+        <div className="h-60 w-full sm:h-80" role="img" aria-label={`Kaplan-Meier survival curve for ${n} tokens, with median and truncation markers`}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
               <XAxis
                 dataKey="t"
                 type="number"
                 domain={[0, 'dataMax']}
                 tickFormatter={(v) => `${v}h`}
-                stroke="#525252"
+                stroke="var(--muted)"
                 fontSize={12}
               />
               <YAxis
                 domain={[0, 100]}
                 tickFormatter={(v) => `${v}%`}
-                stroke="#525252"
+                stroke="var(--muted)"
                 fontSize={12}
                 width={44}
               />
@@ -194,11 +195,11 @@ export function SurvivalChart({
               {medianHours !== null && (truncatedAt === null || medianHours <= truncatedAt) && (
                 <ReferenceLine
                   x={medianHours}
-                  stroke="#9a6700"
+                  stroke="var(--warning)"
                   strokeDasharray="4 4"
                   label={{
                     value: `Median ${medianHours.toFixed(1)}h`,
-                    fill: '#9a6700',
+                    fill: 'var(--warning)',
                     fontSize: 11,
                     position: 'top',
                   }}
@@ -207,11 +208,11 @@ export function SurvivalChart({
               {truncatedAt !== null && truncatedAt > 0 && (
                 <ReferenceLine
                   x={truncatedAt}
-                  stroke="#525252"
+                  stroke="var(--muted)"
                   strokeDasharray="2 2"
                   label={{
                     value: 'n < 30',
-                    fill: '#525252',
+                    fill: 'var(--muted)',
                     fontSize: 11,
                     position: 'insideTopRight',
                   }}

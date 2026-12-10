@@ -25,7 +25,7 @@ function WindowCell({ stat }: { stat: WindowStat | null }) {
       <span className="hl-num text-sm font-medium text-foreground">
         {(stat.s * 100).toFixed(1)}%
       </span>
-      <span className="hl-num block text-[11px] text-muted">
+      <span className="hl-num block text-xs text-muted">
         {(stat.lo * 100).toFixed(1)}–{(stat.hi * 100).toFixed(1)}%
       </span>
     </div>
@@ -74,7 +74,7 @@ export function LaunchpadTable({
                   type="button"
                   onClick={() => onSelectLp(isSelected ? 'all' : row.lp)}
                   aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-2 font-mono text-xs font-medium focus:outline-none focus-visible:underline ${
+                  className={`inline-flex items-center gap-2 font-mono text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     isSelected ? 'text-accent-soft-ink' : 'text-foreground'
                   }`}
                 >
@@ -115,8 +115,9 @@ export function LaunchpadTable({
       {/* Desktop table */}
       <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+          <caption className="sr-only">Launchpad survival comparison</caption>
           <thead>
-            <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted">
+            <tr className="border-b border-border text-xs text-muted">
               <th scope="col" className="py-2 pr-3 font-medium">Launchpad</th>
               <th scope="col" className="px-3 py-2 text-right font-medium">Followed (n)</th>
               <th scope="col" className="px-3 py-2 text-right font-medium">S(24h)</th>
@@ -142,7 +143,7 @@ export function LaunchpadTable({
                       type="button"
                       onClick={() => onSelectLp(isSelected ? 'all' : row.lp)}
                       aria-pressed={isSelected}
-                      className={`inline-flex items-center gap-2 font-mono text-xs font-medium focus:outline-none focus-visible:underline ${
+                      className={`inline-flex items-center gap-2 font-mono text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                         isSelected ? 'text-accent-soft-ink' : 'text-foreground hover:text-accent'
                       }`}
                     >

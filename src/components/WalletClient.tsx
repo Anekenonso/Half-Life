@@ -140,7 +140,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
       {/* Header */}
       <section className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+          <p className="font-mono text-xs text-accent">
             Read-only public key lookup
           </p>
           <h1 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
@@ -289,7 +289,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                   onChange={setSortBy}
                   size="xs"
                 />
-                <span className="font-mono text-[11px] text-muted">
+                <span className="font-mono text-xs text-muted">
                   {truncateMint(result.address)}
                 </span>
               </div>
@@ -350,7 +350,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   </span>
                                   {item.inCohort && <Badge variant="success">Cohort</Badge>}
                                 </div>
-                                <p className="truncate font-mono text-[11px] text-muted">
+                                <p className="truncate font-mono text-xs text-muted">
                                   {item.dex ?? (item.program === 'token-2022' ? 'Token-2022' : 'SPL')} · {truncateMint(item.mint)}
                                 </p>
                               </div>
@@ -396,8 +396,9 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                   {/* Desktop table */}
                   <div className="hidden overflow-x-auto sm:block">
                     <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+                      <caption className="sr-only">Launchpad token wallet checks</caption>
                       <thead>
-                        <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted">
+                        <tr className="border-b border-border text-xs text-muted">
                           <th scope="col" className="py-2 pr-3 font-medium">Token</th>
                           <th scope="col" className="px-3 py-2 text-right font-medium">Balance</th>
                           <th scope="col" className="px-3 py-2 font-medium">Source / DEX</th>
@@ -440,13 +441,13 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                       e.stopPropagation();
                                       setSelectedMint(item.mint);
                                     }}
-                                    className="flex items-center gap-2 text-left focus:outline-none focus-visible:underline"
+                                    className="flex items-center gap-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                   >
                                     <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
                                     <span className="font-medium text-foreground">
                                       {item.sym ?? 'Unknown'}
                                     </span>
-                                    <span className="font-mono text-[11px] text-muted">
+                                    <span className="font-mono text-xs text-muted">
                                       {truncateMint(item.mint)}
                                     </span>
                                     <Badge variant="success">Cohort</Badge>
@@ -457,7 +458,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                     <span className="font-medium text-foreground">
                                       {item.sym ?? 'Unknown'}
                                     </span>
-                                    <span className="font-mono text-[11px] text-muted">
+                                    <span className="font-mono text-xs text-muted">
                                       {truncateMint(item.mint)}
                                     </span>
                                   </div>
@@ -469,7 +470,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                               <td className="px-3 py-2.5 font-mono text-muted">
                                 {item.dex ?? (item.program === 'token-2022' ? 'Token-2022' : 'SPL')}
                                 {item.ageHours !== null && (
-                                  <span className="ml-1.5 text-[11px] text-muted">
+                                  <span className="ml-1.5 text-xs text-muted">
                                     ({formatAgeHours(item.ageHours)})
                                   </span>
                                 )}
@@ -515,7 +516,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                   type="button"
                   onClick={() => setShowOtherTokens((prev) => !prev)}
                   aria-expanded={showOtherTokens}
-                  className="flex w-full items-center justify-between text-left text-xs font-medium text-foreground hover:text-accent focus:outline-none focus-visible:underline"
+                  className="flex w-full items-center justify-between text-left text-xs font-medium text-foreground hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <span>Other tokens ({otherItems.length}) — not launchpad-matched</span>
                   <span className="font-mono text-muted">{showOtherTokens ? 'Hide' : 'Show'}</span>
@@ -531,22 +532,23 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                               <p className="truncate text-xs font-medium text-foreground">
                                 {item.sym ?? 'Unknown'}
                               </p>
-                              <p className="truncate font-mono text-[11px] text-muted">
+                              <p className="truncate font-mono text-xs text-muted">
                                 {item.program === 'token-2022' ? 'Token-2022' : 'SPL'} · {truncateMint(item.mint)}
                               </p>
                             </div>
                           </div>
                           <div className="text-right text-xs">
                             <p className="hl-num font-medium text-foreground">{formatBalance(item.uiAmount)}</p>
-                            <p className="hl-num text-[11px] text-muted">{formatUsd(item.res)}</p>
+                            <p className="hl-num text-xs text-muted">{formatUsd(item.res)}</p>
                           </div>
                         </div>
                       ))}
                     </div>
                     <div className="mt-3 hidden overflow-x-auto sm:block">
                       <table className="w-full min-w-[560px] border-collapse text-left text-xs">
+                        <caption className="sr-only">Other token wallet checks</caption>
                         <thead>
-                          <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted">
+                          <tr className="border-b border-border text-xs text-muted">
                             <th scope="col" className="py-2 pr-3 font-medium">Token</th>
                             <th scope="col" className="px-3 py-2 text-right font-medium">Balance</th>
                             <th scope="col" className="px-3 py-2 font-medium">Program</th>
@@ -562,7 +564,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   <span className="font-medium text-foreground">
                                     {item.sym ?? 'Unknown'}
                                   </span>
-                                  <span className="font-mono text-[11px] text-muted">
+                                  <span className="font-mono text-xs text-muted">
                                     {truncateMint(item.mint)}
                                   </span>
                                 </div>

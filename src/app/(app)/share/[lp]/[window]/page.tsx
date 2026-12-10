@@ -94,10 +94,10 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
     <div className="hl-fade-in mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[#1f6b3a]">
+          <p className="font-mono text-xs text-accent">
             Shareable Cohort Card
           </p>
-          <h1 className="mt-1 text-2xl font-medium tracking-tight text-[#0a0a0a] sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
             {label} — {win} Survival
           </h1>
         </div>
@@ -105,7 +105,7 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
           <CopyShareUrlButton />
           <Link
             href="/dashboard"
-            className="hl-btn rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-medium text-[#0a0a0a] hover:border-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b3a]"
+            className="hl-btn rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Back to Dashboard
           </Link>
@@ -113,15 +113,15 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
       </div>
 
       {/* Card Preview */}
-      <article className="hl-card rounded p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-[#0a0a0a]">
+      <article className="hl-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <HalfLifeMark size={18} />
             <span>Half-Life</span>
-            <span className="text-[#737373]">/</span>
-            <span className="font-mono text-[#1f6b3a]">{label}</span>
+            <span className="text-muted">/</span>
+            <span className="font-mono text-accent">{label}</span>
           </div>
-          <span className="rounded bg-[#eeeeee] px-2.5 py-0.5 text-xs capitalize text-[#0a0a0a]">
+          <span className="rounded bg-surface px-2.5 py-0.5 text-xs capitalize text-foreground">
             {preset} rule · {win} window
           </span>
         </div>
@@ -129,37 +129,37 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
         <div className="my-8">
           {stat ? (
             <>
-              <p className="font-mono text-5xl font-medium tracking-tight text-[#0a0a0a]">
+              <p className="font-mono text-5xl font-medium tracking-tight text-foreground">
                 {(stat.s * 100).toFixed(1)}%
               </p>
-              <p className="mt-2 font-mono text-sm text-[#525252]">
+              <p className="mt-2 font-mono text-sm text-muted">
                 95% CI: {(stat.lo * 100).toFixed(1)}%–{(stat.hi * 100).toFixed(1)}% ({stat.n} at risk at {win})
               </p>
             </>
           ) : (
             <>
-              <p className="font-mono text-3xl font-medium text-amber-800">Cohort Still Maturing</p>
-              <p className="mt-2 text-sm text-[#525252]">
+              <p className="font-mono text-3xl font-medium text-muted">Cohort Still Maturing</p>
+              <p className="mt-2 text-sm text-muted">
                 {stats.n} tokens followed since {sinceDate}. Measuring {win} survival requires &ge; 30 tokens at risk.
               </p>
             </>
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 border-t border-black/10 pt-4 text-xs sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 border-t border-border pt-4 text-xs sm:grid-cols-3">
           <div className="hl-kv p-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252]">Followed Cohort</p>
-            <p className="hl-num mt-1 text-base font-medium text-[#0a0a0a]">n = {stats.n}</p>
+            <p className="font-mono text-xs text-muted">Followed Cohort</p>
+            <p className="hl-num mt-1 text-base font-medium text-foreground">n = {stats.n}</p>
           </div>
           <div className="hl-kv p-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252]">Graduated</p>
-            <p className="hl-num mt-1 text-base font-medium text-[#0a0a0a]">
+            <p className="font-mono text-xs text-muted">Graduated</p>
+            <p className="hl-num mt-1 text-base font-medium text-foreground">
               {stats.gradPct.toFixed(1)}%
             </p>
           </div>
           <div className="hl-kv p-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252]">Median Life</p>
-            <p className="hl-num mt-1 text-base font-medium text-[#0a0a0a]">
+            <p className="font-mono text-xs text-muted">Median Life</p>
+            <p className="hl-num mt-1 text-base font-medium text-foreground">
               {stats.medianHours !== null ? `${stats.medianHours.toFixed(1)}h` : 'Not reached'}
             </p>
           </div>
@@ -167,7 +167,7 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
       </article>
 
       {/* Window switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#525252]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex items-center gap-2">
           <span>Switch window:</span>
           {(['24h', '72h', '7d'] as const).map((w) => (
@@ -176,8 +176,8 @@ async function ShareCardLoader({ params, searchParams }: SharePageProps) {
               href={`/share/${encodeURIComponent(lp)}/${w}?preset=${preset}`}
               className={`hl-btn rounded-full border px-3 py-1 font-mono ${
                 w === win
-                  ? 'border-[#1f6b3a] bg-[#e8f3ec] font-medium text-[#14532d]'
-                  : 'border-black/15 bg-white text-[#0a0a0a] hover:border-black/30'
+                  ? 'border-accent bg-accent-soft font-medium text-accent-soft-ink'
+                  : 'border-border bg-card text-foreground hover:border-border'
               }`}
             >
               {w}
@@ -195,8 +195,8 @@ export default function SharePage(props: SharePageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-3xl space-y-4">
-          <div className="h-8 w-1/2 animate-pulse rounded bg-[#eeeeee]" />
-          <div className="h-64 animate-pulse rounded bg-[#eeeeee]" />
+          <div className="h-8 w-1/2 animate-pulse rounded bg-surface" />
+          <div className="h-64 animate-pulse rounded bg-surface" />
         </div>
       }
     >

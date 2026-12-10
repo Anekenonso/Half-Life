@@ -303,9 +303,9 @@ export function DashboardClient({
       {/* Header */}
       <section className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accent">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-accent">
             <span>Followed-from-birth cohort</span>
-            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span className="text-muted" aria-hidden="true">/</span>
             <span className="text-muted">n = {stats.n} · Since {sinceDate}</span>
           </div>
           <h1 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
@@ -334,7 +334,7 @@ export function DashboardClient({
       >
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-xs text-foreground">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span className="font-mono text-xs text-muted">
               Launchpad
             </span>
             <select
@@ -374,7 +374,7 @@ export function DashboardClient({
           )}
 
           {loading && (
-            <span role="status" className="font-mono text-[11px] text-muted">
+            <span role="status" className="font-mono text-xs text-muted">
               Updating…
             </span>
           )}

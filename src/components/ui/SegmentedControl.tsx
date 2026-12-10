@@ -37,7 +37,7 @@ export function SegmentedControl<T extends string>({
   return (
     <div className="flex flex-wrap items-center gap-1" role="group" aria-label={label}>
       {showLabel && (
-        <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+        <span className="mr-1 font-mono text-xs text-muted">
           {label}:
         </span>
       )}
@@ -47,7 +47,7 @@ export function SegmentedControl<T extends string>({
           <button
             key={opt.key}
             type="button"
-            disabled={disabled}
+            disabled={disabled || opt.muted}
             onClick={() => onChange(opt.key)}
             aria-pressed={active}
             title={opt.title}

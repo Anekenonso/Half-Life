@@ -111,19 +111,19 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                 size="lg"
               />
               <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
+                <p className="text-xs font-medium text-accent">
                   Token Cohort Record
                 </p>
                 <h2 className="mt-0.5 truncate text-lg font-medium text-foreground">
                   {liveInfo?.symbol ?? detail?.sym ?? 'Token'}
                 </h2>
                 <div className="mt-1 flex items-center gap-2">
-                  <code className="truncate font-mono text-xs text-muted">{mint}</code>
+                  <code className="min-w-0 max-w-full truncate font-mono text-xs text-muted">{mint}</code>
                   <Button
                     variant="secondary"
                     size="xs"
                     onClick={() => copyMint(mint)}
-                    className="min-w-[54px] shrink-0"
+                    className="min-w-14 shrink-0"
                   >
                     {copied ? 'Copied' : 'Copy'}
                   </Button>
@@ -160,7 +160,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                 {/* Status summary */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="hl-kv p-3">
-                    <p className="text-[11px] uppercase tracking-wider text-muted">
+                    <p className="text-xs text-muted">
                       Status ({detail.preset})
                     </p>
                     <p className="mt-1 flex items-center gap-2 text-sm font-medium">
@@ -174,7 +174,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                     </p>
                   </div>
                   <div className="hl-kv p-3">
-                    <p className="text-[11px] uppercase tracking-wider text-muted">Observed Age</p>
+                    <p className="text-xs text-muted">Observed Age</p>
                     <p className="hl-num mt-1 text-sm font-medium text-foreground">
                       {formatAgeHours(detail.ageHours)}
                     </p>
@@ -183,7 +183,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
 
                 {/* Conditional 24h survival odds */}
                 <div className="hl-kv p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-muted">
+                  <p className="text-xs text-muted">
                     Conditional 24h Survival Odds
                   </p>
                   {detail.status === 'dead' ? (
@@ -208,7 +208,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                 {/* Birth vs Latest metrics */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="hl-kv p-3">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    <p className="text-xs font-medium text-muted">
                       Birth Hour (m0)
                     </p>
                     <dl className="mt-2 space-y-1 text-xs">
@@ -228,7 +228,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                   </div>
 
                   <div className="hl-kv p-3">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    <p className="text-xs font-medium text-muted">
                       Latest Check
                     </p>
                     <dl className="mt-2 space-y-1 text-xs">
@@ -252,7 +252,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
 
                 {/* Preset breakdown */}
                 <div className="hl-kv p-3">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+                  <p className="text-xs font-medium text-muted">
                     Alive Rule Breakdown (2-Strike Rule)
                   </p>
                   <div className="mt-2 divide-y divide-border-subtle text-xs">
@@ -300,7 +300,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                 {/* Live Security Signals (CoinGecko Token Info) */}
                 <div className="hl-kv p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    <p className="text-xs font-medium text-muted">
                       Security Signals (Live)
                     </p>
                     {liveInfo?.gtVerified && <Badge variant="success">GT Verified</Badge>}

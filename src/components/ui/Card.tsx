@@ -30,7 +30,7 @@ interface KeyValueCellProps {
 export function KeyValueCell({ label, value, className = '' }: KeyValueCellProps) {
   return (
     <div className={`hl-kv px-2.5 py-1.5 ${className}`.trim()}>
-      <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">
+      <span className="block font-mono text-xs text-muted">
         {label}
       </span>
       <div className="hl-num mt-0.5 text-xs font-medium text-foreground">{value}</div>

@@ -126,7 +126,7 @@ export function SurvivorsTable({
                       <p className="truncate text-sm font-medium text-foreground">
                         {row.sym ? row.sym : 'Unknown'}
                       </p>
-                      <p className="truncate font-mono text-[11px] text-muted">
+                      <p className="truncate font-mono text-xs text-muted">
                         {row.dex} · {truncateMint(row.mint)}
                       </p>
                     </div>
@@ -150,8 +150,9 @@ export function SurvivorsTable({
           {/* Desktop table */}
           <div className="hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+              <caption className="sr-only">Survivor tokens</caption>
               <thead>
-                <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted">
+                <tr className="border-b border-border text-xs text-muted">
                   <th scope="col" className="py-2 pr-3 font-medium">Token</th>
                   <th scope="col" className="px-3 py-2 font-medium">Launchpad</th>
                   <th scope="col" className="px-3 py-2 text-right font-medium">Age</th>
@@ -175,14 +176,14 @@ export function SurvivorsTable({
                           e.stopPropagation();
                           onSelectToken(row.mint);
                         }}
-                        className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:underline"
+                        className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <TokenAvatar src={row.img} symbol={row.sym} size="sm" />
                         <div className="min-w-0">
                           <span className="font-medium text-foreground">
                             {row.sym ? row.sym : 'Unknown'}
                           </span>
-                          <span className="ml-2 font-mono text-[11px] text-muted">
+                          <span className="ml-2 font-mono text-xs text-muted">
                             {truncateMint(row.mint)}
                           </span>
                         </div>
