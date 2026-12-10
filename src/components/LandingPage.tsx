@@ -719,56 +719,61 @@ export function LandingPage({
 
             <div className="span-6 start-7">
               <dl className="faq">
-                <div className="faq__item">
-                  <dt>
+                <details className="faq__item">
+                  <summary>
                     <h3>Does wallet check request a signature?</h3>
-                  </dt>
-                  <dd>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
                     No. Wallet Check is read-only: it queries public SPL and
                     Token-2022 balances via Solana RPC and never prompts for a
                     signature or transaction.
-                  </dd>
-                </div>
-                <div className="faq__item">
-                  <dt>
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
                     <h3>Why truncate curves below 30 tokens?</h3>
-                  </dt>
-                  <dd>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
                     Small risk sets produce wide, unstable Kaplan-Meier jumps.
                     Half-Life hides or truncates estimates whenever fewer than
                     30 tokens remain at risk.
-                  </dd>
-                </div>
-                <div className="faq__item">
-                  <dt>
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
                     <h3>What happens when a token graduates?</h3>
-                  </dt>
-                  <dd>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
                     Death is tracked at the token mint level, not per pool. When
                     a token graduates to an AMM such as PumpSwap or Meteora DAMM
                     v2, Half-Life follows its most liquid pool.
-                  </dd>
-                </div>
-                <div className="faq__item">
-                  <dt>
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
                     <h3>How does Half-Life&apos;s two-strike rule work?</h3>
-                  </dt>
-                  <dd>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
                     A token is marked dead only after two consecutive dead
                     hourly checks at least 50 minutes apart. Missing API data
                     never adds a strike.
-                  </dd>
-                </div>
-                <div className="faq__item">
-                  <dt>
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
                     <h3>Where does Half-Life market data come from?</h3>
-                  </dt>
-                  <dd>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
                     Pool creation timestamps, reserves, 24-hour volumes, and
                     security info come from the CoinGecko Onchain API
                     (GeckoTerminal).
-                  </dd>
-                </div>
+                  </div>
+                </details>
               </dl>
             </div>
           </div>

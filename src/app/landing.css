@@ -569,3 +569,36 @@ main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.faq__item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.faq__item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__chev {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms cubic-bezier(0.32,0.72,0,1);
+  flex-shrink: 0;
+}
+.faq__item[open] .faq__chev {
+  transform: rotate(180deg);
+}
+.faq__answer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 300ms cubic-bezier(0.32,0.72,0,1), padding 300ms cubic-bezier(0.32,0.72,0,1);
+  padding-bottom: 0;
+}
+.faq__item[open] .faq__answer {
+  max-height: 400px;
+  padding-bottom: 16px;
+}
