@@ -593,12 +593,5 @@ main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
   transform: rotate(180deg);
 }
 .faq__answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 300ms cubic-bezier(0.32,0.72,0,1), margin 300ms cubic-bezier(0.32,0.72,0,1);
-  margin-bottom: 0;
-}
-.faq__item[open] .faq__answer {
-  max-height: 400px;
-  margin-bottom: 16px;
+  margin-top: 4px;
 }
