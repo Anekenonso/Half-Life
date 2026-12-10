@@ -22,8 +22,8 @@
   --border-subtle: rgb(10 10 10 / 0.08);
   --border-strong: rgb(10 10 10 / 0.22);
   --ring: #1f6b3a;
-  --m-in: 150ms;
-  --m-out: 120ms;
+  --m-in: 200ms;
+  --m-out: 200ms;
   --m-press: 90ms;
   --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
@@ -51,8 +51,8 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
   --color-ring: var(--ring);
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
@@ -193,7 +193,7 @@
 }
 
 .hl-fade-in {
-  animation: hl-fade-up 220ms var(--m-ease-enter) both;
+  animation: hl-fade-up 800ms var(--m-ease-enter) both;
 }
 
 .hl-backdrop-in {
@@ -230,4 +230,9 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }

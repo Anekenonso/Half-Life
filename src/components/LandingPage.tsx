@@ -127,7 +127,7 @@ export function LandingPage({
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                <h1 id="hero-h">
+                <h1 id="hero-h" style={{ backgroundImage: "linear-gradient(to right, #000000, #666666)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
                   Survival analytics for Solana launchpad tokens
                 </h1>
                 <p className="hero__lead">
