@@ -595,3 +595,18 @@ main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
 .faq__answer {
   margin-top: 4px;
 }
+
+/* Tagline reveal (word by word scroll activation) */
+.tagline {
+  padding: var(--padt) 0 var(--padb);
+}
+.tagline__text {
+  max-width: 680px;
+}
+.tagline__word {
+  opacity: 0.3;
+  transition: opacity 800ms cubic-bezier(0.32,0.72,0,1);
+}
+.tagline__word.is-in {
+  opacity: 1;
+}

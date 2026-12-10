@@ -76,7 +76,7 @@ export default function HomePage() {
       <Suspense
         fallback={
           <main id="top" className="wrap" style={{ paddingTop: 120 }}>
-            <h1>Survival analytics for Solana launchpad tokens</h1>
+            <h1>See which Solana launchpad tokens survive</h1>
           </main>
         }
       >

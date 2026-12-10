@@ -5,6 +5,7 @@ import type { EarlySignalResult } from '@/lib/survival';
 import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
 import { HalfLifeMark } from './HalfLifeMark';
 import { LandingRuntime } from './LandingRuntime';
+import { TaglineReveal } from './TaglineReveal';
 
 function ButtonArrow() {
   return (
@@ -71,7 +72,7 @@ export function LandingPage({
             </div>
             <div className="nav__item">
               <a className="nav__link" href="#chapters">
-                Method
+                How it works
               </a>
             </div>
             <div className="nav__item">
@@ -128,32 +129,29 @@ export function LandingPage({
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
                 <h1 id="hero-h" style={{ backgroundImage: "linear-gradient(to right, #000000, #666666)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-                  Survival analytics for Solana launchpad tokens
+                  See which Solana launchpad tokens survive
                 </h1>
                 <p className="hero__lead">
-                  Half-Life follows new Solana launches from birth with
-                  Kaplan-Meier curves, 95% confidence bands, and read-only
-                  wallet survival checks.
+                  Half-Life samples fresh Solana launches hourly, tracks each
+                  token across bonding curve graduation, and plots survival
+                  curves with confidence bands plus read only wallet checks.
                 </p>
                 <div className="btn-row">
-                  <Link className="btn btn--primary" href="/dashboard">
-                    <span>See live cohort</span>
-                    <ButtonArrow />
-                  </Link>
-                  <Link className="btn btn--secondary" href="/wallet">
-                    Check a wallet
-                  </Link>
-                </div>
+ <Link className="btn btn--primary" href="/dashboard">
+  <span>See live cohort</span>
+  <ButtonArrow />
+ </Link>
+ </div>
                 <p className="hero__proof">
-                  Tracks {stats.launchpads.length} launchpads hourly with a
-                  60-minute entry cap.
-                </p>
+                  Tracks {stats.n} tokens across {stats.launchpads.length}
+                  launchpads with a 60 min entry cap.
+</p>
               </div>
 
               <div
                 className="hero__art hl-hero-art span-6 start-7"
                 role="img"
-                aria-label="Half-Life cohort window showing followed Solana tokens and 24-hour Kaplan-Meier survival odds"
+                aria-label="Half-Life cohort window showing followed Solana tokens and 24h Kaplan Meier survival odds"
               >
                 <div
                   className="ly-piece ly-piece--main hl-win ui"
@@ -215,7 +213,7 @@ export function LandingPage({
                   aria-hidden="true"
                 >
                   <div className="hl-note-card__head">
-                    <h5>24h Kaplan-Meier</h5>
+                    <h5>24h Kaplan Meier</h5>
                     <span className="hl-chip">95% CI</span>
                   </div>
                   <div className="hl-note-line">
@@ -240,7 +238,60 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 2. APP-FRAME (live cohort research window) */}
+        {/* 1b. TAGLINE REVEAL */}
+<TaglineReveal />
+
+{/* 1c. BENEFITS */}
+<section
+ className="section"
+ id="benefits"
+ aria-labelledby="benefits-h"
+>
+<div className="wrap">
+<div className="section-head">
+<h2 id="benefits-h">Why Half-Life</h2>
+</div>
+<ul className="rows">
+<li>
+<span className="rows__name">
+Follow every token from birth
+<small>Hourly sampling with a 60 min entry cap keeps the cohort free of survivor bias.</small>
+</span>
+<span className="rows__value hl-mono">15 / DEX / hr</span>
+</li>
+<li>
+<span className="rows__name">
+Read survival with confidence
+<small>Kaplan Meier curves with 95% confidence bands for 24h and 72h windows.</small>
+</span>
+<span className="rows__value hl-mono">95% CI</span>
+</li>
+<li>
+<span className="rows__name">
+Compare launchpads by survival
+<small>Per launchpad 24h survival from the followed cohort.</small>
+</span>
+<span className="rows__value hl-mono">{stats.launchpads.length} launchpads</span>
+</li>
+<li>
+<span className="rows__name">
+Test early signals
+<small>First hour activity terciles show whether early activity predicts 24h survival.</small>
+</span>
+<span className="rows__value hl-mono">1.5x</span>
+</li>
+<li>
+<span className="rows__name">
+Check any wallet read only
+<small>Conditional 24h survival odds for SPL and Token 2022 holdings, zero signatures.</small>
+</span>
+<span className="rows__value hl-mono">Read only</span>
+</li>
+</ul>
+</div>
+</section>
+
+{/* 2. APP-FRAME (live cohort research window) */}
         <section
           className="section"
           id="app"
@@ -377,19 +428,19 @@ export function LandingPage({
         >
           <div className="wrap mo-pc__grid">
             <div className="mo-pc__text">
-              <h2 id="chapters-h">Half-Life survival pipeline</h2>
+              <h2 id="chapters-h">How it works</h2>
               <ol className="mo-pc__steps">
                 <li className="mo-pc__step">
                   <h3>Half-Life cohort entry</h3>
                   <p>
                     The hourly collector samples up to 15 newest pools per DEX
-                    with zero liquidity filters and a 60-minute entry cap.
+                    with zero liquidity filters and a 60 min entry cap.
                   </p>
                   <figure className="mo-pc__visual">
                     <div className="hl-chapter-panel ui">
                       <div>
                         <span className="t-label muted">
-                          Step 1 · Entry &amp; two-strike rule
+                          Step 1 · Entry &amp; two strike rule
                         </span>
                         <h4>Zero survivor bias on entry</h4>
                       </div>
@@ -418,16 +469,16 @@ export function LandingPage({
                 <li className="mo-pc__step">
                   <h3>Half-Life signal terciles</h3>
                   <p>
-                    Tokens split into terciles by first-hour reserve and volume
-                    to test whether early activity predicts 24-hour survival.
+                    Tokens split into terciles by first hour reserve and volume
+                    to test whether early activity predicts 24h survival.
                   </p>
                   <figure className="mo-pc__visual">
                     <div className="hl-chapter-panel ui">
                       <div>
                         <span className="t-label muted">
-                          Step 2 · Early-signal terciles
+                          Step 2 · Early signal terciles
                         </span>
-                        <h4>First-hour activity splits</h4>
+                        <h4>First hour activity splits</h4>
                       </div>
                       <ul className="rows">
                         <li>
@@ -465,7 +516,7 @@ export function LandingPage({
                   <h3>Half-Life wallet check</h3>
                   <p>
                     Connect Phantom or Solflare or paste a public address to map
-                    SPL and Token-2022 holdings to 24-hour survival odds.
+                    SPL and Token 2022 holdings to 24h survival odds.
                   </p>
                   <figure className="mo-pc__visual">
                     <div className="hl-chapter-panel ui">
@@ -473,19 +524,19 @@ export function LandingPage({
                         <span className="t-label muted">
                           Step 3 · Conditional odds
                         </span>
-                        <h4>Read-only SPL &amp; Token-2022 check</h4>
+                        <h4>Read only SPL &amp; Token 2022 check</h4>
                       </div>
                       <ul className="rows">
                         <li>
                           <span className="rows__name">Signatures asked</span>
                           <span className="rows__value hl-mono">
-                            0 (read-only)
+                            0 (read only)
                           </span>
                         </li>
                         <li>
                           <span className="rows__name">Token programs</span>
                           <span className="rows__value hl-mono">
-                            SPL &amp; Token-2022
+                            SPL &amp; Token 2022
                           </span>
                         </li>
                         <li>
@@ -513,7 +564,7 @@ export function LandingPage({
               </div>
               <div className="span-6 start-7">
                 <p className="t-lead">
-                  An hourly GitHub Actions collector reads CoinGecko on-chain
+                  An hourly GitHub Actions collector reads CoinGecko on chain
                   pools, publishes to the registry, and serves Next.js routes on
                   Vercel.
                 </p>
@@ -551,7 +602,7 @@ export function LandingPage({
                         <img src="/assets/icons/solana.svg" alt="" className="ic ic-20" />
                         Solana RPC
                       </span>
-                      <small className="hl-mono">Read-only wallet check</small>
+                      <small className="hl-mono">Read only wallet check</small>
                     </span>
                     <span className="rows__value hl-mono">SPL + 2022</span>
                   </li>
@@ -614,7 +665,7 @@ export function LandingPage({
                   <li>
                     <span className="rows__name">
                       Full documentation
-                      <small>Two-strike rule and caveats</small>
+                      <small>Two strike rule and caveats</small>
                     </span>
                     <span className="rows__value">
                       <Link className="hl-dark-link" href="/methodology">
@@ -694,7 +745,7 @@ export function LandingPage({
                     className="ic ic-24"
                     aria-hidden="true"
                   />
-                  <span>Read-only wallet check, zero signatures</span>
+                  <span>Read only wallet check, zero signatures</span>
                 </div>
                 <div className="hl-faq-card__item">
                   <img
@@ -712,7 +763,7 @@ export function LandingPage({
                     className="ic ic-24"
                     aria-hidden="true"
                   />
-                  <span>SPL and Token-2022 mint mapping</span>
+                  <span>SPL and Token 2022 mint mapping</span>
                 </div>
               </div>
             </div>
@@ -725,8 +776,8 @@ export function LandingPage({
                     <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </summary>
                   <div className="faq__answer">
-                    No. Wallet Check is read-only: it queries public SPL and
-                    Token-2022 balances via Solana RPC and never prompts for a
+                    No. Wallet Check is read only: it queries public SPL and
+                    Token 2022 balances via Solana RPC and never prompts for a
                     signature or transaction.
                   </div>
                 </details>
@@ -736,7 +787,7 @@ export function LandingPage({
                     <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </summary>
                   <div className="faq__answer">
-                    Small risk sets produce wide, unstable Kaplan-Meier jumps.
+                    Small risk sets produce wide, unstable Kaplan Meier jumps.
                     Half-Life hides or truncates estimates whenever fewer than
                     30 tokens remain at risk.
                   </div>
@@ -754,7 +805,7 @@ export function LandingPage({
                 </details>
                 <details className="faq__item">
                   <summary>
-                    <h3>How does Half-Life&apos;s two-strike rule work?</h3>
+                    <h3>How does Half-Life&apos;s two strike rule work?</h3>
                     <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </summary>
                   <div className="faq__answer">
@@ -769,9 +820,37 @@ export function LandingPage({
                     <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </summary>
                   <div className="faq__answer">
-                    Pool creation timestamps, reserves, 24-hour volumes, and
+                    Pool creation timestamps, reserves, 24h volumes, and
                     security info come from the CoinGecko Onchain API
                     (GeckoTerminal).
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
+                    <h3>How often is data updated?</h3>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
+                    The registry updates hourly from the collector.
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
+                    <h3>What are the alive presets?</h3>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
+                    Strict, Default, and Loose set minimum reserve and 24h
+                    volume thresholds.
+                  </div>
+                </details>
+                <details className="faq__item">
+                  <summary>
+                    <h3>Is this financial advice?</h3>
+                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </summary>
+                  <div className="faq__answer">
+                    No. Descriptive survival analytics only.
                   </div>
                 </details>
               </dl>
@@ -803,7 +882,7 @@ export function LandingPage({
                   <span>Half-Life</span>
                 </a>
                 <p className="footer__lede">
-                  Survival analytics for Solana launchpad tokens.
+                  See which Solana launchpad tokens survive.
                 </p>
               </div>
               <div className="span-2 footer__col">
@@ -821,7 +900,7 @@ export function LandingPage({
                 <h3>Method</h3>
                 <ul>
                   <li>
-                    <a href="#chapters">Kaplan-Meier</a>
+                    <a href="#chapters">How it works</a>
                   </li>
                   <li>
                     <a href="#limits">Alive presets</a>
@@ -863,6 +942,8 @@ export function LandingPage({
 
             <div className="footer__legal">
               <span>Half-Life &middot; 2026</span>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
               <Link href="/methodology">Methodology &amp; Limits</Link>
               <a
                 href="https://www.coingecko.com/en/api"
