@@ -22,7 +22,8 @@ interface SurvivorsTableProps {
 }
 
 const SORT_OPTIONS: Array<{ key: SurvivorSortKey; label: string }> = [
-  { key: 'res', label: 'Reserve' },
+  { key: 'newest', label: 'Newest' },
+ { key: 'res', label: 'Reserve' },
   { key: 'vol24', label: '24h Volume' },
   { key: 'age', label: 'Age' },
 ];

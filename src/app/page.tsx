@@ -45,7 +45,7 @@ async function LandingLoader() {
   const survivors = computeSurvivors(registry, {
     lp: 'all',
     preset: 'default',
-    sort: 'res',
+    sort: 'newest',
     limit: 12,
     offset: 0,
   });

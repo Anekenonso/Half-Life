@@ -91,7 +91,7 @@ export function computeCompare(registry: Registry, preset: PresetKey = 'default'
   });
 }
 
-export type SurvivorSortKey = 'age' | 'res' | 'vol24';
+export type SurvivorSortKey = 'newest' | 'age' | 'res' | 'vol24';
 
 export interface SurvivorRow {
   mint: string;
@@ -130,7 +130,7 @@ export function computeSurvivors(
 ): SurvivorsResponse {
   const lp = options.lp ?? 'all';
   const preset = options.preset ?? 'default';
-  const sort = options.sort ?? 'res';
+  const sort = options.sort ?? 'newest';
   const limit = Math.min(100, Math.max(1, options.limit ?? 50));
   const offset = Math.max(0, options.offset ?? 0);
 
@@ -155,7 +155,9 @@ export function computeSurvivors(
   }
 
   rows.sort((a, b) => {
-    if (sort === 'age') {
+    if (sort === 'newest') {
+ if (b.born !== a.born) return b.born - a.born;
+ } else if (sort === 'age') {
       if (b.ageHours !== a.ageHours) return b.ageHours - a.ageHours;
     } else if (sort === 'vol24') {
       const av = a.vol24 ?? -1;
