@@ -1,6 +1,10 @@
 # Half-Life Project Status
 
-Last updated: 2026-12-05
+Last updated: 2026-12-10
+
+## Update 2026-12-10
+- `.env` now sets `DATA_SOURCE=remote` with `REGISTRY_REMOTE_URL` pointing at the `data` branch registry; the app loads it (source: remote, 7,694 tokens, 159 runs) instead of the stale seed (1,805 tokens, 35 runs).
+- Doc mismatch fixed: Build-plan now says `POST /api/wallet-check` (and the route file `src/app/api/wallet-check/route.ts`), matching the implementation.
 
 ## Current Phase
 **Phase 4: Hardening & Documentation (complete; ready for Phase 5 Demo & Submission)** — Live cohort has matured past 24h (`1,805` tokens across `35` hourly runs), all live features verified via Chrome DevTools, seed snapshot & screenshots updated, and `DashboardClient` async race fixed.
