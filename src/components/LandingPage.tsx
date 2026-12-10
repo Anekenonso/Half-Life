@@ -825,34 +825,6 @@ Check any wallet read only
                     (GeckoTerminal).
                   </div>
                 </details>
-                <details className="faq__item">
-                  <summary>
-                    <h3>How often is data updated?</h3>
-                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </summary>
-                  <div className="faq__answer">
-                    The registry updates hourly from the collector.
-                  </div>
-                </details>
-                <details className="faq__item">
-                  <summary>
-                    <h3>What are the alive presets?</h3>
-                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </summary>
-                  <div className="faq__answer">
-                    Strict, Default, and Loose set minimum reserve and 24h
-                    volume thresholds.
-                  </div>
-                </details>
-                <details className="faq__item">
-                  <summary>
-                    <h3>Is this financial advice?</h3>
-                    <svg className="faq__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </summary>
-                  <div className="faq__answer">
-                    No. Descriptive survival analytics only.
-                  </div>
-                </details>
               </dl>
             </div>
           </div>
