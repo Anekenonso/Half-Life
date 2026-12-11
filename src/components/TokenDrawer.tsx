@@ -147,9 +147,9 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
           <div className="mt-4 flex-1 space-y-5">
             {loading && (
               <div className="space-y-3" aria-busy="true" aria-label="Loading token details">
-                <div className="h-16 animate-pulse rounded bg-surface" />
-                <div className="h-28 animate-pulse rounded bg-surface" />
-                <div className="h-28 animate-pulse rounded bg-surface" />
+                <div className="h-16 animate-pulse rounded motion-reduce:animate-none bg-surface" />
+                <div className="h-28 animate-pulse rounded motion-reduce:animate-none bg-surface" />
+                <div className="h-28 animate-pulse rounded motion-reduce:animate-none bg-surface" />
               </div>
             )}
 

@@ -195,8 +195,8 @@ export default function SharePage(props: SharePageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-3xl space-y-4">
-          <div className="h-8 w-1/2 animate-pulse rounded bg-surface" />
-          <div className="h-64 animate-pulse rounded bg-surface" />
+          <div className="h-8 w-1/2 animate-pulse rounded motion-reduce:animate-none bg-surface" />
+          <div className="h-64 animate-pulse rounded motion-reduce:animate-none bg-surface" />
         </div>
       }
     >

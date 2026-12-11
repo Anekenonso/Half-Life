@@ -18,8 +18,8 @@
   --warning: #78350f;
   --warning-soft: #fffbeb;
   --warning-border: rgb(180 83 9 / 0.25);
-  --border: rgb(10 10 10 / 0.12);
-  --border-subtle: rgb(10 10 10 / 0.08);
+  --border: rgb(10 10 10 / 0.1);
+  --border-subtle: rgb(10 10 10 / 0.07);
   --border-strong: rgb(10 10 10 / 0.22);
   --ring: #1f6b3a;
   --m-in: 200ms;
