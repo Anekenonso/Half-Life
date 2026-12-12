@@ -6,25 +6,25 @@ Survival analytics for Solana launchpad tokens.
 - **Built:** from 3 Dec 2026, during the hackathon window (1–15 Dec 2026)
 - **Live:** https://halflife-protocol.vercel.app/ | 
 
-![Live app walkthrough: landing, dashboard, preset switch, wallet demo, methodology](https://raw.githubusercontent.com/Anekenonso/Half-Life/ee8efcc33e0b5c82a8022f83ac854b7140c354da/docs/img/walkthrough.gif)
+![Live app walkthrough: landing, dashboard, preset switch, wallet demo, methodology](docs/img/walkthrough.gif)
 
 ## Product tour
 
 ### 1. Followed-From-Birth Survival Dashboard
 
-![Half-Life Survival Dashboard showing Kaplan-Meier curve, confidence bands, and preset controls](https://raw.githubusercontent.com/Anekenonso/Half-Life/ee8efcc33e0b5c82a8022f83ac854b7140c354da/docs/img/dashboard.png)
+![Half-Life Survival Dashboard showing Kaplan-Meier curve, confidence bands, and preset controls](docs/img/dashboard.png)
 
 Most token analytics only show survivors. Half-Life samples the newest fresh launches hourly (15 per launchpad) within 60 minutes of birth, with no liquidity filters, tracks death at the token level across bonding-curve graduation, and plots Kaplan-Meier survival curves with 95% confidence bands across **Strict**, **Default**, and **Loose** alive definitions.
 
 ### 2. Early-Signal Tercile Analysis
 
-![Half-Life Early-Signal Panel comparing 24h survival by early-activity terciles](https://raw.githubusercontent.com/Anekenonso/Half-Life/ee8efcc33e0b5c82a8022f83ac854b7140c354da/docs/img/early.png)
+![Half-Life Early-Signal Panel comparing 24h survival by early-activity terciles](docs/img/early.png)
 
 Does early traction actually predict survival? Half-Life splits the followed cohort into Low, Mid, and High terciles by transactions observed by first sight (within 60 minutes of birth) and surfaces a headline ratio only when the result is monotonic, the 95% confidence bands separate, and at least 30 tokens are at risk.
 
 ### 3. Read-Only Wallet Survival Check
 
-![Half-Life Wallet Survival Check showing held launchpad tokens and 24h conditional odds](https://raw.githubusercontent.com/Anekenonso/Half-Life/ee8efcc33e0b5c82a8022f83ac854b7140c354da/docs/img/wallet.png)
+![Half-Life Wallet Survival Check showing held launchpad tokens and 24h conditional odds](docs/img/wallet.png)
 
 Connect a wallet, paste any public Solana address, or try the demo wallet—completely read-only with no signing required. Half-Life inspects SPL Token and Token-2022 holdings, flags alive vs. dead launchpad tokens, and computes conditional 24-hour survival odds $P(\text{alive at } a + 24\text{h} \mid \text{alive at } a)$ for each token's age.
 
