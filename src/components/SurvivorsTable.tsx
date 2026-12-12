@@ -61,13 +61,13 @@ export function SurvivorsTable({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-medium text-foreground">
-            Active Survivors{' '}
+            Not yet confirmed dead{' '}
             <span className="hl-num text-xs text-muted">
               ({query.trim() ? `${filteredItems.length} of ${total}` : total})
             </span>
           </h2>
           <p className="text-xs text-muted">
-            Tokens from the followed cohort still alive under the active rule. Select a row to inspect birth &amp; survival details.
+            Followed tokens not yet confirmed dead under the active rule. Alive means the latest check met the rule; at-risk and unchecked tokens are labelled. Select a row to inspect.
           </p>
         </div>
 
@@ -134,8 +134,15 @@ export function SurvivorsTable({
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
                     {row.grad !== null && <Badge variant="success">Graduated</Badge>}
-                    <Badge variant={row.strikes === 0 ? 'success' : 'danger'} mono>
-                      {row.strikes}/2
+                    <Badge
+                      variant={row.status === 'alive' ? 'success' : 'danger'}
+                      mono
+                    >
+                      {row.status === 'alive'
+                        ? 'Alive'
+                        : row.status === 'unchecked'
+                          ? 'Unchecked'
+                          : `At risk ${row.strikes}/2`}
                     </Badge>
                   </div>
                 </div>
@@ -160,7 +167,7 @@ export function SurvivorsTable({
                   <th scope="col" className="px-3 py-2 text-right font-medium">Reserve</th>
                   <th scope="col" className="px-3 py-2 text-right font-medium">24h Vol</th>
                   <th scope="col" className="px-3 py-2 text-right font-medium">Graduated</th>
-                  <th scope="col" className="py-2 pl-3 text-right font-medium">Strikes</th>
+                  <th scope="col" className="py-2 pl-3 text-right font-medium">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">

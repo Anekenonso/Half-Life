@@ -170,7 +170,13 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                         }`}
                         aria-hidden="true"
                       />
-                      {detail.status === 'alive' ? 'Alive' : 'Dead'}
+                      {detail.status === 'alive'
+                        ? 'Alive'
+                        : detail.status === 'at-risk'
+                          ? 'At risk'
+                          : detail.status === 'unchecked'
+                            ? 'Unchecked'
+                            : 'Dead'}
                     </p>
                   </div>
                   <div className="hl-kv p-3">
@@ -186,9 +192,11 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                   <p className="text-xs text-muted">
                     Conditional 24h Survival Odds
                   </p>
-                  {detail.status === 'dead' ? (
+                  {detail.status !== 'alive' ? (
                     <p className="mt-1 text-xs text-muted">
-                      Token is already classified dead under the {detail.preset} rule.
+                      {detail.status === 'dead'
+                        ? `Token is already classified dead under the ${detail.preset} rule.`
+                        : `Token is ${detail.status} under the ${detail.preset} rule, so conditional odds are not shown.`}
                     </p>
                   ) : detail.conditional24h.odds !== null ? (
                     <p className="mt-1 text-xs text-foreground">
@@ -269,7 +277,11 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                           >
                             {p.status === 'alive'
                               ? 'Alive'
-                              : `Dead @ ${formatAgeHours(p.deadAgeHours ?? 0)}`}
+                              : p.status === 'dead'
+                                ? `Dead @ ${formatAgeHours(p.deadAgeHours ?? 0)}`
+                                : p.status === 'unchecked'
+                                  ? 'Unchecked'
+                                  : 'At risk'}
                           </span>
                         </div>
                       );

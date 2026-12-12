@@ -121,7 +121,8 @@ describe('evaluateWalletHoldings', () => {
       cohortCount: 2,
       launchpadCount: 3,
       aliveCount: 2,
-      deadCount: 2,
+      atRiskCount: 1,
+      deadCount: 1,
       unknownCount: 1,
     });
 
@@ -141,7 +142,8 @@ describe('evaluateWalletHoldings', () => {
     expect(result.items[2].status).toBe('alive');
 
     expect(result.items[3].mint).toBe('extDeadNonLp');
-    expect(result.items[3].status).toBe('dead');
+    // Below the alive rule at the latest check is at risk, not confirmed dead.
+    expect(result.items[3].status).toBe('at-risk');
 
     expect(result.items[4].mint).toBe('unknownMint');
     expect(result.items[4].status).toBe('unknown');

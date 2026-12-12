@@ -1,5 +1,5 @@
 import { ALIVE_PRESETS, PRESET_KEYS, type PresetKey } from './config';
-import type { StrikeState } from './alive';
+import { classifyTokenStatus, evaluate, type StrikeState, type TokenStatus } from './alive';
 import type { Registry } from './registry';
 import {
   buildObservations,
@@ -105,6 +105,7 @@ export interface SurvivorRow {
   grad: number | null;
   chk: number;
   strikes: number;
+  status: Exclude<TokenStatus, 'dead'>;
 }
 
 export interface SurvivorsResponse {
@@ -151,6 +152,15 @@ export function computeSurvivors(
       grad: tok.grad,
       chk: tok.chk,
       strikes: dState.k,
+      status: classifyTokenStatus({
+        dead: dState.dead,
+        strikes: dState.k,
+        checkedAfterEntry: tok.chk > tok.seen,
+        meetsPreset: evaluate(
+          { reserveUsd: tok.last.res, volume24hUsd: tok.last.vol24 },
+          registry.cfg.alive
+        )[preset],
+      }) as Exclude<TokenStatus, 'dead'>,
     });
   }
 
@@ -195,7 +205,7 @@ export interface TokenDetail {
   grad: number | null;
   ageHours: number;
   preset: PresetKey;
-  status: 'alive' | 'dead';
+  status: TokenStatus;
   m0: {
     res: number | null;
     tx1h: number | null;
@@ -205,7 +215,7 @@ export interface TokenDetail {
     res: number | null;
     vol24: number | null;
   };
-  presets: Record<PresetKey, StrikeState & { status: 'alive' | 'dead'; deadAgeHours: number | null }>;
+  presets: Record<PresetKey, StrikeState & { status: TokenStatus; deadAgeHours: number | null }>;
   conditional24h: {
     lp: string;
     odds: number | null;
@@ -230,14 +240,22 @@ export function computeTokenDetail(
     presets[key] = {
       k: state.k,
       dead: state.dead,
-      status: state.dead === null ? 'alive' : 'dead',
+      status: classifyTokenStatus({
+        dead: state.dead,
+        strikes: state.k,
+        checkedAfterEntry: tok.chk > tok.seen,
+        meetsPreset: evaluate(
+          { reserveUsd: tok.last.res, volume24hUsd: tok.last.vol24 },
+          registry.cfg.alive
+        )[key],
+      }),
       deadAgeHours: state.dead !== null ? Math.max(0, (state.dead - tok.born) / 3600) : null,
     };
   }
 
   let conditionalOdds: number | null = null;
   let conditionalLp = tok.dex;
-  if (activeState.dead === null) {
+  if (presets[preset].status === 'alive') {
     const dexObs = buildObservations(registry, preset, tok.dex);
     const dexKm = computeKM(dexObs, MIN_AT_RISK);
     conditionalOdds = computeConditionalOdds(dexObs, dexKm, ageHours, MIN_AT_RISK);
@@ -265,7 +283,7 @@ export function computeTokenDetail(
     grad: tok.grad,
     ageHours,
     preset,
-    status: activeState.dead === null ? 'alive' : 'dead',
+    status: presets[preset].status,
     m0: tok.m0,
     last: tok.last,
     presets,

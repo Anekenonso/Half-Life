@@ -88,3 +88,16 @@ describe('Kaplan-Meier survival math', () => {
     });
   });
 });
+
+describe('display curve downsampling', () => {
+  it('caps displayed points while keeping the raw curve exact', () => {
+    const obs = Array.from({ length: 1000 }, (_, i) => ({
+      durationHours: i + 1,
+      event: 1 as const,
+    }));
+    const km = computeKM(obs, 1);
+    expect(km.rawCurve.length).toBe(1000);
+    expect(km.curve.length).toBeLessThanOrEqual(300);
+    expect(km.curve[km.curve.length - 1].t).toBe(1000);
+  });
+});

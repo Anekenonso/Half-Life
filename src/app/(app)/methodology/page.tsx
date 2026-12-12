@@ -21,7 +21,7 @@ export default function MethodologyPage() {
           How Half-Life Measures Token Survival
         </h1>
         <p className="max-w-2xl text-sm text-muted">
-          Every figure on Half-Life comes from a cohort of Solana launchpad tokens followed from birth without selection on liquidity or outcome.
+          Every figure on Half-Life comes from a newest-first sampled cohort of Solana launchpad tokens followed from near birth without selection on liquidity or outcome.
         </p>
       </header>
 
@@ -151,10 +151,10 @@ export default function MethodologyPage() {
             </div>
             <ul className="list-disc space-y-2 pl-5 text-muted">
               <li>
-                At first sight (within 60 minutes of birth), each token&apos;s first-hour transaction count (buys + sells) is recorded. The followed cohort is split into three equal-count terciles: <strong>Low</strong>, <strong>Mid</strong>, and <strong>High</strong> first-hour activity, with a separate Kaplan-Meier curve per tercile.
+                At first sight (within 60 minutes of birth), each token&apos;s transaction count so far (buys + sells) is recorded. This is activity by first sight, not a completed first hour, so the panel shows the median first-sight age per tercile. The followed cohort is split into three equal-count terciles: <strong>Low</strong>, <strong>Mid</strong>, and <strong>High</strong> early activity, with a separate Kaplan-Meier curve per tercile.
               </li>
               <li>
-                <strong>Strict finding rule:</strong> A headline ratio is shown only when, at <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">t = 24h</code>, the 95% confidence intervals of the High and Low terciles do not overlap and both have at least 30 tokens at risk. Otherwise, the panel reports &ldquo;No clear difference yet (cohort still maturing)&rdquo;. This is descriptive, not causal.
+                <strong>Strict finding rule:</strong> A headline ratio is shown only when the terciles are monotonic and, at <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">t = 24h</code>, the 95% confidence intervals of the High and Low terciles do not overlap and both have at least 30 tokens at risk. Otherwise, the panel reports &ldquo;No clear difference yet (cohort still maturing)&rdquo;. This is descriptive, not causal.
               </li>
             </ul>
           </section>
@@ -165,7 +165,7 @@ export default function MethodologyPage() {
               <h2 className="text-lg font-medium tracking-tight text-foreground">Conditional 24h Wallet Odds</h2>
             </div>
             <p className="text-muted">
-              For a held launchpad token of age <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a</code> hours, the Wallet Check computes <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">P(alive at a + 24h | alive at a) = S(a + 24) / S(a)</code> using the launchpad&apos;s Default curve when at least 30 tokens remain at risk (falling back to the all-launchpads curve otherwise). If either <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a</code> or <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a + 24</code> lies outside the displayed curve or <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">S(a) = 0</code>, it reports &ldquo;not enough history for this age&rdquo;.
+              For a held launchpad token of age <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a</code> hours, the Wallet Check computes <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">P(alive at a + 24h | alive at a) = S(a + 24) / S(a)</code> using the launchpad&apos;s curve for the selected alive preset when at least 30 tokens remain at risk (falling back to the all-launchpads curve otherwise). If either <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a</code> or <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">a + 24</code> lies outside the displayed curve or <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">S(a) = 0</code>, it reports &ldquo;not enough history for this age&rdquo;.
             </p>
           </section>
 
@@ -176,7 +176,7 @@ export default function MethodologyPage() {
             </div>
             <ol className="list-decimal space-y-1.5 pl-5 text-muted">
               <li>Launches before the collector started (3 Dec 2026) are not in the followed cohort.</li>
-              <li>Sampling takes up to 15 newest launches per launchpad per hourly pass, not every launch.</li>
+              <li>Sampling takes up to 15 newest launches per launchpad per hourly pass, not every launch; it is a newest-first sample, not a census.</li>
               <li>Time resolution is approximately one hour (collector interval; GitHub Actions cron can delay by several minutes).</li>
               <li>&ldquo;Alive&rdquo; is a liquidity and volume rule, not a judgment of project quality.</li>
               <li>Wash trading can make a dead token look alive. Alive does not mean safe.</li>

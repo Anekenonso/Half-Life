@@ -108,7 +108,8 @@ describe('computeTokenDetail', () => {
 
     const detail = computeTokenDetail(reg, 'mintX', 'default');
     expect(detail).not.toBeNull();
-    expect(detail!.status).toBe('alive');
+    // One strike under Default means at risk, even though latest metrics meet the rule.
+    expect(detail!.status).toBe('at-risk');
     expect(detail!.ageHours).toBe(12);
     expect(detail!.presets.strict.status).toBe('dead');
     expect(detail!.presets.strict.deadAgeHours).toBe(4);

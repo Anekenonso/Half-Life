@@ -103,7 +103,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
 
   const hasCurves = data.terciles.some((t) => t.curve.length > 0);
   const merged = hasCurves ? buildMergedSeries(data.terciles) : [];
-  const isPositiveFinding = !data.finding.startsWith('No clear difference yet');
+  const isPositiveFinding = !data.finding.startsWith('No clear');
 
   const orderedTerciles = [...data.terciles].sort((a, b) => {
     const order = { high: 0, mid: 1, low: 2 };
@@ -113,7 +113,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
   return (
     <ChartCard
       title="Does early traction predict survival?"
-      subtitle="Tokens seen within 60 minutes of birth, split into terciles by first-hour transactions."
+      subtitle="Tokens seen within 60 minutes of birth, split into terciles by transactions observed by first sight."
       ariaLabel="Early traction survival signal"
       showTable={showTable}
       onToggleTable={() => setShowTable((prev) => !prev)}
@@ -147,7 +147,8 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
                   S(24h): {formatS24(t)}
                 </p>
                 <p className="mt-0.5 text-xs text-muted">
-                  1h tx range: {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()}
+                  Tx by first sight: {t.minTx1h.toLocaleString()}–{t.maxTx1h.toLocaleString()} ·
+                  median seen at {t.medianSeenAgeMin.toFixed(0)}m
                 </p>
               </div>
             );
@@ -167,7 +168,7 @@ export function EarlySignalPanel({ data, loading = false }: EarlySignalPanelProp
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">Tercile</th>
                 <th scope="col" className="py-2 pr-4 font-medium">n</th>
-                <th scope="col" className="py-2 pr-4 font-medium">1h tx range</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Tx by first sight</th>
                 <th scope="col" className="py-2 pr-4 font-medium">S(24h) (95% CI)</th>
                 <th scope="col" className="py-2 font-medium">Truncated at</th>
               </tr>
