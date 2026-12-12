@@ -37,6 +37,8 @@ next-env.d.ts
 data/registry.json
 .taste-skill
 POSTMORTEM-2026-12-06.md
+docs
+demo-production
 # Spike scripts, debug dumps, and non-fixture sample dumps
 scripts/spike/
 docs/samples/*
