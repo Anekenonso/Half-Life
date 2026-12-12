@@ -31,7 +31,7 @@ export function SegmentedControl<T extends string>({
   size = 'sm',
 }: SegmentedControlProps<T>) {
   const activeClass =
-    activeTone === 'dark' ? 'bg-foreground text-card' : 'bg-accent text-accent-ink';
+    activeTone === 'dark' ? 'bg-neutral-900 text-white' : 'bg-accent text-white';
   const sizeClass = size === 'xs' ? 'px-3 py-1 text-xs' : 'px-3.5 py-1.5 text-xs';
 
   return (

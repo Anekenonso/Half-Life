@@ -201,7 +201,7 @@ export function SurvivalChart({
                     value: `Median ${medianHours.toFixed(1)}h`,
                     fill: 'var(--warning)',
                     fontSize: 11,
-                    position: 'top',
+                    position: 'insideTopLeft',
                   }}
                 />
               )}

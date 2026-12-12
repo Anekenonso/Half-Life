@@ -4,10 +4,10 @@ export type ButtonVariant = 'primary' | 'secondary' | 'dark' | 'ghost';
 export type ButtonSize = 'xs' | 'sm' | 'md';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent-hover',
+  primary: 'bg-accent text-white hover:bg-accent-hover',
   secondary:
     'border border-border-strong bg-background text-foreground hover:border-foreground/30 hover:bg-surface',
-  dark: 'bg-foreground text-card hover:bg-foreground/90',
+  dark: 'bg-neutral-900 text-white hover:bg-neutral-800',
   ghost: 'text-muted hover:bg-surface hover:text-foreground',
 };
 
