@@ -132,7 +132,7 @@ export function computeSurvivors(
 ): SurvivorsResponse {
   const lp = options.lp ?? 'all';
   const preset = options.preset ?? 'default';
-  const sort = options.sort ?? 'newest';
+  const sort = options.sort ?? 'res';
   const limit = Math.min(100, Math.max(1, options.limit ?? 50));
   const offset = Math.max(0, options.offset ?? 0);
 
