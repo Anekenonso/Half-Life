@@ -1,7 +1,7 @@
 'use client';
 
 import type { SurvivorRow, SurvivorSortKey } from '@/lib/stats';
-import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
+import { displaySymbol, formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
 import { TokenAvatar } from './TokenAvatar';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
@@ -117,7 +117,7 @@ export function SurvivorsTable({
                     <TokenAvatar src={row.img} symbol={row.sym} size="md" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-foreground">
-                        {row.sym ? row.sym : 'Unknown'}
+                        {displaySymbol(row.sym) ?? 'Unknown'}
                       </p>
                       <p className="truncate font-mono text-xs text-muted">
                         {row.dex} · {truncateMint(row.mint)}
@@ -181,7 +181,7 @@ export function SurvivorsTable({
                         <TokenAvatar src={row.img} symbol={row.sym} size="sm" />
                         <div className="min-w-0">
                           <span className="font-medium text-foreground">
-                            {row.sym ? row.sym : 'Unknown'}
+                            {displaySymbol(row.sym) ?? 'Unknown'}
                           </span>
                           <span className="ml-2 font-mono text-xs text-muted">
                             {truncateMint(row.mint)}

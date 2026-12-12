@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { ParsedTokenInfo } from '@/lib/coingecko';
 import type { PresetKey } from '@/lib/config';
 import type { TokenDetail } from '@/lib/stats';
-import { formatAgeHours, formatUsd } from '@/lib/format';
+import { displaySymbol, formatAgeHours, formatUsd } from '@/lib/format';
 import { TokenAvatar } from './TokenAvatar';
 import { Badge } from './ui/Badge';
 import { Button, buttonClassName } from './ui/Button';
@@ -115,7 +115,7 @@ export function TokenDrawer({ mint, preset, onClose }: TokenDrawerProps) {
                   Token Cohort Record
                 </p>
                 <h2 className="mt-0.5 truncate text-lg font-medium text-foreground">
-                  {liveInfo?.symbol ?? detail?.sym ?? 'Token'}
+                  {displaySymbol(liveInfo?.symbol ?? detail?.sym) ?? 'Token'}
                 </h2>
                 <div className="mt-1 flex items-center gap-2">
                   <code className="min-w-0 max-w-full truncate font-mono text-xs text-muted">{mint}</code>

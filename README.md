@@ -4,7 +4,7 @@ Survival analytics for Solana launchpad tokens.
 
 - **Track:** Analytics, Data & Media — Long Tail (CoinGecko API x Superteam)
 - **Built:** from 3 Dec 2026, during the hackathon window (1–15 Dec 2026)
-- **Live:** https://halflife-protocol.vercel.app/ | 
+- **Live:** https://halflife-protocol.vercel.app/
 
 ![Live app walkthrough: landing, dashboard, preset switch, wallet demo, methodology](docs/img/walkthrough.gif)
 
@@ -30,7 +30,7 @@ Connect a wallet, paste any public Solana address, or try the demo wallet—comp
 
 ## What it answers
 
-How long do Solana launchpad tokens actually live, which launchpads produce longer-lived tokens, does first-hour activity predict survival, and are the tokens in your wallet beating the odds.
+How long do Solana launchpad tokens actually live, which launchpads produce longer-lived tokens, does early activity predict survival, and are the tokens in your wallet beating the odds.
 
 ## Run it (about 3 minutes, no API key needed for the dashboard)
 

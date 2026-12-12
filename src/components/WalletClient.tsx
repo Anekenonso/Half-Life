@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import type { PresetKey } from '@/lib/config';
-import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
+import { displaySymbol, formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
 import type { WalletCheckSummary, WalletTokenResult } from '@/lib/wallet';
 import { StatCard } from './StatCard';
 import { TokenAvatar } from './TokenAvatar';
@@ -355,7 +355,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
                                   <span className="truncate text-sm font-medium text-foreground">
-                                    {item.sym ?? 'Unknown'}
+                                    {displaySymbol(item.sym) ?? 'Unknown'}
                                   </span>
                                   {item.inCohort && <Badge variant="success">Cohort</Badge>}
                                 </div>
@@ -449,7 +449,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   >
                                     <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
                                     <span className="font-medium text-foreground">
-                                      {item.sym ?? 'Unknown'}
+                                      {displaySymbol(item.sym) ?? 'Unknown'}
                                     </span>
                                     <span className="font-mono text-xs text-muted">
                                       {truncateMint(item.mint)}
@@ -460,7 +460,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   <div className="flex items-center gap-2">
                                     <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
                                     <span className="font-medium text-foreground">
-                                      {item.sym ?? 'Unknown'}
+                                      {displaySymbol(item.sym) ?? 'Unknown'}
                                     </span>
                                     <span className="font-mono text-xs text-muted">
                                       {truncateMint(item.mint)}
@@ -534,7 +534,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                             <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
                             <div className="min-w-0">
                               <p className="truncate text-xs font-medium text-foreground">
-                                {item.sym ?? 'Unknown'}
+                                {displaySymbol(item.sym) ?? 'Unknown'}
                               </p>
                               <p className="truncate font-mono text-xs text-muted">
                                 {item.program === 'token-2022' ? 'Token-2022' : 'SPL'} · {truncateMint(item.mint)}
@@ -566,7 +566,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                 <div className="flex items-center gap-2">
                                   <TokenAvatar src={item.img} symbol={item.sym} size="sm" />
                                   <span className="font-medium text-foreground">
-                                    {item.sym ?? 'Unknown'}
+                                    {displaySymbol(item.sym) ?? 'Unknown'}
                                   </span>
                                   <span className="font-mono text-xs text-muted">
                                     {truncateMint(item.mint)}

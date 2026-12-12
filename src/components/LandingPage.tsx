@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import type { CompareRow, StatsResponse, SurvivorsResponse } from '@/lib/stats';
 import type { EarlySignalResult } from '@/lib/survival';
-import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
+import { displaySymbol, formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
 import { HalfLifeMark } from './HalfLifeMark';
 import { LandingRuntime } from './LandingRuntime';
 import { TaglineReveal } from './TaglineReveal';
@@ -198,7 +198,7 @@ export function LandingPage({
                           <div className="hl-win__row" key={tok.mint}>
                             <div>
                               <strong>
-                                {tok.sym || truncateMint(tok.mint)}
+                                {displaySymbol(tok.sym) || truncateMint(tok.mint)}
                               </strong>
                               <small>{tok.dex}</small>
                             </div>
@@ -344,7 +344,7 @@ Check any wallet read only
                   {appTokens.map((tok) => (
                     <div className="hl-win__row" key={tok.mint}>
                       <div>
-                        <strong>{tok.sym || truncateMint(tok.mint)}</strong>
+                        <strong>{displaySymbol(tok.sym) || truncateMint(tok.mint)}</strong>
                         <small>{tok.dex}</small>
                       </div>
                       <span className="hl-num hl-hide-sm">
@@ -369,7 +369,7 @@ Check any wallet read only
                 <div className="hl-pane-head">
                   <p className="hl-pane-title">
                     {topToken
-                      ? `${topToken.sym || truncateMint(topToken.mint)} · ${topToken.dex}`
+                      ? `${displaySymbol(topToken.sym) || truncateMint(topToken.mint)} · ${topToken.dex}`
                       : 'Cohort overview'}
                   </p>
                   <span className="hl-chip">

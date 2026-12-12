@@ -20,3 +20,39 @@ export function truncateMint(mint: string): string {
   if (mint.length <= 12) return mint;
   return `${mint.slice(0, 4)}…${mint.slice(-4)}`;
 }
+
+// Token symbols are user-generated launchpad names and routinely contain
+// slurs/profanity. Mask them for display only; registry data, search and
+// mint identity are untouched so analysis stays exact.
+const BLOCKED_STEMS = [
+  'nigg', 'nigga', 'niga', 'faggot', 'fag', 'retard', 'kike', 'spic',
+  'chink', 'wetback', 'tranny', 'cunt', 'fuck', 'shit', 'bitch',
+  'whore', 'slut', 'rape', 'rapist', 'pedo', 'hitler', 'nazi',
+];
+
+function normaliseWord(word: string): string {
+  return word
+    .toLowerCase()
+    .replace(/[0@]/g, 'o')
+    .replace(/1/g, 'i')
+    .replace(/3/g, 'e')
+    .replace(/4/g, 'a')
+    .replace(/5/g, 's')
+    .replace(/7/g, 't')
+    .replace(/[^a-z]/g, '');
+}
+
+export function displaySymbol(sym: string | null | undefined): string | null {
+  if (!sym) return null;
+  return sym
+    .split(/(\s+|[-_/]+)/)
+    .map((part) => {
+      const norm = normaliseWord(part);
+      if (!norm) return part;
+      const blocked = BLOCKED_STEMS.some(
+        (stem) => norm === stem || norm.startsWith(stem),
+      );
+      return blocked ? '•••' : part;
+    })
+    .join('');
+}
