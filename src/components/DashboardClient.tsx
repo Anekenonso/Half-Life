@@ -187,7 +187,7 @@ export function DashboardClient({
         }
       }
     },
-    [preset, sort, windowKey]
+    [preset, sort, windowKey, query]
   );
 
   async function refreshSurvivorsSort(nextSort: SurvivorSortKey) {

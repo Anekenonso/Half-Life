@@ -110,9 +110,3 @@ export function classifyTokenStatus(args: {
   return 'at-risk';
 }
 
-export const TOKEN_STATUS_LABEL: Record<TokenStatus, string> = {
-  alive: 'Alive',
-  'at-risk': 'At risk',
-  unchecked: 'Unchecked',
-  dead: 'Dead',
-};
