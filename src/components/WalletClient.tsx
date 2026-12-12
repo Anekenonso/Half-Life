@@ -238,7 +238,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
         <Card className="p-6">
           <EmptyState
             title="Ready for read-only inspection"
-            description="Paste any Solana public key or connect a wallet above to classify held launchpad tokens as Alive or Dead and estimate 24h survival odds."
+            description="Paste any Solana public key or connect a wallet above to classify held launchpad tokens as Alive, At risk or Dead and estimate 24h survival odds."
           />
         </Card>
       )}
@@ -376,7 +376,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                   {item.conditional24hOdds !== null
                                     ? `${(item.conditional24hOdds * 100).toFixed(1)}%`
                                     : item.inCohort && item.status === 'alive'
-                                      ? 'Maturing'
+                                      ? 'Under 30 at risk'
                                       : '—'}
                                 </span>
                               }
@@ -494,7 +494,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                                     {(item.conditional24hOdds * 100).toFixed(1)}%
                                   </span>
                                 ) : item.inCohort && item.status === 'alive' ? (
-                                  <span className="text-xs text-muted">Maturing</span>
+                                  <span className="text-xs text-muted">Under 30 at risk</span>
                                 ) : (
                                   <span className="text-muted">—</span>
                                 )}

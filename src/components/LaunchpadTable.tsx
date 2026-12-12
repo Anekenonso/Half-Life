@@ -18,7 +18,7 @@ interface LaunchpadTableProps {
 
 function WindowCell({ stat }: { stat: WindowStat | null }) {
   if (!stat) {
-    return <span className="text-xs text-muted">Maturing</span>;
+    return <span className="text-xs text-muted">Under 30 at risk</span>;
   }
   return (
     <div>

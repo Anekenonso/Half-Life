@@ -72,7 +72,7 @@ export default function MethodologyPage() {
                 <strong className="font-medium text-foreground">60-minute entry cap:</strong> Only tokens first seen within 60 minutes of <code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">pool_created_at</code> enter the registry. Late entry would bias the cohort toward survivors.
               </li>
               <li>
-                <strong className="font-medium text-foreground">Token-level tracking:</strong> Death is judged per token (mint address), not per pool. When a launchpad token graduates to a new AMM pool (such as PumpSwap or Meteora DAMM v2), its original bonding-curve pool empties. Token-level tracking follows the token to its most liquid pool so graduates are never miscounted as dead. Graduation is recorded as a milestone (<code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">graduatedAt</code>).
+                <strong className="font-medium text-foreground">Token-level tracking:</strong> Death is judged per token (mint address), not per pool. When a launchpad token graduates to a new AMM pool (such as PumpSwap or Meteora DAMM v2), its original bonding-curve pool empties. Token-level tracking follows the token to its most liquid pool, including the migrated destination pool when CoinGecko reports one, so graduates are not counted dead merely because the launchpad pool drained. Early cohort checks before this destination-pool fix may understate reserve for some graduates, notably on meteora-dbc, so launchpad comparisons carry that caveat. Graduation is recorded as a milestone (<code className="rounded bg-surface px-1 py-0.5 font-mono text-xs text-foreground">graduatedAt</code>).
               </li>
             </ul>
           </section>
@@ -182,6 +182,8 @@ export default function MethodologyPage() {
               <li>Wash trading can make a dead token look alive. Alive does not mean safe.</li>
               <li>The registry updates hourly, so numbers can lag by up to an hour.</li>
               <li>Data comes from CoinGecko onchain (GeckoTerminal) coverage and may miss pools it does not index.</li>
+              <li>Expect a survival cliff just after 24h: launch volume ages out of the rolling 24h-volume window, so many tokens fail the alive rule then even without a sudden change in trading.</li>
+              <li>Graduation thresholds and meanings differ by launchpad; a pooled graduation rate mixes unlike events.</li>
               <li>Descriptive analytics only—not financial advice.</li>
             </ol>
           </section>

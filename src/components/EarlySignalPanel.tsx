@@ -91,7 +91,7 @@ function buildMergedSeries(terciles: TercileResult[]): MergedRow[] {
 }
 
 function formatS24(tercile: TercileResult): string {
-  if (!tercile.s24) return 'Maturing (n < 30)';
+  if (!tercile.s24) return 'Under 30 at risk';
   const pct = (tercile.s24.s * 100).toFixed(1);
   const lo = (tercile.s24.lo * 100).toFixed(1);
   const hi = (tercile.s24.hi * 100).toFixed(1);

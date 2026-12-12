@@ -1,6 +1,5 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import type { SurvivorRow, SurvivorSortKey } from '@/lib/stats';
 import { formatAgeHours, formatUsd, truncateMint } from '@/lib/format';
 import { TokenAvatar } from './TokenAvatar';
@@ -15,7 +14,9 @@ interface SurvivorsTableProps {
   limit: number;
   offset: number;
   sort: SurvivorSortKey;
+  query: string;
   loading?: boolean;
+  onQueryChange: (query: string) => void;
   onSortChange: (sort: SurvivorSortKey) => void;
   onPageChange: (nextOffset: number) => void;
   onSelectToken: (mint: string) => void;
@@ -34,23 +35,14 @@ export function SurvivorsTable({
   limit,
   offset,
   sort,
+  query,
   loading = false,
+  onQueryChange,
   onSortChange,
   onPageChange,
   onSelectToken,
 }: SurvivorsTableProps) {
-  const [query, setQuery] = useState('');
-
-  const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return items;
-    return items.filter(
-      (row) =>
-        (row.sym ?? '').toLowerCase().includes(q) ||
-        row.mint.toLowerCase().includes(q) ||
-        row.dex.toLowerCase().includes(q)
-    );
-  }, [items, query]);
+  const filteredItems = items;
 
   return (
     <Card
@@ -63,7 +55,7 @@ export function SurvivorsTable({
           <h2 className="text-sm font-medium text-foreground">
             Not yet confirmed dead{' '}
             <span className="hl-num text-xs text-muted">
-              ({query.trim() ? `${filteredItems.length} of ${total}` : total})
+              ({total.toLocaleString()})
             </span>
           </h2>
           <p className="text-xs text-muted">
@@ -81,7 +73,7 @@ export function SurvivorsTable({
               name="survivors-search"
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => onQueryChange(e.target.value)}
               placeholder="Filter symbol or mint…"
               className="w-44 rounded-full border border-border-strong bg-background px-3 py-1 font-mono text-xs text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-52"
             />
@@ -104,7 +96,7 @@ export function SurvivorsTable({
         <EmptyState
           description={`No surviving tokens match "${query.trim()}".`}
           action={
-            <Button variant="secondary" size="xs" onClick={() => setQuery('')}>
+            <Button variant="secondary" size="xs" onClick={() => onQueryChange('')}>
               Clear filter
             </Button>
           }
@@ -214,8 +206,14 @@ export function SurvivorsTable({
                         <span className="text-muted">No</span>
                       )}
                     </td>
-                    <td className="hl-num py-2.5 pl-3 text-right text-muted">
-                      {row.strikes}/2
+                    <td className="py-2.5 pl-3 text-right">
+                      <Badge variant={row.status === 'alive' ? 'success' : 'danger'} mono>
+                        {row.status === 'alive'
+                          ? 'Alive'
+                          : row.status === 'unchecked'
+                            ? 'Unchecked'
+                            : `At risk ${row.strikes}/2`}
+                      </Badge>
                     </td>
                   </tr>
                 ))}
@@ -227,7 +225,7 @@ export function SurvivorsTable({
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs text-muted">
               <span className="hl-num">
                 {query.trim()
-                  ? `Showing ${filteredItems.length} matching on this page (${total} total)`
+                  ? `Showing ${filteredItems.length} of ${total.toLocaleString()} matching`
                   : `Showing ${offset + 1}–${Math.min(offset + items.length, total)} of ${total}`}
               </span>
               {!query.trim() && total > limit && (

@@ -74,7 +74,8 @@ Hourly GitHub Action ([`.github/workflows/collect.yml`](.github/workflows/collec
 6. The registry updates hourly, so numbers can lag by up to an hour.
 7. Data comes from CoinGecko onchain (GeckoTerminal) coverage and may miss pools it does not index.
 8. Early-signal activity is measured at first sight within 60 minutes of birth, not over a completed first hour; median first-sight age is shown per tercile.
-9. Not financial advice.
+9. Expect a survival cliff just after 24h as launch volume ages out of the rolling 24h-volume window; graduation meanings also differ by launchpad.
+10. Not financial advice.
 
 ## Tests
 

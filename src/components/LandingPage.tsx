@@ -153,9 +153,15 @@ export function LandingPage({
  </Link>
  </div>
                 <p className="hero__proof">
-                  Tracks {stats.n} tokens across {stats.launchpads.length}
-                  launchpads with a 60 min entry cap.
-</p>
+                  Tracks {stats.n.toLocaleString()} tokens across {stats.launchpads.length}{' '}
+                  launchpads with a 60 min entry cap
+                  {s24 ? ` · S(24h) based on ${s24.n.toLocaleString()} at risk` : ''} · updated{' '}
+                  {new Date(stats.updatedAt * 1000).toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'short',
+                    timeZone: 'UTC',
+                  })}
+                </p>
               </div>
 
               <div
@@ -204,12 +210,12 @@ export function LandingPage({
                             </span>
                             <span
                               className={
-                                tok.strikes === 0
+                                tok.status === 'alive'
                                   ? 'hl-chip'
                                   : 'hl-chip hl-chip--dead'
                               }
                             >
-                              {tok.strikes === 0 ? 'Alive' : '1 strike'}
+                              {tok.status === 'alive' ? 'Alive' : tok.status === 'unchecked' ? 'Unchecked' : 'At risk'}
                             </span>
                           </div>
                         ))}
@@ -228,7 +234,7 @@ export function LandingPage({
                   </div>
                   <div className="hl-note-line">
                     <span>S(24h) survival</span>
-                    <b>{s24 ? formatPct(s24.s) : 'Maturing'}</b>
+                    <b>{s24 ? formatPct(s24.s) : 'Under 30 at risk'}</b>
                   </div>
                   <div className="hl-note-line">
                     <span>Greenwood interval</span>
@@ -347,12 +353,12 @@ Check any wallet read only
                       <span className="hl-num">{formatUsd(tok.vol24)}</span>
                       <span
                         className={
-                          tok.strikes === 0
+                          tok.status === 'alive'
                             ? 'hl-chip'
                             : 'hl-chip hl-chip--dead'
                         }
                       >
-                        {tok.strikes === 0 ? 'Alive' : '1 strike'}
+                        {tok.status === 'alive' ? 'Alive' : tok.status === 'unchecked' ? 'Unchecked' : 'At risk'}
                       </span>
                     </div>
                   ))}
@@ -400,13 +406,13 @@ Check any wallet read only
                   <li>
                     <span className="rows__name">S(24h) cohort survival</span>
                     <span className="rows__value hl-mono">
-                      {s24 ? formatPct(s24.s) : 'Maturing'}
+                      {s24 ? formatPct(s24.s) : 'Under 30 at risk'}
                     </span>
                   </li>
                   <li>
                     <span className="rows__name">S(72h) cohort survival</span>
                     <span className="rows__value hl-mono">
-                      {s72 ? formatPct(s72.s) : 'Maturing'}
+                      {s72 ? formatPct(s72.s) : 'Under 30 at risk'}
                     </span>
                   </li>
                   <li>
@@ -488,33 +494,43 @@ Check any wallet read only
                         <span className="t-label muted">
                           Step 2 · Early signal terciles
                         </span>
-                        <h4>First hour activity splits</h4>
+                        <h4>Activity by first sight splits</h4>
                       </div>
                       <ul className="rows">
                         <li>
                           <span className="rows__name">
-                            Low 1h activity tercile
+                            Low early-activity tercile
                           </span>
                           <span className="rows__value hl-mono">
                             {earlySignal.terciles[0]?.s24
                               ? formatPct(earlySignal.terciles[0].s24.s)
-                              : 'Maturing'}
+                              : 'Under 30 at risk'}
                           </span>
                         </li>
                         <li>
                           <span className="rows__name">
-                            High 1h activity tercile
+                            Mid early-activity tercile
+                          </span>
+                          <span className="rows__value hl-mono">
+                            {earlySignal.terciles[1]?.s24
+                              ? formatPct(earlySignal.terciles[1].s24.s)
+                              : 'Under 30 at risk'}
+                          </span>
+                        </li>
+                        <li>
+                          <span className="rows__name">
+                            High early-activity tercile
                           </span>
                           <span className="rows__value hl-mono">
                             {earlySignal.terciles[2]?.s24
                               ? formatPct(earlySignal.terciles[2].s24.s)
-                              : 'Maturing'}
+                              : 'Under 30 at risk'}
                           </span>
                         </li>
                         <li>
-                          <span className="rows__name">Sampled cohort</span>
+                          <span className="rows__name">Early-signal cohort</span>
                           <span className="rows__value hl-mono">
-                            {earlySignal.terciles.reduce((sum, t) => sum + t.n, 0)} tokens
+                            {earlySignal.terciles.reduce((sum, t) => sum + t.n, 0).toLocaleString()} tokens
                           </span>
                         </li>
                       </ul>
@@ -592,7 +608,7 @@ Check any wallet read only
                         <small className="hl-mono">n = {row.n}</small>
                       </span>
                       <span className="rows__value hl-mono">
-                        {row.s24 ? formatPct(row.s24.s) : 'Maturing'}
+                        {row.s24 ? formatPct(row.s24.s) : 'Under 30 at risk'}
                       </span>
                     </li>
                   ))}
