@@ -26,7 +26,7 @@ function WindowCell({ stat }: { stat: WindowStat | null }) {
         {(stat.s * 100).toFixed(1)}%
       </span>
       <span className="hl-num block text-xs text-muted">
-        {(stat.lo * 100).toFixed(1)}–{(stat.hi * 100).toFixed(1)}%
+        {(stat.lo * 100).toFixed(1)}–{(stat.hi * 100).toFixed(1)}% · n={stat.n} at risk
       </span>
     </div>
   );
@@ -50,7 +50,7 @@ export function LaunchpadTable({
         <div>
           <h2 className="text-sm font-medium text-foreground">Launchpad Comparison</h2>
           <p className="text-xs text-muted">
-            Select a launchpad to filter the survival curve and survivors list. Windows require &ge; 30 tokens at risk.
+            Select a launchpad to filter the survival curve and token list. Windows require &ge; 30 tokens at risk; overlapping intervals should not be read as a ranking. Graduation definitions vary by launchpad.
           </p>
         </div>
         {selectedLp !== 'all' && (

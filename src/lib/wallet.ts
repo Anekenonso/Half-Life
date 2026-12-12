@@ -1,5 +1,5 @@
 import { Connection, PublicKey } from '@solana/web3.js';
-import { evaluate } from './alive';
+import { classifyTokenStatus, evaluate, type TokenStatus } from './alive';
 import type { ParsedTokenMetrics } from './coingecko';
 import type { PresetKey } from './config';
 import type { Registry } from './registry';
@@ -25,7 +25,7 @@ export interface WalletTokenResult {
   dex: string | null;
   inCohort: boolean;
   isLaunchpadToken: boolean;
-  status: 'alive' | 'dead' | 'unknown';
+  status: TokenStatus | 'unknown';
   ageHours: number | null;
   res: number | null;
   vol24: number | null;
@@ -40,6 +40,7 @@ export interface WalletCheckSummary {
   cohortCount: number;
   launchpadCount: number;
   aliveCount: number;
+  atRiskCount: number;
   deadCount: number;
   unknownCount: number;
 }
@@ -168,7 +169,15 @@ export function evaluateWalletHoldings(
       const dState = tok.d[preset];
       const endSec = dState.dead ?? tok.chk;
       const ageHours = Math.max(0, (endSec - tok.born) / 3600);
-      const status: 'alive' | 'dead' = dState.dead === null ? 'alive' : 'dead';
+      const status = classifyTokenStatus({
+        dead: dState.dead,
+        strikes: dState.k,
+        checkedAfterEntry: tok.chk > tok.seen,
+        meetsPreset: evaluate(
+          { reserveUsd: tok.last.res, volume24hUsd: tok.last.vol24 },
+          registry.cfg.alive
+        )[preset],
+      });
       const { conditional24hOdds, conditionalCohort } =
         status === 'alive'
           ? resolveConditionalOdds(tok.dex, ageHours)
@@ -209,8 +218,8 @@ export function evaluateWalletHoldings(
       const isLaunchpadToken =
         ext.hasLaunchpadDetails ||
         ext.topPoolDexIds.some((d) => launchpadSet.has(d) || GRADUATED_AMM_DEXES.has(d));
-      const status: 'alive' | 'dead' | 'unknown' =
-        evalResult === true ? 'alive' : evalResult === false ? 'dead' : 'unknown';
+      const status: TokenStatus | 'unknown' =
+        evalResult === true ? 'alive' : evalResult === false ? 'at-risk' : 'unknown';
       const ageHours =
         ext.earliestPoolCreatedAtSec !== null
           ? Math.max(0, (nowSec - ext.earliestPoolCreatedAtSec) / 3600)
@@ -275,6 +284,7 @@ export function evaluateWalletHoldings(
     cohortCount: items.filter((i) => i.inCohort).length,
     launchpadCount: items.filter((i) => i.isLaunchpadToken).length,
     aliveCount: items.filter((i) => i.status === 'alive').length,
+    atRiskCount: items.filter((i) => i.status === 'at-risk' || i.status === 'unchecked').length,
     deadCount: items.filter((i) => i.status === 'dead').length,
     unknownCount: items.filter((i) => i.status === 'unknown').length,
   };

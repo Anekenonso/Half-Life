@@ -37,6 +37,8 @@ export interface WindowStat {
 }
 
 export const MIN_AT_RISK = 30;
+/** Display curves are downsampled to this many points; rawCurve keeps every event for exact maths. */
+export const MAX_DISPLAY_POINTS = 300;
 
 /**
  * Build KM observations (durationHours, event) from a Registry for a given preset and launchpad.
@@ -98,9 +100,12 @@ export function computeKM(
   let greenwoodSum = 0;
   let medianHours: number | null = null;
 
+  const sortedDurations = observations.map((o) => o.durationHours).sort((a, b) => a - b);
+  let belowRisk = 0;
   for (const t of eventTimes) {
     // Deaths and censoring at the same time: censored tokens with duration === t are still at risk
-    const atRisk = observations.filter((o) => o.durationHours >= t).length;
+    while (belowRisk < sortedDurations.length && sortedDurations[belowRisk] < t) belowRisk++;
+    const atRisk = sortedDurations.length - belowRisk;
     const deaths = deathCounts.get(t) ?? 0;
 
     if (atRisk <= 0) continue;
@@ -135,6 +140,15 @@ export function computeKM(
       }
       curve.push(pt);
     }
+  }
+
+  if (curve.length > MAX_DISPLAY_POINTS) {
+    const sampled: KMPoint[] = [];
+    const step = (curve.length - 1) / (MAX_DISPLAY_POINTS - 1);
+    for (let i = 0; i < MAX_DISPLAY_POINTS; i++) {
+      sampled.push(curve[Math.round(i * step)]);
+    }
+    curve = sampled;
   }
 
   return { n, rawCurve, curve, truncatedAt, medianHours };
@@ -201,6 +215,7 @@ export interface TercileResult {
   n: number;
   minTx1h: number;
   maxTx1h: number;
+  medianSeenAgeMin: number;
   curve: KMPoint[];
   truncatedAt: number | null;
   s24: WindowStat | null;
@@ -212,7 +227,7 @@ export interface EarlySignalResult {
 }
 
 /**
- * Split followed cohort (seen - born <= 3600 and m0.tx1h != null) into terciles
+ * Split followed cohort (seen - born <= 3600 and m0.tx1h != null) into terciles by transactions observed by first sight
  * and generate the early-signal finding only when 24h CIs of high and low do not overlap
  * and both have n at risk >= minAtRisk.
  */
@@ -266,11 +281,15 @@ export function computeEarlySignal(
     const obsList = items.map((i) => i.obs);
     const km = computeKM(obsList, minAtRisk);
     const s24 = computeWindowStat(obsList, km, 24, minAtRisk);
+    const seenAges = items
+      .map((i) => (i.tok.seen - i.tok.born) / 60)
+      .sort((a, b) => a - b);
     return {
       label,
       n: items.length,
       minTx1h: items[0].tx1h,
       maxTx1h: items[items.length - 1].tx1h,
+      medianSeenAgeMin: seenAges[Math.floor(seenAges.length / 2)] ?? 0,
       curve: km.curve,
       truncatedAt: km.truncatedAt,
       s24,
@@ -278,19 +297,25 @@ export function computeEarlySignal(
   });
 
   const low = terciles[0];
+  const mid = terciles[1];
   const high = terciles[2];
   let finding = 'No clear difference yet (cohort still maturing)';
 
   if (
     low.s24 &&
+    mid.s24 &&
     high.s24 &&
     low.s24.n >= minAtRisk &&
     high.s24.n >= minAtRisk &&
     low.s24.s > 0 &&
-    (high.s24.lo > low.s24.hi || low.s24.lo > high.s24.hi)
+    high.s24.lo > low.s24.hi &&
+    high.s24.s >= mid.s24.s &&
+    mid.s24.s >= low.s24.s
   ) {
     const ratio = (high.s24.s / low.s24.s).toFixed(1);
-    finding = `Tokens with high first-hour activity were ${ratio} times as likely to be alive at 24h`;
+    finding = `Tokens with high activity by first sight were ${ratio} times as likely to be alive at 24h`;
+  } else if (low.s24 && mid.s24 && high.s24 && !(high.s24.s >= mid.s24.s && mid.s24.s >= low.s24.s)) {
+    finding = 'No clear monotonic difference yet (mid tercile is not between low and high)';
   }
 
   return { terciles, finding };

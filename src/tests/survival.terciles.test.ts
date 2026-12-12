@@ -50,6 +50,6 @@ describe('early-signal tercile finding rule', () => {
 
     const res = computeEarlySignal(reg, 'default', 'all', 30);
     // Low: S(24) = 0.5, High: S(24) = 57/60 = 0.95 -> ratio = 1.9
-    expect(res.finding).toBe('Tokens with high first-hour activity were 1.9 times as likely to be alive at 24h');
+    expect(res.finding).toBe('Tokens with high activity by first sight were 1.9 times as likely to be alive at 24h');
   });
 });

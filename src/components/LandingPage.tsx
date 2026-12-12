@@ -37,6 +37,15 @@ export function LandingPage({
   const s24 = stats.headline.s24;
   const s72 = stats.headline.s72;
   const topToken = survivors.items[0] ?? null;
+  const lowTercile = earlySignal.terciles[0];
+  const highTercile = earlySignal.terciles[2];
+  const earlyRatio =
+    !earlySignal.finding.startsWith('No clear') &&
+    lowTercile?.s24 &&
+    highTercile?.s24 &&
+    lowTercile.s24.s > 0
+      ? `${(highTercile.s24.s / lowTercile.s24.s).toFixed(1)}x`
+      : 'Testing';
   const heroTokens = survivors.items.slice(0, 7);
   const appTokens = survivors.items.slice(0, 7);
 
@@ -255,8 +264,8 @@ export function LandingPage({
 <ul className="rows">
 <li>
 <span className="rows__name">
-Follow every token from birth
-<small>Hourly sampling with a 60 min entry cap keeps the cohort free of survivor bias.</small>
+Sample fresh launches from birth
+<small>Hourly newest-first sampling with a 60 min entry cap is designed to reduce survivor bias.</small>
 </span>
 <span className="rows__value hl-mono">15 / DEX / hr</span>
 </li>
@@ -277,9 +286,9 @@ Compare launchpads by survival
 <li>
 <span className="rows__name">
 Test early signals
-<small>First hour activity terciles show whether early activity predicts 24h survival.</small>
+<small>Activity observed by first sight, split into terciles, tests whether early traction predicts 24h survival.</small>
 </span>
-<span className="rows__value hl-mono">1.5x</span>
+<span className="rows__value hl-mono">{earlyRatio}</span>
 </li>
 <li>
 <span className="rows__name">
@@ -443,7 +452,7 @@ Check any wallet read only
                         <span className="t-label muted">
                           Step 1 · Entry &amp; two strike rule
                         </span>
-                        <h4>Zero survivor bias on entry</h4>
+                        <h4>No liquidity filter on entry</h4>
                       </div>
                       <ul className="rows">
                         <li>
@@ -470,8 +479,8 @@ Check any wallet read only
                 <li className="mo-pc__step">
                   <h3>Half-Life signal terciles</h3>
                   <p>
-                    Tokens split into terciles by first hour reserve and volume
-                    to test whether early activity predicts 24h survival.
+                    Tokens split into terciles by transactions observed by first sight
+                    (within 60 minutes of birth) to test whether early activity predicts 24h survival.
                   </p>
                   <figure className="mo-pc__visual">
                     <div className="hl-chapter-panel ui">
@@ -505,7 +514,7 @@ Check any wallet read only
                         <li>
                           <span className="rows__name">Sampled cohort</span>
                           <span className="rows__value hl-mono">
-                            {stats.n} tokens
+                            {earlySignal.terciles.reduce((sum, t) => sum + t.n, 0)} tokens
                           </span>
                         </li>
                       </ul>

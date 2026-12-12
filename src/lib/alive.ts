@@ -89,3 +89,30 @@ export function applyCheck(
 
   return next;
 }
+
+export type TokenStatus = 'alive' | 'at-risk' | 'unchecked' | 'dead';
+
+/**
+ * Honest display status for a followed token under one preset.
+ * "Alive" means the latest hourly check met the preset thresholds.
+ * A token below the thresholds is at risk until the two-strike rule
+ * confirms death; a token never rechecked after entry is unchecked.
+ */
+export function classifyTokenStatus(args: {
+  dead: number | null;
+  strikes: number;
+  checkedAfterEntry: boolean;
+  meetsPreset: boolean | null;
+}): TokenStatus {
+  if (args.dead !== null) return 'dead';
+  if (!args.checkedAfterEntry) return 'unchecked';
+  if (args.meetsPreset === true && args.strikes === 0) return 'alive';
+  return 'at-risk';
+}
+
+export const TOKEN_STATUS_LABEL: Record<TokenStatus, string> = {
+  alive: 'Alive',
+  'at-risk': 'At risk',
+  unchecked: 'Unchecked',
+  dead: 'Dead',
+};

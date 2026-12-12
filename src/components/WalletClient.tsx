@@ -40,9 +40,23 @@ const SORT_OPTIONS: Array<{ key: WalletSortKey; label: string }> = [
 
 const STATUS_RANK: Record<WalletTokenResult['status'], number> = {
   alive: 0,
-  dead: 1,
-  unknown: 2,
+  'at-risk': 1,
+  unchecked: 2,
+  dead: 3,
+  unknown: 4,
 };
+
+function statusLabel(status: WalletTokenResult['status']): string {
+  return status === 'alive'
+    ? 'Alive'
+    : status === 'at-risk'
+      ? 'At risk'
+      : status === 'unchecked'
+        ? 'Unchecked'
+        : status === 'dead'
+          ? 'Dead'
+          : 'Unknown';
+}
 
 const PRESET_EXPLANATIONS: Record<PresetKey, { label: string; detail: string }> = {
   strict: {
@@ -259,8 +273,8 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
               subtext={`Under ${result.preset} rule`}
             />
             <StatCard
-              label="Dead / Inactive"
-              value={String(result.summary.deadCount)}
+              label="Dead / At risk"
+              value={`${result.summary.deadCount} / ${result.summary.atRiskCount ?? 0}`}
               subtext={`${result.summary.unknownCount} unpriced`}
             />
           </section>
@@ -332,12 +346,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                           : item.status === 'dead'
                             ? 'danger'
                             : 'neutral';
-                      const statusText =
-                        item.status === 'alive'
-                          ? 'Alive'
-                          : item.status === 'dead'
-                            ? 'Dead'
-                            : 'Unknown';
+                      const statusText = statusLabel(item.status);
                       const cardBody = (
                         <div className="flex flex-col gap-2.5 py-3">
                           <div className="flex items-center justify-between gap-2">
@@ -416,12 +425,7 @@ export function WalletClient({ demoWallet, rpcConfigured }: WalletClientProps) {
                               : item.status === 'dead'
                                 ? 'danger'
                                 : 'neutral';
-                          const statusText =
-                            item.status === 'alive'
-                              ? 'Alive'
-                              : item.status === 'dead'
-                                ? 'Dead'
-                                : 'Unknown';
+                          const statusText = statusLabel(item.status);
 
                           return (
                             <tr

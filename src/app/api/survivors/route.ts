@@ -7,7 +7,7 @@ import { computeSurvivors } from '@/lib/stats';
 const QuerySchema = z.object({
   lp: z.string().trim().min(1).default('all'),
   preset: z.enum(['strict', 'default', 'loose']).default('default'),
-  sort: z.enum(['age', 'res', 'vol24']).default('res'),
+  sort: z.enum(['newest', 'age', 'res', 'vol24']).default('newest'),
   limit: z.coerce.number().int().min(1).max(100).default(50),
   offset: z.coerce.number().int().min(0).default(0),
 });

@@ -104,6 +104,7 @@ export function DashboardClient({
   const [windowKey, setWindowKey] = useState<WindowKey>(initialWindow);
   const [selectedMint, setSelectedMint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [nowSec] = useState(() => Math.floor(Date.now() / 1000));
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const reqIdRef = useRef(0);
@@ -263,9 +264,9 @@ export function DashboardClient({
   const headlineSentence = activeWindowStat
     ? `Of ${stats.n} Solana launchpad tokens followed from birth since ${sinceDate}, ${(
         activeWindowStat.s * 100
-      ).toFixed(1)}% were still alive after ${windowKey} (95% interval ${(
+      ).toFixed(1)}% estimated survival at ${windowKey} (95% interval ${(
         activeWindowStat.lo * 100
-      ).toFixed(1)} to ${(activeWindowStat.hi * 100).toFixed(1)}%).`
+      ).toFixed(1)} to ${(activeWindowStat.hi * 100).toFixed(1)}%, based on ${activeWindowStat.n} at risk).`
     : `Cohort still maturing: ${stats.n} tokens followed since ${sinceDate}, ${windowKey} not yet measurable (requires >= 30 at risk).`;
 
   const activeStat = formatWindowCard(activeWindowStat);
@@ -297,6 +298,12 @@ export function DashboardClient({
       {dataSource === 'fallback-seed' && (
         <StatusBanner tone="warning">
           Live registry unreachable; showing saved snapshot.
+        </StatusBanner>
+      )}
+      {nowSec - stats.updatedAt > 2 * 3600 && (
+        <StatusBanner tone="warning">
+          Registry data is stale: last updated {formatTimeAgo(stats.updatedAt)}. Figures below
+          are a snapshot, not live.
         </StatusBanner>
       )}
 

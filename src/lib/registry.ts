@@ -121,12 +121,12 @@ export interface LoadedRegistry {
   source: 'remote' | 'seed' | 'fallback-seed';
 }
 
-const MEMORY_CACHE_TTL_MS = 60_000;
+const MEMORY_CACHE_TTL_MS = 300_000;
 let memoryCache: { key: string; expiresAt: number; value: LoadedRegistry } | null = null;
 
 /**
  * Load the registry for the web app (server-side).
- * Uses a 60s in-memory TTL cache on warm instances to avoid re-fetching or re-parsing on every request.
+ * Uses a 5-minute in-memory TTL cache on warm instances to avoid re-fetching or re-parsing on every request.
  * DATA_SOURCE=remote fetches REGISTRY_REMOTE_URL (revalidate 300s) and falls back to data/registry.seed.json.
  * DATA_SOURCE=local reads data/registry.seed.json.
  */
@@ -151,12 +151,22 @@ export async function loadAppRegistry(
       }
       const res = await fetch(remoteUrl, {
         headers,
-        next: { revalidate: 300 },
+        // Registry exceeds Next.js 2MB data-cache limit; the in-memory TTL above is the cache.
+        cache: 'no-store',
         signal: AbortSignal.timeout(10_000),
       });
       if (res.ok) {
         const json = (await res.json()) as Registry;
-        if (json && json.v === 1 && json.tokens) {
+        if (
+          json &&
+          json.v === 1 &&
+          json.tokens &&
+          typeof json.tokens === 'object' &&
+          typeof json.updated === 'number'
+        ) {
+          console.info(
+            `[registry] source=remote host=${new URL(remoteUrl).hostname} updated=${new Date(json.updated * 1000).toISOString()} tokens=${Object.keys(json.tokens).length}`
+          );
           const loaded: LoadedRegistry = { registry: json, source: 'remote' };
           memoryCache = { key: cacheKey, expiresAt: now + MEMORY_CACHE_TTL_MS, value: loaded };
           return loaded;
