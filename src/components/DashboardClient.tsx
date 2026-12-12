@@ -345,7 +345,7 @@ export function DashboardClient({
             <span className="text-muted" aria-hidden="true">/</span>
             <span className="text-muted">n = {stats.n} · Since {sinceDate}</span>
           </div>
-          <h1 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-3xl">
             Solana Launchpad Survival
           </h1>
           <p className="max-w-2xl text-sm text-muted">{headlineSentence}</p>
