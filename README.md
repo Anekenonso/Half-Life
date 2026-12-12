@@ -5,6 +5,7 @@ Survival analytics for Solana launchpad tokens.
 - **Track:** Analytics, Data & Media — Long Tail (CoinGecko API x Superteam)
 - **Built:** from 3 Dec 2026, during the hackathon window (1–15 Dec 2026)
 - **Live:** https://halflife-protocol.vercel.app/
+- **Demo video (2:20):** https://youtu.be/Siz7Zh4Z1P4
 
 ![Live app walkthrough: landing, dashboard, preset switch, wallet demo, methodology](docs/img/walkthrough.gif)
 
