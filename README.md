@@ -7,7 +7,6 @@ Survival analytics for Solana launchpad tokens.
 - **Live:** https://halflife-protocol.vercel.app/
 - **Demo video (2:20):** https://youtu.be/Siz7Zh4Z1P4
 
-![Half-Life landing page: see which Solana launchpad tokens survive](docs/img/Screenshot%202026-12-12%20Homescreen.png)
 
 ![Live app walkthrough: landing, dashboard, preset switch, wallet demo, methodology](docs/img/walkthrough.gif)
 
