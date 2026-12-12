@@ -28,7 +28,7 @@ async function DashboardLoader({ searchParams }: { searchParams: SearchParamsInp
   const initialSurvivors = computeSurvivors(registry, {
     lp: initialLp,
     preset: initialPreset,
-    sort: 'newest',
+    sort: 'res',
     limit: 50,
     offset: 0,
   });

@@ -612,4 +612,13 @@ main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
 .tagline__word.is-in {
   opacity: 1;
 }
-
+@media (max-width: 639px) {
+  :root { --padt: 56px; --padb: 40px; }
+  .section { padding-block: 56px; }
+  .hl-diagram-panel, .hl-preset-bars { min-height: 0; }
+  #stack .rows li { padding-block: 14px; }
+  #faq .faq__item { padding-block: 14px; }
+  main #chapters[data-moment="pinned-chapters"].is-live > .mo-pc__grid {
+    padding-top: 56px; padding-bottom: 40px;
+  }
+}
