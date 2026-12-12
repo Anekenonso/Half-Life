@@ -10,6 +10,7 @@ const QuerySchema = z.object({
   sort: z.enum(['newest', 'age', 'res', 'vol24']).default('newest'),
   limit: z.coerce.number().int().min(1).max(100).default(50),
   offset: z.coerce.number().int().min(0).default(0),
+  q: z.string().trim().max(100).default(''),
 });
 
 export async function GET(req: NextRequest) {
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
     sort: searchParams.get('sort') ?? undefined,
     limit: searchParams.get('limit') ?? undefined,
     offset: searchParams.get('offset') ?? undefined,
+    q: searchParams.get('q') ?? undefined,
   });
 
   if (!parsed.success) {
@@ -32,7 +34,7 @@ export async function GET(req: NextRequest) {
   try {
     const cfg = getServerConfig();
     const { registry, source } = await loadAppRegistry(cfg.dataSource, cfg.registryRemoteUrl);
-    const { lp, preset, sort, limit, offset } = parsed.data;
+    const { lp, preset, sort, limit, offset, q } = parsed.data;
 
     if (lp !== 'all' && !registry.launchpads.includes(lp)) {
       return NextResponse.json(
@@ -41,7 +43,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const result = computeSurvivors(registry, { lp, preset, sort, limit, offset });
+    const result = computeSurvivors(registry, { lp, preset, sort, limit, offset, query: q });
     return NextResponse.json({ ...result, dataSource: source });
   } catch {
     return NextResponse.json(

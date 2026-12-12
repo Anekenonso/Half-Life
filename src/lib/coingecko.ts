@@ -122,8 +122,16 @@ const PoolMultiItemSchema = z.object({
   type: z.literal('pool'),
   attributes: z.object({
     address: z.string(),
+    reserve_in_usd: toNumOrNull,
+    volume_usd: z.object({ h24: toNumOrNull }).nullable().optional(),
     launchpad_details: LaunchpadDetailsSchema,
   }),
+  relationships: z
+    .object({
+      dex: z.object({ data: z.object({ id: z.string() }).nullable().optional() }).nullable().optional(),
+    })
+    .nullable()
+    .optional(),
 });
 
 export const PoolsMultiResponseSchema = z.object({
@@ -180,6 +188,7 @@ export interface ParsedTokenMetrics {
   reserveUsd: number | null;
   volume24hUsd: number | null;
   graduatedAtSec: number | null;
+  migratedDestinationPoolAddress: string | null;
   earliestPoolCreatedAtSec: number | null;
   topPoolDexIds: string[];
   hasLaunchpadDetails: boolean;
@@ -204,6 +213,9 @@ export interface ParsedPoolGraduation {
   poolAddress: string;
   completed: boolean;
   completedAtSec: number | null;
+  reserveUsd: number | null;
+  volume24hUsd: number | null;
+  dexId: string | null;
 }
 
 function parseIsoSec(iso: string | null | undefined): number | null {
@@ -354,6 +366,37 @@ export class CoinGeckoClient {
         'tokens-multi'
       );
       const parsed = parseTokensMultiResponse(raw);
+      // Graduated tokens may only expose the drained launchpad pool in
+      // top_pools; merge the migrated destination pool's reserve/volume.
+      const destinationAddrs = [
+        ...new Set(
+          parsed
+            .map((i) => i.migratedDestinationPoolAddress)
+            .filter((a): a is string => Boolean(a))
+        ),
+      ];
+      if (destinationAddrs.length > 0) {
+        try {
+          const destMap = await this.fetchPoolsMulti(destinationAddrs);
+          for (const item of parsed) {
+            const dest = item.migratedDestinationPoolAddress
+              ? destMap.get(item.migratedDestinationPoolAddress)
+              : undefined;
+            if (!dest) continue;
+            item.reserveUsd =
+              Math.max(item.reserveUsd ?? 0, dest.reserveUsd ?? 0) ||
+              (item.reserveUsd ?? dest.reserveUsd ?? null);
+            item.volume24hUsd =
+              Math.max(item.volume24hUsd ?? 0, dest.volume24hUsd ?? 0) ||
+              (item.volume24hUsd ?? dest.volume24hUsd ?? null);
+            if (dest.dexId && !item.topPoolDexIds.includes(dest.dexId)) {
+              item.topPoolDexIds.push(dest.dexId);
+            }
+          }
+        } catch {
+          // Destination lookup is best-effort; token-level metrics still apply.
+        }
+      }
       for (const item of parsed) {
         out.set(item.mint, item);
       }
@@ -476,11 +519,17 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
       .map((id) => includedPools.get(id))
       .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-    // S4 finding: graduated tokens often have null total_reserve_in_usd & volume_usd.h24
-    // at the token level while included top_pools[0] has populated values.
-    const bestTopPool = topPools[0];
-    const reserveUsd = tok.attributes.total_reserve_in_usd ?? bestTopPool?.reserveUsd ?? null;
-    const volume24hUsd = tok.attributes.volume_usd?.h24 ?? bestTopPool?.vol24Usd ?? null;
+    // Graduated tokens can report a drained launchpad pool (~$0 reserve) at
+    // token level while the migrated AMM pool holds the real liquidity, and
+    // top_pools[0] is not guaranteed to be the most liquid pool. Use the
+    // maximum observed reserve/volume as a lower bound; the collector also
+    // checks the migrated destination pool explicitly.
+    const reserveCandidates = [tok.attributes.total_reserve_in_usd, ...topPools.map((p) => p.reserveUsd)]
+      .filter((v): v is number => v !== null && v !== undefined);
+    const volumeCandidates = [tok.attributes.volume_usd?.h24, ...topPools.map((p) => p.vol24Usd)]
+      .filter((v): v is number => v !== null && v !== undefined);
+    const reserveUsd = reserveCandidates.length ? Math.max(...reserveCandidates) : null;
+    const volume24hUsd = volumeCandidates.length ? Math.max(...volumeCandidates) : null;
 
     const lp = tok.attributes.launchpad_details;
     const graduatedAtSec = lp?.completed ? parseIsoSec(lp.completed_at) : null;
@@ -496,6 +545,7 @@ export function parseTokensMultiResponse(raw: unknown): ParsedTokenMetrics[] {
       reserveUsd,
       volume24hUsd,
       graduatedAtSec,
+      migratedDestinationPoolAddress: lp?.migrated_destination_pool_address ?? null,
       earliestPoolCreatedAtSec,
       topPoolDexIds: topPools.map((p) => p.dexId).filter((d): d is string => Boolean(d)),
       hasLaunchpadDetails: Boolean(lp),
@@ -511,6 +561,9 @@ export function parsePoolsMultiResponse(raw: unknown): ParsedPoolGraduation[] {
       poolAddress: p.attributes.address,
       completed: Boolean(lp?.completed),
       completedAtSec: lp?.completed ? parseIsoSec(lp.completed_at) : null,
+      reserveUsd: p.attributes.reserve_in_usd ?? null,
+      volume24hUsd: p.attributes.volume_usd?.h24 ?? null,
+      dexId: p.relationships?.dex?.data?.id ?? null,
     };
   });
 }

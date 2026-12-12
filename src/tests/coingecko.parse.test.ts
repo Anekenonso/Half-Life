@@ -70,4 +70,48 @@ describe('coingecko response parsers against recorded spike fixtures', () => {
       'https://assets.geckoterminal.com/abc'
     );
   });
+
+  it('uses the most liquid top pool and exposes the migrated destination pool', () => {
+    const tokens = parseTokensMultiResponse({
+      data: [
+        {
+          id: 'solana_MintGrad',
+          type: 'token',
+          attributes: {
+            address: 'MintGrad',
+            symbol: 'GRAD',
+            total_reserve_in_usd: '0.02',
+            volume_usd: { h24: '7000000' },
+            launchpad_details: {
+              graduation_percentage: 100,
+              completed: true,
+              completed_at: '2026-12-12T00:00:00.000Z',
+              migrated_destination_pool_address: 'DestPoolAddr',
+            },
+          },
+          relationships: {
+            top_pools: { data: [{ id: 'solana_DrainedPool' }, { id: 'solana_AmmPool' }] },
+          },
+        },
+      ],
+      included: [
+        {
+          id: 'solana_DrainedPool',
+          type: 'pool',
+          attributes: { reserve_in_usd: '0.02', volume_usd: { h24: '10' } },
+          relationships: { dex: { data: { id: 'meteora-dbc' } } },
+        },
+        {
+          id: 'solana_AmmPool',
+          type: 'pool',
+          attributes: { reserve_in_usd: '42000', volume_usd: { h24: '900000' } },
+          relationships: { dex: { data: { id: 'meteora' } } },
+        },
+      ],
+    });
+    expect(tokens[0].reserveUsd).toBe(42000);
+    expect(tokens[0].volume24hUsd).toBe(7000000);
+    expect(tokens[0].migratedDestinationPoolAddress).toBe('DestPoolAddr');
+    expect(tokens[0].graduatedAtSec).not.toBeNull();
+  });
 });

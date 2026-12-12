@@ -61,7 +61,7 @@ function formatTimeAgo(epochSec: number): string {
 
 function formatWindowCard(stat: WindowStat | null): { value: string; subtext: string } {
   if (!stat) {
-    return { value: 'Maturing', subtext: 'Requires >= 30 tokens at risk' };
+    return { value: 'Under 30 at risk', subtext: 'Not shown until 30 tokens are at risk' };
   }
   const pct = (stat.s * 100).toFixed(1);
   const lo = (stat.lo * 100).toFixed(1);
@@ -101,6 +101,7 @@ export function DashboardClient({
   const [lp, setLp] = useState<string>(initialStats.lp);
   const [preset, setPreset] = useState<PresetKey>(initialStats.preset);
   const [sort, setSort] = useState<SurvivorSortKey>(initialSurvivors.sort);
+  const [query, setQuery] = useState('');
   const [windowKey, setWindowKey] = useState<WindowKey>(initialWindow);
   const [selectedMint, setSelectedMint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -133,7 +134,7 @@ export function DashboardClient({
           fetch(
             `/api/survivors?lp=${encodeURIComponent(nextLp)}&preset=${encodeURIComponent(
               nextPreset
-            )}&sort=${encodeURIComponent(nextSort)}&limit=50`,
+            )}&sort=${encodeURIComponent(nextSort)}&limit=50&q=${encodeURIComponent(query)}`,
             { signal: controller.signal }
           ),
           fetch(
@@ -201,7 +202,7 @@ export function DashboardClient({
       const res = await fetch(
         `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
           preset
-        )}&sort=${encodeURIComponent(nextSort)}&limit=50&offset=0`,
+        )}&sort=${encodeURIComponent(nextSort)}&limit=50&offset=0&q=${encodeURIComponent(query)}`,
         { signal: controller.signal }
       );
       if (!res.ok) throw new Error('Could not sort survivors');
@@ -231,7 +232,7 @@ export function DashboardClient({
       const res = await fetch(
         `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(
           preset
-        )}&sort=${encodeURIComponent(sort)}&limit=50&offset=${Math.max(0, nextOffset)}`,
+        )}&sort=${encodeURIComponent(sort)}&limit=50&offset=${Math.max(0, nextOffset)}&q=${encodeURIComponent(query)}`,
         { signal: controller.signal }
       );
       if (!res.ok) throw new Error('Could not load survivors page');
@@ -246,6 +247,35 @@ export function DashboardClient({
         setLoading(false);
       }
     }
+  }
+
+  const queryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function handleQueryChange(nextQuery: string) {
+    setQuery(nextQuery);
+    if (queryTimerRef.current) clearTimeout(queryTimerRef.current);
+    queryTimerRef.current = setTimeout(async () => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const reqId = ++reqIdRef.current;
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(
+          `/api/survivors?lp=${encodeURIComponent(lp)}&preset=${encodeURIComponent(preset)}&sort=${encodeURIComponent(sort)}&limit=50&offset=0&q=${encodeURIComponent(nextQuery)}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) throw new Error('Could not search survivors');
+        const json = (await res.json()) as SurvivorsResponse;
+        if (reqId !== reqIdRef.current) return;
+        setSurvivors(json);
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError' || reqId !== reqIdRef.current) return;
+        setError('Unable to search survivors right now.');
+      } finally {
+        if (reqId === reqIdRef.current) setLoading(false);
+      }
+    }, 300);
   }
 
   function handleWindowChange(nextWindow: WindowKey) {
@@ -267,7 +297,7 @@ export function DashboardClient({
       ).toFixed(1)}% estimated survival at ${windowKey} (95% interval ${(
         activeWindowStat.lo * 100
       ).toFixed(1)} to ${(activeWindowStat.hi * 100).toFixed(1)}%, based on ${activeWindowStat.n} at risk).`
-    : `Cohort still maturing: ${stats.n} tokens followed since ${sinceDate}, ${windowKey} not yet measurable (requires >= 30 at risk).`;
+    : `${windowKey} not shown yet: fewer than 30 tokens at risk at that age (${stats.n.toLocaleString()} followed since ${sinceDate}).`;
 
   const activeStat = formatWindowCard(activeWindowStat);
 
@@ -283,7 +313,7 @@ export function DashboardClient({
     return {
       key: w,
       label: w,
-      title: supported ? `Show ${w} survival` : `${w} cohort still maturing`,
+      title: supported ? `Show ${w} survival` : `${w} needs 30 tokens at risk`,
       muted: !supported,
     };
   });
@@ -319,6 +349,12 @@ export function DashboardClient({
             Solana Launchpad Survival
           </h1>
           <p className="max-w-2xl text-sm text-muted">{headlineSentence}</p>
+          <p className="max-w-2xl text-xs text-muted">
+            Survival depends heavily on the alive rule: try Strict and Loose before quoting a
+            single number. Expect a cliff just after 24h, when launch volume ages out of the
+            rolling 24h-volume window. Graduation also means different things per launchpad, so
+            compare launchpads with care.
+          </p>
         </div>
         <Link
           href={`/share/${encodeURIComponent(lp)}/${windowKey}?preset=${preset}`}
@@ -462,7 +498,9 @@ export function DashboardClient({
         limit={survivors.limit}
         offset={survivors.offset}
         sort={sort}
+        query={query}
         loading={loading}
+        onQueryChange={handleQueryChange}
         onSortChange={refreshSurvivorsSort}
         onPageChange={refreshSurvivorsPage}
         onSelectToken={(mint) => setSelectedMint(mint)}

@@ -127,6 +127,7 @@ export function computeSurvivors(
     sort?: SurvivorSortKey;
     limit?: number;
     offset?: number;
+    query?: string;
   } = {}
 ): SurvivorsResponse {
   const lp = options.lp ?? 'all';
@@ -135,9 +136,18 @@ export function computeSurvivors(
   const limit = Math.min(100, Math.max(1, options.limit ?? 50));
   const offset = Math.max(0, options.offset ?? 0);
 
+  const q = (options.query ?? '').trim().toLowerCase();
   const rows: SurvivorRow[] = [];
   for (const tok of Object.values(registry.tokens)) {
     if (lp !== 'all' && tok.dex !== lp) continue;
+    if (
+      q &&
+      !(tok.sym ?? '').toLowerCase().includes(q) &&
+      !tok.mint.toLowerCase().includes(q) &&
+      !tok.dex.toLowerCase().includes(q)
+    ) {
+      continue;
+    }
     const dState = tok.d[preset];
     if (dState.dead !== null) continue;
     rows.push({
